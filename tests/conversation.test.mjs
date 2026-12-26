@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as data from '../site/data/index.js';
 import { Conversation } from '../site/js/conversation.js';
+import { normalise } from '../site/js/matcher.js';
 import { matcherFor, seededRandom, textOf } from './support.mjs';
 
 const TOPICS = data.TOPICS.map(({ id }) => id);
@@ -123,11 +124,11 @@ test('"another" prints another card, about the same thing', () => {
 
 test('no line repeats until its pool runs out, and then the oldest returns first', () => {
   for (const { id, replies } of data.TOPICS.filter((topic) => topic.replies)) {
-    const visit = new Conversation({ matcher: matcherFor({ 'one two three': { [id]: 0.9 } }), data: { ...data, QUESTIONS: [], CALLBACKS: [], ASIDES: [''] }, random: Math.random });
+    const visit = new Conversation({ matcher: matcherFor({ 'hey one two three': { [id]: 0.9 } }), data: { ...data, QUESTIONS: [], CALLBACKS: [], ASIDES: [''] }, random: Math.random });
     const count = replies.filter((reply) => !reply.includes('{')).length;
-    const texts = Array.from({ length: count }, () => textOf(visit.answer('one two three')));
+    const texts = Array.from({ length: count }, () => textOf(visit.answer('hey one two three')));
     assert.equal(new Set(texts).size, count, id);
-    assert.equal(textOf(visit.answer('one two three')), texts[0], `${id}: the oldest comes back`);
+    assert.equal(textOf(visit.answer('hey one two three')), texts[0], `${id}: the oldest comes back`);
   }
 });
 
@@ -229,6 +230,68 @@ test('no question follows a goodbye', () => {
     assert.equal(messages.length, 1);
     assert.ok(topicNamed('goodbye').replies.some((line) => messages[0].text === line || line.includes('{')));
   }
+});
+
+/** Some way into a visit, with a question waiting for its answer or without. */
+const underWay = (isPending, scoresByMessage, subject = 'music') => {
+  const visit = new Conversation({
+    matcher: matcherFor({ 'i play the guitar': { [subject]: 0.9 }, ...scoresByMessage }),
+    data: { ...data, QUESTIONS: isPending ? [{ ...PLAIN, id: 'only', topic: null, ask: 'Well?' }] : [], CALLBACKS: [], ASIDES: [''] },
+    random: ALWAYS_FIRST,
+  });
+  assert.equal(/Well\?$/.test(textOf(visit.answer('I play the guitar'))), isPending);
+  return visit;
+};
+const PENDING = [[true, 'a question pending'], [false, 'no question pending']];
+
+for (const [isPending, situation] of PENDING) {
+  test(`a goodbye at the end of a longer message is a goodbye, with ${situation}`, () => {
+    for (const message of [
+      'this was fun, bye!', 'well it was lovely to meet you, goodbye', 'thanks for the chat, see you later', 'nice talking to you, gotta go',
+      'anyway I should get back to work, bye', 'this was fun bye', 'will it rain? ok bye', 'thanks for the reading, see ya', 'I got the job, bye!',
+      'my cat Biscuit needs feeding, gotta run', "I'm at the vet, gotta go",
+    ]) {
+      const turn = underWay(isPending).answer(message);
+      assert.equal(turn.topic, 'goodbye', message);
+      assert.ok(turn.messages.every(({ card }) => !card), message);
+      assert.ok([...topicNamed('goodbye').replies, data.GENTLY.goodbye].some((line) => textOf(turn) === line || line.includes('{')), message);
+      assert.doesNotMatch(textOf(turn), /\?$/, message);
+    }
+  });
+
+  test(`a message that only mentions a goodbye is not one, with ${situation}`, () => {
+    for (const message of ['my dog hates it when I say bye', 'I have to go to the dentist', 'she never said goodbye', 'I have to go soon, but tell me a joke first']) {
+      assert.notEqual(underWay(isPending).answer(message).topic, 'goodbye', message);
+    }
+  });
+
+  test(`she greets nobody who has not said hello, with ${situation}`, () => {
+    for (const message of ["it's ok, the people are nice", "it's fine, the pay is good", 'it was a nice day', 'we had a good evening']) {
+      const scores = { [normalise(message)]: { greeting: 0.6 } };
+      const turn = underWay(isPending, scores).answer(message);
+      assert.ok(!hasOneOf(turn, topicNamed('greeting').replies.map((line) => line.split('{')[0])), `${message}: ${textOf(turn)}`);
+      if (!isPending) assert.equal(turn.topic, 'music', message);
+    }
+  });
+}
+
+test('having asked what brings somebody here does not make the next remark a hello', () => {
+  const visit = underWay(false, {}, 'greeting');
+  const turn = visit.answer('it was a nice day all round and everybody came');
+  assert.ok(hasOneOf(turn, data.WENT_ON), textOf(turn));
+});
+
+test('she still greets somebody who does say hello, however late', () => {
+  for (const message of ['hello again', 'oh hey there', 'good evening madame']) {
+    const turn = underWay(false, { [normalise(message)]: { greeting: 0.8 } }).answer(message);
+    assert.equal(turn.topic, 'greeting', message);
+  }
+});
+
+test('kind words about people are not a complaint', () => {
+  const scores = { 'its ok the people are nice': { angry: 0.54 }, 'its not ok the people are nice to him only': { angry: 0.54 } };
+  assert.notEqual(underWay(false, scores).answer("it's ok, the people are nice").topic, 'angry');
+  assert.equal(underWay(false, scores, 'greeting').answer("it's not ok, the people are nice to him only").topic, 'angry');
 });
 
 // Bringing things up again

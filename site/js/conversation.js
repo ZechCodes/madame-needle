@@ -3,17 +3,20 @@
 import { readAnswer, smallTalk } from './answers.js';
 import { isCrisis } from './crisis.js';
 import { hardSubject } from './hard-subjects.js';
+import { saysGoodbye, saysHello } from './hello-and-goodbye.js';
 import { LinePicker } from './line-picker.js';
 import { normalise } from './matcher.js';
 import { Memory, extract, hasSlots } from './memory.js';
 import { HEAVY_TOPICS, Prompter } from './prompter.js';
-import { TopicFinder } from './topic-finder.js';
+import { SOCIAL_TOPICS, TopicFinder } from './topic-finder.js';
 
 // How much of the previous turn's scores carry into this one.
 const CARRY = 0.2;
 const FOLLOW_UP_CARRY = 4;
 // "He sleeps on my face" is about whoever was being talked about.
 const PRONOUN_CARRY = 0.6;
+// And "it was a nice day" is about the day, not a compliment to her, unless the matcher is this sure.
+const PRONOUN_SOCIAL = 0.5;
 // After a crisis message, this many turns stay out of character, and up to this many more while the
 // visitor only says things like "ok" and "no".
 const QUIET_TURNS = 2;
@@ -28,7 +31,6 @@ const CHANGE = { afterTurningWord: 0.4, social: 0.5, plain: 0.55, aboutMe: 0.45,
 /** "My car broke down again" is no answer to "what is your name?", whatever it is about. */
 const STATEMENT = /^(?:(?:so|well|oh|um|uh|yeah|ok|okay|and|also) )*(?:i|im|ive|id|my|we|weve|our|the|theres|there|theyre|this|that|today|yesterday) (?!.*\b(?:names?|named|call(?:s|ed)?)\b)(?:\S+ ){2,}\S+/;
 const TURNING_WORD = /\b(?:but|actually|anyway|instead|by the way|btw|speaking of|different subject|change the subject)\b/;
-const SOCIAL_TOPICS = new Set(['greeting', 'goodbye', 'thanks', 'joke', 'insult', 'compliment', 'identity', 'howareyou']);
 // Shortly after a loss or abuse, these still count as talking about it.
 const CLOSE_TO_HOME = new Set(['sad', 'stress', 'angry', 'family', 'pets', 'love', 'health', 'ghosts', 'meaning', 'sleep', 'howareyou', 'greeting', 'thanks', 'goodbye', 'confused', 'compliment', 'insult']);
 
@@ -36,7 +38,6 @@ const FOLLOW_UP = /^(?:(?:but|and|so|ok|okay|wait|no|yes|um|uh|well|oh|hmm*|huh|
 const ANOTHER = /^(?:(?:ok|okay|yes|haha|lol|no) )*(?:another|another one|one more|again|do another|tell me another(?: one)?|give me another(?: one)?|next)(?: (?:one|please|card|joke|fortune))*$/;
 const QUESTION = /\?\s*$|^(?:(?:so|but|and|ok|okay|no|yes|well|hey|wait|um|uh|hmm|actually|anyway|also|oh|lol) )*(?:what|whats|who|whos|when|where|wheres|why|how|hows|which|is|are|am|was|were|do|does|did|can|could|will|would|should|have you|has|tell me|give me|show me|sing|say|help me|ask me|lets talk|i want to (?:know|talk|ask))\b/i;
 const ABOUT_THEM = /^(?:(?:yes|yeah|no|well|and|but|oh|also|because|lol|haha) )*(?:he|she|they|it|hes|shes|theyre|its)\b/;
-const LEAVING = /^(?:(?:ok|okay|well|anyway|right|thanks|thank you|sorry|haha|lol|oh|im afraid) )*(?:i )?(?:(?:gtg|g2g|ttyl|cya|brb|bye|bye bye|byee+|goodbye|good night|goodnight|night night|see you|see ya|later|laters)|(?:have to|gotta|got to|have got to|ive got to|ive gotta|need to|must|should) (?:go|run|leave|get going|head off))(?: (?:now|bye|then|soon|later|madame|madame needle|needle|tomorrow|thanks))*$/;
 const GOOD_NEWS = /\b(?:got (?:a|the|my) (?:new |first |dream )?(?:job|raise|promotion)|got promoted|got engaged|(?:im|were|we are|i am) (?:engaged|getting married|pregnant)|(?:i|we) (?:passed|won|graduated|got in|had a baby)|got into (?:college|uni\w*|\w+ school))\b/;
 // What a fact is about, when she has nothing better to go on.
 const TOPIC_OF_FACT = { pet: 'pets', job: 'work', place: 'travel', event: 'stress', person: null, name: null, thing: null };
@@ -52,6 +53,10 @@ const FORTUNE = [
 ];
 // Bad news that is not a death. Her everyday lines would be too bright for it.
 const BAD_NEWS = /\b(?:(?:is|are|im|got|been|feel|so|very|really) (?:sick|ill)(?! of)|(?:in|at|to) (?:the )?hospital|surgery|at the vet|laid off|(?:got|was|been|being|were) fired|lost my job|broke up|break ?up|dumped me|left me|cheated on|divorc\w*|lonely|(?:been|was|am|im|keep) crying|failed my|evicted)\b/;
+
+/** "The people are nice" is no complaint, though the matcher has heard many that begin with people. */
+const CONTENT = /\b(?:is|are|was|were|its|hes|shes|theyre|im|been) (?:\w+ )?(?:ok|okay|fine|good|nice|great|lovely|friendly|kind|fun|happy|sweet|wonderful|helpful)\b/;
+const DISCONTENT = /\b(?:not|no|never|nobody|nothing|dont|doesnt|isnt|arent|wasnt|werent|but|until|except|though|if|when|hate\w*|angry|mad|furious|livid|annoy\w*|unfair)\b/;
 
 // A reaction and a question this short share one bubble.
 const ONE_BUBBLE = 110;
@@ -141,6 +146,7 @@ export class Conversation {
     if (isSilent) this.#silentTurns -= 1;
     const learned = isSilent ? [] : this.#learn(message);
     this.#shortMessages = normalised.split(' ').length <= 2 ? this.#shortMessages + 1 : 0;
+    if (saysGoodbye(message)) return { ...this.#sayGoodbye(normalised, isSilent), canWhisper: false };
     const situation = { message, normalised, embedding, learned, isSilent };
     const wasListening = this.#isListening;
     this.#isListening = false;
@@ -157,7 +163,7 @@ export class Conversation {
       this.#memory.learn(message); // forgets, rather than learns
       this.#goQuiet();
     }
-    const { topic, score } = this.#subjectOf(normalised, embedding);
+    const { topic, score } = this.#subjectOf(message, normalised, embedding);
     const isFollowUp = FOLLOW_UP.test(normalised);
     // "What do I do with his bed?" is still about him.
     const isAsking = QUESTION.test(normalised) && !/\b(?:he|him|his|she|her|hers|them|their|it)\b/.test(normalised);
@@ -197,6 +203,16 @@ export class Conversation {
     this.#prompter.rest();
   }
 
+  /** Leaving ends the talk, whatever she was waiting to hear and whatever else the message says. */
+  #sayGoodbye(normalised, isSilent) {
+    this.#pending = null;
+    this.#isListening = false;
+    this.#settleOn('goodbye');
+    this.#prompter.rest();
+    const { replies } = this.#data.TOPICS.find(({ id }) => id === 'goodbye');
+    return this.#reply('goodbye', [isSilent || BAD_NEWS.test(normalised) ? this.#data.GENTLY.goodbye : this.#pick(replies)]);
+  }
+
   // Answers to what she asked
 
   #answerQuestion(situation) {
@@ -219,9 +235,9 @@ export class Conversation {
     return this.#react(answer, question, situation);
   }
 
-  #isGreetingOrNod({ normalised, embedding }, talk) {
+  #isGreetingOrNod({ message, normalised, embedding }, talk) {
     if (talk === 'nod' || talk === 'laugh') return true;
-    const { topic, score } = this.#subjectOf(normalised, embedding);
+    const { topic, score } = this.#subjectOf(message, normalised, embedding);
     return topic === 'greeting' && score >= CHANGE.social;
   }
 
@@ -236,13 +252,13 @@ export class Conversation {
   #isAnotherSubject(answer, question, { message, normalised, embedding, learned }) {
     if (answer.isFirm) return false;
     if (answer.kind === 'unread' && question.learns && STATEMENT.test(normalised)) return true;
-    const { topic, score } = this.#subjectOf(normalised, embedding);
+    const { topic, score } = this.#subjectOf(message, normalised, embedding);
     const hasTurned = TURNING_WORD.test(normalised);
     const words = normalised.split(' ').length;
     // Greeting her is no way to change the subject from "what is your name?".
     if (topic === 'greeting' && question.again) return false;
     if (QUESTION.test(message.trim()) || QUESTION.test(normalised) || asksForFortune(normalised)) return true;
-    if (LEAVING.test(normalised) || (this.#lastWasCard && ANOTHER.test(normalised))) return true;
+    if (this.#lastWasCard && ANOTHER.test(normalised)) return true;
     const canUseWords = answer.words && question.got?.some((line) => line.includes('{it}'));
     // "Yes" or "no" at the front of something longer.
     const isPolar = ['yes', 'no', 'unsure'].includes(answer.kind);
@@ -315,7 +331,7 @@ export class Conversation {
   #answerScrap({ message, normalised, embedding, learned, isSilent }) {
     const isScrap = normalised.split(' ').length <= 6 && learned.length === 0 && !QUESTION.test(message.trim()) && !QUESTION.test(normalised)
       && !FOLLOW_UP.test(normalised) && !BAD_NEWS.test(normalised) && !GOOD_NEWS.test(normalised);
-    if (!isScrap || this.#subjectOf(normalised, embedding).score >= CHANGE.scrap) return null;
+    if (!isScrap || this.#subjectOf(message, normalised, embedding).score >= CHANGE.scrap) return null;
     return this.#leadOn({ topic: this.#topic, reaction: this.#pick(this.#data.WENT_ON), isSilent });
   }
 
@@ -324,13 +340,16 @@ export class Conversation {
   #answerMessage({ message, normalised, embedding, learned, isSilent }) {
     const isFollowUp = FOLLOW_UP.test(normalised);
     const isNews = learned.length > 0;
-    const found = this.#findTopic(normalised, embedding, isFollowUp);
+    const found = this.#findTopic(message, normalised, embedding, isFollowUp);
     this.#topic = found?.id ?? null;
     if (!isFollowUp && asksForFortune(normalised)) return this.#print(found?.id ?? 'future');
     if (!found) {
       this.#topics.forget();
       const { question, statement } = this.#data.CONFUSED;
-      const reaction = this.#pickNoted(learned) ?? this.#pick(QUESTION.test(message.trim()) || QUESTION.test(normalised) ? question : statement);
+      const isAsking = QUESTION.test(message.trim()) || QUESTION.test(normalised);
+      // "It was a nice day" leaves out what "it" was, but it is clear enough to nod along to.
+      const pool = isAsking ? question : ABOUT_THEM.test(normalised) ? this.#data.WENT_ON : statement;
+      const reaction = this.#pickNoted(learned) ?? this.#pick(pool);
       return this.#leadOn({ kind: 'confused', topic: 'confused', reaction, isNews, isStuck: true, isSilent });
     }
     const say = (reaction, extra) => this.#leadOn({ topic: found.id, reaction, isPrompted: true, isNews, isSilent, ...extra });
@@ -410,16 +429,16 @@ export class Conversation {
 
   // Finding and picking
 
-  #subjectOf(normalised, embedding) {
-    if (LEAVING.test(normalised)) return { topic: 'goodbye', score: 1 };
-    return normalised ? this.#topics.onItsOwn(normalised, embedding) : { topic: null, score: 0 };
+  #subjectOf(message, normalised, embedding) {
+    if (saysGoodbye(message)) return { topic: 'goodbye', score: 1 };
+    return normalised ? this.#topics.onItsOwn(normalised, embedding, ruledOutBy(message)) : { topic: null, score: 0 };
   }
 
-  #findTopic(normalised, embedding, isFollowUp) {
+  #findTopic(message, normalised, embedding, isFollowUp) {
     if (!normalised || (isFollowUp && !this.#topics.hasContext)) return null;
-    if (LEAVING.test(normalised)) return this.#data.TOPICS.find(({ id }) => id === 'goodbye');
-    const carry = isFollowUp ? FOLLOW_UP_CARRY : ABOUT_THEM.test(normalised) ? PRONOUN_CARRY : CARRY;
-    const found = this.#topics.find(normalised, embedding, carry);
+    const isAboutThem = ABOUT_THEM.test(normalised);
+    const carry = isFollowUp ? FOLLOW_UP_CARRY : isAboutThem ? PRONOUN_CARRY : CARRY;
+    const found = this.#topics.find(normalised, embedding, { carry, socialFrom: isAboutThem ? PRONOUN_SOCIAL : 0, isFollowUp, ruledOut: ruledOutBy(message) });
     return found && this.#data.TOPICS.find(({ id }) => id === found);
   }
 
@@ -437,4 +456,10 @@ export class Conversation {
   }
 }
 
+/** Whatever the matcher makes of it, nobody has said hello who has not said hello. */
+const ruledOutBy = (message) => new Set([
+  ...(saysHello(message) ? [] : ['greeting']),
+  ...(isContent(normalise(message)) ? ['angry'] : []),
+]);
+const isContent = (normalised) => CONTENT.test(normalised) && !DISCONTENT.test(normalised);
 const asksForFortune = (normalised) => FORTUNE.some((pattern) => pattern.test(normalised));
