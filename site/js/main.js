@@ -147,7 +147,7 @@ async function ask(message) {
   stage.twitch();
   stage.setMood('speaking', { then: 'awake', after: 2600 });
   sound.print();
-  whisperOnto(item, message);
+  if (card.canWhisper) whisperOnto(item, message);
 }
 
 /** The whisper is an extra. If the spirits say nothing, or fail, the card stands on its own. */

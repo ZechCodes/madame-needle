@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CONFUSED, CRISIS, TOPICS } from '../site/data/oracle.js';
+import { CONFUSED, CRISIS, HARD_SUBJECTS, TOPICS } from '../site/data/oracle.js';
 import { CSP } from '../scripts/csp.mjs';
 import { addBase } from '../scripts/build.mjs';
 import { fingerprint } from '../scripts/train.mjs';
@@ -21,7 +21,7 @@ test('the matcher gives every topic a finite score', () => {
 });
 
 test('every topic has enough to say without knowing anything about the visitor', () => {
-  for (const { id, title, replies, followups } of [...TOPICS, { ...CONFUSED, followups: ['-', '-'] }]) {
+  for (const { id, title, replies, followups } of [...TOPICS, ...Object.values(HARD_SUBJECTS), { ...CONFUSED, followups: ['-', '-'] }]) {
     assert.ok(title, id);
     assert.ok(replies.filter((reply) => !reply.includes('{')).length >= 3, id);
     assert.ok(followups.length >= 2 && followups.every((reply) => !reply.includes('{')), id);
@@ -33,6 +33,10 @@ test('replies only use slots that exist, and none appears twice', () => {
   assert.equal(new Set(replies).size, replies.length);
   const slots = new Set(replies.flatMap((reply) => [...reply.matchAll(/\{(.*?)\}/g)].map(([, slot]) => slot)));
   assert.deepEqual([...slots].filter((slot) => !['name', 'pet', 'person', 'event', 'job', 'place', 'thing'].includes(slot)), []);
+});
+
+test('replies about loss and abuse have no slots', () => {
+  for (const { replies, followups } of Object.values(HARD_SUBJECTS)) assert.doesNotMatch([...replies, ...followups].join(), /\{/);
 });
 
 test('none of the held-out messages is a training example', () => {

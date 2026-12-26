@@ -3,6 +3,8 @@
 // Extraction is deliberately narrow. Each slot is either a word from a fixed list or a name in a
 // position that leaves little doubt, because a missed detail is invisible and a garbled one is not.
 
+import { hardSubject } from './hard-subjects.js';
+
 const PETS = 'cat|kitten|kitty|dog|puppy|hamster|rabbit|bunny|parrot|budgie|goldfish|fish|snake|lizard|gecko|turtle|tortoise|horse|pony|ferret|rat|guinea pig|chicken|goat';
 const PEOPLE = 'boss|manager|supervisor|coworker|colleague|teacher|professor|landlord|landlady|neighbor|neighbour|roommate|flatmate|brother|sister|mom|mum|mother|dad|father|cousin|uncle|aunt|grandma|grandmother|grandpa|grandfather|mother-in-law|father-in-law';
 const EVENTS = 'interview|exam|wedding|presentation|recital|audition|deadline|performance|speech|graduation|marathon|birthday party|first day';
@@ -13,21 +15,13 @@ const PLACES = 'ohio|texas|florida|california|alaska|hawaii|oregon|colorado|ariz
 const NOT_A_NAME = new Set('a an the not no so is was be been am are im i me my you he she it we they and or but if when what who how why that this just really very too also back later maybe crazy when because from in on at to of for with has had have will would can does did do keeps wont always never now still old new sick sad tired bored hungry fine good ok okay here there ready done sorry stupid dumb ugly mad angry happy lost stuck glad single broke home names unknown secret none nobody'.split(' '));
 const NOT_A_THING = new Set('you u it this that these those them him her he she we us me my your his their our the a an to how when what who where why being having getting and but or if because not myself everyone everything someone something nothing madame needle one everybody anybody'.split(' '));
 
-const LOSS = /\b(died|dies|dying|dead|passed away|passed on|put (him|her|them|it) down|put to sleep|killed|funeral|cancer|hospice|miscarr\w*|abus\w+|hit me|hits me|beats me)\b/i;
-const FAMILIAR = new RegExp(`\\b(${PETS}|${PEOPLE}|wife|husband|partner|girlfriend|boyfriend|fianc\\S*|son|daughter|baby|child|friend|parents?|grandparents?|family|nan|nana|granddad|he|she|they)\\b`, 'i');
-
-/** True for messages about losing or being hurt by someone close. These get no jokes about them. */
-export function mentionsLoss(text) {
-  return LOSS.test(text) && FAMILIAR.test(text);
-}
-
 export class Memory {
   #facts = {};
   #avoidPeopleAndPets = false;
 
   /** Picks up anything worth remembering from a message. Newer facts replace older ones. */
   learn(text) {
-    if (mentionsLoss(text)) {
+    if (hardSubject(text)) {
       this.#avoidPeopleAndPets = true;
       delete this.#facts.pet;
       delete this.#facts.person;

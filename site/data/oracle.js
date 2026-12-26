@@ -781,6 +781,38 @@ export const CONFUSED = {
   ],
 };
 
+// For death, serious illness and abuse. No jokes, no slots and no whispers.
+// "loss" also answers people whose someone is ill and alive, so never say that anyone is gone.
+export const HARD_SUBJECTS = {
+  loss: {
+    id: 'loss',
+    title: 'The Quiet Card',
+    replies: [
+      'I am so sorry. No fortune for this one. I will just keep you company a while.',
+      'That is a heavy thing to carry. You do not have to be all right about it.',
+      'I am sorry. I am only a cactus, but I know how to stay put. Take all the time you like.',
+      'I am sorry. If there is somebody who would sit with you today, I hope you let them.',
+    ],
+    followups: [
+      'I do not have a reason for you. I do not think there is a good one. I am sorry.',
+      'You can say as much or as little as you like. I am not going anywhere.',
+    ],
+  },
+  abuse: {
+    id: 'abuse',
+    title: 'The Quiet Card',
+    replies: [
+      'I am sorry. Nobody has the right to do that to you, and it is not your fault. If you are not safe, call your local emergency number.',
+      'I believe you. It is not your fault. Please tell someone you trust, and if you are in danger, call your local emergency number.',
+      'You deserve to be safe. I am only a toy behind glass, so please take this to someone who can help: a friend, a doctor, or the police.',
+    ],
+    followups: [
+      'Whatever the reason, it is not your fault. You deserve to be safe, and there are people who will help you.',
+      'I mean it. Please tell one real person you trust, today if you can.',
+    ],
+  },
+};
+
 // For messages about suicide or self-harm. No jokes and no character here.
 export const CRISIS = {
   first:

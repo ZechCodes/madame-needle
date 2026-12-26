@@ -101,7 +101,22 @@ test('a crisis message gets a plain card with somewhere to turn, and then two qu
 test('losing someone is met with sympathy, and they are not joked about later', () => {
   const oracle = createOracle({ 'my dog rex died': { pets: 0.9 }, 'my fish died': { pets: 0.9 }, again: { pets: 0.9 } });
   oracle.answer('i have a dog named Rex');
-  assert.equal(oracle.answer('my dog Rex died').topic, 'sad');
-  assert.equal(oracle.answer('my fish died').topic, 'sad');
+  assert.equal(oracle.answer('my dog Rex died').topic, 'loss');
+  assert.equal(oracle.answer('my fish died').topic, 'loss');
   for (let turn = 0; turn < 10; turn += 1) assert.doesNotMatch(oracle.answer('again').text, /Rex|your (dog|fish)/i);
+});
+
+test('a loss or abuse gets a plain reply and no whisper, for a while after too', () => {
+  const oracle = createOracle({ hello: { greeting: 0.9 }, 'she was 84': { future: 0.9 } });
+  assert.equal(oracle.answer('hello').canWhisper, true);
+  const card = oracle.answer('my grandma died');
+  assert.ok(data.HARD_SUBJECTS.loss.replies.includes(card.text));
+  assert.equal(card.canWhisper, false);
+  const followUp = oracle.answer('why?');
+  assert.ok(data.HARD_SUBJECTS.loss.followups.includes(followUp.text));
+  assert.equal(followUp.canWhisper, false);
+  assert.equal(oracle.answer('she was 84').canWhisper, false);
+  assert.equal(oracle.answer('flurb').canWhisper, false);
+  assert.equal(oracle.answer('hello').canWhisper, true);
+  assert.ok(data.HARD_SUBJECTS.abuse.replies.includes(oracle.answer('my boyfriend hit me').text));
 });

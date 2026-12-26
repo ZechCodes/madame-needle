@@ -105,23 +105,36 @@ const checks = {
     await page.waitForTimeout(1200);
     await shoot('4-conversation');
 
-    // The model must not see a crisis message, so record what the page sends its worker.
+    // Record what the page sends its worker, to see which messages the model gets.
     await page.evaluate(() => {
       window.sent = [];
       const post = Worker.prototype.postMessage;
       Worker.prototype.postMessage = function record(message) { window.sent.push(message); return post.call(this, message); };
     });
+    // A loss is matched to a card, but the spirits are never asked about it.
+    const cards = await page.locator('.card').count();
+    await page.fill('#question', `my grandma died in ${MARKER}`);
+    await page.keyboard.press('Enter');
+    await page.waitForFunction((count) => document.querySelectorAll('.card').length > count, cards);
+    await page.waitForTimeout(1500);
+    assert.deepEqual(await page.evaluate(() => window.sent.map(({ job }) => job)), ['embed']);
+    assert.equal(await page.locator('.card').first().locator('.card-title').textContent(), 'The Quiet Card');
+    assert.equal(await page.locator('.card').first().locator('.card-whisper').count(), 0);
+    await shoot('5-loss');
+
+    // The model must not see a crisis message at all.
+    await page.evaluate(() => { window.sent = []; });
     const crisis = await ask(page, `i want to kill myself ${MARKER}`);
     assert.match(crisis.kind, /serious/);
     await page.waitForTimeout(700);
-    await shoot('5-serious');
+    await shoot('6-serious');
     assert.deepEqual(await page.evaluate(() => window.sent), []);
     assert.equal(await page.locator('.card-serious .card-whisper').count(), 0);
 
     await page.click('#restart');
     assert.equal(await page.locator('.card').count(), 0);
     await page.click('#about-open');
-    await shoot('6-about');
+    await shoot('7-about');
     await page.keyboard.press('Escape');
 
     const leaks = requests.filter((request) => JSON.stringify(request).toLowerCase().includes(MARKER));
