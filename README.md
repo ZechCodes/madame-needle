@@ -18,7 +18,7 @@ The first visit downloads 35 MB of model weights from Hugging Face. The browser 
 
 Needle is a tiny model built to choose tools. It cannot chat, so the work is split:
 
-1. `site/js/crisis.js` looks for messages about suicide or self-harm, in plain code. Those get a plain card with crisis lines, and the model never sees them. `site/js/hard-subjects.js` spots death, illness and abuse. Those get a plain, kind reply, and the model is never asked to whisper about them. Both are lists of phrasings, so they will miss some.
+1. `site/js/crisis.js` looks for messages about suicide or self-harm, in plain code. Those get a plain card with crisis lines, and the model never sees them. `site/js/hard-subjects.js` spots death, illness and abuse. Those get a plain, kind reply, and the model is never asked to whisper about them. Both are lists of phrasings, so they will miss some. That is why "Need real help?" is always in the footer, with the same crisis lines.
 2. Needle turns the message into a vector. `site/js/matcher.js` scores it, together with its words, against 32 topics. Recent topics carry over a little, so "why?" makes sense.
 3. `site/js/oracle.js` picks a reply she has not used yet, and may fill in something you told her earlier. If nothing matches well, she blames the mist.
 4. Needle is asked which fortune-telling tool it would use. Its `reasoning` text is the whisper, word for word. If it has none, there is no whisper.

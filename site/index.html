@@ -173,6 +173,7 @@
     <button type="button" id="sound" aria-pressed="false">Sound off</button>
     <button type="button" id="restart" disabled>New reading</button>
     <button type="button" id="about-open">What’s in the box?</button>
+    <button type="button" id="help-open">Need real help?</button>
   </footer>
 
   <div class="announcer" id="announcer" aria-live="polite"></div>
@@ -186,6 +187,12 @@
   <p>The model is downloaded once from <a href="https://huggingface.co/Cactus-Compute/needle3" rel="noreferrer">Hugging Face</a> and kept in your browser’s storage for this site.</p>
   <p class="fine">Needle 3 and the Cactus engine 4.2.2 are © Cactus Compute, used under the <a href="vendor/cactus/LICENSE">Apache License 2.0</a>. Set in Rye and IM Fell DW Pica, under the <a href="fonts/LICENSE.txt">SIL Open Font License</a>.</p>
   <form method="dialog"><button>Back to the glass</button></form>
+</dialog>
+<dialog class="plain" id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Need real help?</h2>
+  <p>Madame Needle is only a toy. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line.</p>
+  <div id="help-links"></div>
+  <form method="dialog"><button>Close</button></form>
 </dialog>
 <noscript><p class="noscript">Madame Needle needs JavaScript to see the future. Without it she is only a cactus.</p></noscript>
 </body>

@@ -276,6 +276,11 @@ dialog h2 { font: 400 1.6rem Rye, serif; color: #9b1c20; }
 dialog p { margin: .7rem 0; }
 dialog a { color: #14574a; }
 dialog :focus-visible { outline-color: #0b6b58; }
+/* Like the serious card: no ornament. */
+dialog.plain { background: #fff; border: 0; font-family: system-ui, sans-serif; }
+dialog.plain h2 { font: 700 1.3rem system-ui, sans-serif; color: var(--ink); }
+dialog.plain a { color: #0a4f8a; }
+dialog.plain button { margin-top: .6rem; font: 600 1rem system-ui, sans-serif; color: #fff; background: #0a4f8a; border: 0; box-shadow: none; }
 .announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .noscript { position: fixed; inset: auto 0 0; padding: 1rem; text-align: center; background: var(--cream); color: var(--ink); }
 
@@ -303,15 +308,15 @@ dialog :focus-visible { outline-color: #0b6b58; }
   .card-serious .card-text { font-size: 1rem; line-height: 1.45; }
   .card-links { margin-top: .4rem; }
   .card-text { font-size: 1.15rem; }
-  .plate { gap: 1rem; padding-bottom: .15rem; }
-  .plate button { padding: 0; font-size: clamp(.9rem, 4.2vw, 1.125rem); white-space: nowrap; }
+  .plate { flex-wrap: wrap; gap: 0 1rem; padding-bottom: .15rem; }
+  .plate button { min-height: 2rem; padding: 0; font-size: clamp(.9rem, 4.2vw, 1.125rem); white-space: nowrap; }
   .sign { padding: .8rem 1rem; }
   .sign h2 { font-size: 1.4rem; }
 }
 /* With an on-screen keyboard open there is only room for her and the slot. */
 @media (max-width: 760px) and (max-height: 520px) {
   .cabinet.opened { min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto 0 0; }
-  .cabinet.opened :is(.tray, .plate) { visibility: hidden; }
+  .cabinet.opened .tray { visibility: hidden; }
 }
 
 /* On the smallest phones a serious card needs her space, so the crisis lines show without scrolling. */
@@ -319,8 +324,17 @@ dialog :focus-visible { outline-color: #0b6b58; }
   .cabinet[data-mood="serious"] { grid-template-rows: auto 0 auto minmax(0, 1fr) auto; }
   .cabinet[data-mood="serious"] .window { visibility: hidden; border: 0; }
   .cabinet.opened[data-mood="serious"] .tray { visibility: visible; }
+  .cabinet[data-mood="serious"] .bulbs { display: none; }
+  .card-serious .card-text { line-height: 1.35; }
   .card-links a { padding: .4rem 0; }
 }
+
+/* The cabinet can be taller than a short screen. The plate stays in view, because the help link is on it. */
+@media (max-height: 543px) {
+  .cabinet { padding-bottom: 3.25rem; }
+  .plate { position: fixed; inset: auto 0 0; z-index: 2; padding-bottom: 0; background: #22080a; }
+}
+@media (max-width: 760px) and (max-height: 543px) { .cabinet { padding-bottom: 4.5rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

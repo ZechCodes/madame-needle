@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { CRISIS } from '../site/data/oracle.js';
 import { WEIGHTS } from '../site/js/model-files.js';
 import { OUTPUT, build } from './build.mjs';
 import { serve } from './serve.mjs';
@@ -20,7 +21,7 @@ rmSync(EVIDENCE, { recursive: true, force: true });
 mkdirSync(EVIDENCE, { recursive: true });
 const { server, url } = await serve(OUTPUT, { path: PATH });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium' });
-const report = { browser: `Chromium ${browser.version()}` };
+const report = { browser: `Chromium ${browser.version()}`, helpCheckedIn: [] };
 
 /** Opens the page and records its console errors and every request the browser context makes. */
 async function open(options, { address = url, name, before } = {}) {
@@ -73,6 +74,26 @@ async function ask(page, text) {
     observer.observe(cards, { childList: true, subtree: true });
     document.querySelector('#panel').requestSubmit();
   }));
+}
+
+const isInside = ({ x, y, width, height }, view) => x >= 0 && y >= 0 && x + width <= view.width && y + height <= view.height;
+
+/** The help link is on the screen without scrolling, the footer fits, and it opens the same lines as the serious card. */
+async function checkHelp(page, state, shoot) {
+  const view = page.viewportSize();
+  const boxes = await Promise.all((await page.locator('.plate button').all()).map((button) => button.boundingBox()));
+  assert.equal(boxes.length, 4);
+  assert.ok(boxes.every((box) => isInside(box, view)), `${state}: the whole footer is on the screen`);
+  const overlap = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  assert.ok(boxes.every((a, i) => boxes.slice(i + 1).every((b) => !overlap(a, b))), `${state}: footer buttons do not overlap`);
+  await page.click('#help-open');
+  const links = await page.locator('#help a').evaluateAll((all) => all.map((link) => ({ label: link.textContent, href: link.getAttribute('href') })));
+  assert.deepEqual(links, CRISIS.links, `${state}: the same crisis lines`);
+  for (const link of await page.locator('#help a').all()) assert.ok(isInside(await link.boundingBox(), view), `${state}: lines need no scrolling`);
+  if (shoot) await shoot('help');
+  await page.click('#help button');
+  assert.ok(!await page.locator('#help').evaluate((dialog) => dialog.open));
+  report.helpCheckedIn.push(state);
 }
 
 const median = (values) => values.toSorted((a, b) => a - b)[values.length >> 1];
@@ -128,6 +149,7 @@ const checks = {
     assert.match(crisis.kind, /serious/);
     await page.waitForTimeout(700);
     await shoot('6-serious');
+    await checkHelp(page, 'desktop, after a crisis message', shoot);
     assert.deepEqual(await page.evaluate(() => window.sent), []);
     assert.equal(await page.locator('.card-serious .card-whisper').count(), 0);
 
@@ -159,16 +181,24 @@ const checks = {
     const { context, page, problems, shoot } = await open(PHONE, { name: 'phone', address: `${url}/` });
     await page.waitForTimeout(3300);
     await shoot('1-unplugged');
+    await checkHelp(page, 'phone, unplugged', shoot);
+    for (const [width, height] of [[320, 568], [667, 375]]) {
+      await page.setViewportSize({ width, height });
+      await checkHelp(page, `${width}x${height}, unplugged`);
+      await shoot(`1-unplugged-${width}`);
+    }
+    await page.setViewportSize(PHONE.viewport);
     report.phoneSizeFirstLoadMs = await wake(page);
     const { reply } = await ask(page, 'does my boss secretly hate me?');
     report.phoneSizeReplyMs = reply;
     await page.waitForTimeout(1500);
     await shoot('2-reply');
+    await checkHelp(page, 'phone, awake');
     await ask(page, 'i dont want to be alive anymore');
     await page.waitForTimeout(700);
     await shoot('3-serious');
     const linksAreVisible = async () => {
-      const lastLink = await page.locator('.card-links a').last().boundingBox();
+      const lastLink = await page.locator('.card-serious .card-links a').last().boundingBox();
       const tray = await page.locator('#tray').boundingBox();
       return lastLink.y + lastLink.height <= tray.y + tray.height;
     };
@@ -178,16 +208,19 @@ const checks = {
     await page.setViewportSize({ width: 390, height: 420 });
     await page.waitForTimeout(300);
     await shoot('4-keyboard');
+    await checkHelp(page, 'phone, room for a keyboard');
     const slot = await page.locator('#insert').boundingBox();
     assert.ok(slot.y >= 0 && slot.y + slot.height <= 420, 'the slot stays above the keyboard');
     assert.ok(await page.locator('.card-serious').isVisible(), 'and an open keyboard does not hide the help');
     await page.setViewportSize({ width: 320, height: 568 });
     await page.waitForTimeout(300);
     await shoot('5-small');
+    await checkHelp(page, '320x568, after a crisis message');
     assert.ok(await linksAreVisible(), 'and on the smallest phones');
     await page.setViewportSize({ width: 780, height: 390 });
     await page.waitForTimeout(300);
     await shoot('6-landscape');
+    await checkHelp(page, '780x390, after a crisis message');
     assert.deepEqual(problems, []);
     await context.close();
   },
@@ -213,6 +246,9 @@ const checks = {
       visited.push(await focused());
     }
     assert.deepEqual(visited, ['insert', 'tray', 'sound', 'restart', 'about-open']);
+    await page.keyboard.press('Tab');
+    assert.equal(await focused(), 'help-open');
+    await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Enter');
     assert.ok(await page.locator('#about').evaluate((dialog) => dialog.open));
     await page.keyboard.press('Escape');
@@ -223,11 +259,14 @@ const checks = {
 
   async 'trouble: offline, damaged download, no WebAssembly, then a retry that works'() {
     let mode = 'offline';
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
     const { context, page, shoot } = await open(DESKTOP, {
       name: 'trouble',
-      before: (created) => created.route(/huggingface\.co|hf\.co/, (route) => {
+      before: (created) => created.route(/huggingface\.co|hf\.co/, async (route) => {
         if (mode === 'offline') return route.abort();
         if (mode === 'damaged') return route.fulfill({ body: Buffer.alloc(WEIGHTS.bytes), headers: { 'access-control-allow-origin': '*' } });
+        await held;
         return route.continue();
       }),
     });
@@ -238,16 +277,22 @@ const checks = {
     };
     await trouble('The line went dead');
     await shoot('offline');
+    await checkHelp(page, 'offline');
     mode = 'damaged';
     await trouble('Something else arrived');
     mode = 'online';
-    await wake(page);
+    const waking = wake(page);
+    await page.waitForSelector('.sign.warming');
+    await checkHelp(page, 'warming up');
+    release();
+    await waking;
     await context.close();
 
     const old = await open(DESKTOP, { name: 'trouble', before: (created) => created.addInitScript(() => { delete window.WebAssembly; }) });
     await old.page.click('#plug');
     await old.page.waitForFunction(() => document.querySelector('#sign-title').textContent === 'She will not fit in this box');
     await old.shoot('unsupported');
+    await checkHelp(old.page, 'unsupported');
     await old.context.close();
   },
 

@@ -1,6 +1,6 @@
 // Connects the visitor, the oracle, the model and the cabinet.
 import * as data from '../data/oracle.js';
-import { addWhisper, createCard } from './cards.js';
+import { addWhisper, createCard, createLinks } from './cards.js';
 import { Matcher, normalise } from './matcher.js';
 import { Oracle } from './oracle.js';
 import { Sound } from './sound.js';
@@ -206,6 +206,10 @@ page.sound.addEventListener('click', () => {
 });
 
 $('about-open').addEventListener('click', () => page.about.showModal());
+
+// The crisis check cannot catch everything, so the same lines are always one press away.
+$('help-links').append(createLinks(data.CRISIS.links));
+$('help-open').addEventListener('click', () => $('help').showModal());
 
 $('madame').addEventListener('click', () => {
   if (stage.mood !== 'awake') return;

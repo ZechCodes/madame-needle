@@ -21,7 +21,8 @@ export function createCard(card, question) {
   return item;
 }
 
-function createLinks(links) {
+/** The crisis lines, for the serious card and the help dialog. */
+export function createLinks(links) {
   const list = element('ul', 'card-links');
   for (const { label, href } of links) {
     const link = element('a', '', label);

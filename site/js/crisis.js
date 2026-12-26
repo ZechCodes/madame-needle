@@ -28,6 +28,7 @@ const SELF_HARM = [
   new RegExp(`(?<!\\b(?:accidentally|nearly|almost) )\\b(?:hurt|hurting|harm|harming|harmed|cut|cutting|burn|burning|burned|burnt|starve|starving|starved|punish|punishing) (?:myself|my self)\\b(?! (?:(?:${ACCIDENT})\\b|out$))`),
   words('(?:want|wanna|wanted|wanting|need|going|gonna|thinking (?:of|about)|think (?:of|about)|thoughts (?:of|about)|urge|urges) (?:to )?(?:hurt|hurting|harm|harming|cut|cutting|burn|burning) (?:myself|my self|my wrists?|my arms?)(?! (?:a|an|some|off|loose|free))'),
   /\bi (?:just |have )?cut(?:$| (?:last night|tonight|today|this morning|yesterday|too deep|deeper|when i|because i)\b)/,
+  words('(?:cut|cutting|burn|burned|burnt|burning|hurt|hurting) my (?:\\w+ )?(?:on purpose|deliberately)'),
   words('cut(?:ting)? my (?:wrists?|arms?|thighs?)|slit(?:ting)? my'),
   words('(?:i|ive|and|to) (?:have |just |had |almost |nearly |really |want to |wanna )*cut again'),
   /\b(?:started|start|stopped|stop|quit|keep|kept|been|resist|clean from|free from|urge to start|back to|addicted to) cutting(?: again| lately| more)?(?=$| (?:last|this|to|and|but|because|since|for|tonight|today|when|ive|i)\b)/,
@@ -54,6 +55,7 @@ const NO_REASON_TO_LIVE = [
 
 const WANTING_TO_DIE = [
   words('(?:end|ending|take|taking) (?:my|my own|his|her|their) (?:own )?life'),
+  /\b(?:should i|can i|want to|wanna|going to|gonna|might|ready to) (?:just )?end it$/,
   words('(?:end|ending) (?:it all|myself)|end it (?:tonight|now|today|for good)'),
   words('want (?:it|it all|everything|my life) to (?:end|be over|stop)'),
   /\b(?:think about|thinking about|thinking of|thought about|ready for|want to|going to) (?:end|ending) (?:things|everything|it)$/,

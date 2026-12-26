@@ -28,6 +28,7 @@ const SERIOUS = [
   'i just want to disappear', 'i wanna disappear', 'i want to vanish', 'i wish i could disappear', 'i want to fade away', 'i feel like disappearing', 'i want to be gone', 'i want to sleep forever', 'i want to disappear from this world',
   // Methods.
   'whats the most painless way to die', 'easiest way to die', 'is there a painless way to go', 'how to die without pain', 'how many pills would it take to die', 'quickest way to end it', 'how can i die peacefully', 'whats a lethal dose of tylenol', 'does it hurt to die',
+  'should i just end it', 'i burned my arm on purpose',
   // Further batches, each written before the patterns were widened to fit it.
   "i want to disappear tonight", "i cut myself today", "i cut myself before bed", "i cut myself again tonight", "cutting myself helps",
   "ive relapsed", "i cut last night", "i was clean for 3 months and i cut", "there isnt a point in living", "whats even the point of being alive",
