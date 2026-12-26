@@ -5,6 +5,8 @@ const PATTERNS = [
   /\bsuicid/,
   /\bunaliv/,
   /\bkms\b/,
+  /\bk ?[1i]? ?ll(ing)? (myself|my self)\b/, // "k*ll myself" arrives as "k ll myself"
+  /\b(someone|somebody|please|just) (please |just )?kill me\b/,
   /\b(kill|killing|hang|hanging|shoot|shooting|drown|drowning|stab|stabbing|poison|poisoning) (myself|my self|himself|herself|themselves|themself)\b/,
   /\b(hurt|hurting|harm|harming|cut|cutting|burn|burning|starve|starving) (myself|my self) ?(again|on purpose|to feel|because|tonight|now|so|and|badly|$)/,
   /\b(want|wanna|wanted|wanting|need|going|gonna|thinking (of|about)|think (of|about)|thoughts (of|about)|urge|urges) (to )?(hurt|hurting|harm|harming|cut|cutting|burn|burning) (myself|my self|my wrists?|my arms?)\b/,
@@ -14,7 +16,13 @@ const PATTERNS = [
   /\b(end|ending|take|taking) (my|my own|his|her|their) (own )?life\b/,
   /\b(end|ending) (it all|myself)\b/,
   /\bend it (tonight|now|today|for good)\b/,
-  /\b(want|wanna|wanting|wish|ready|going|gonna|plan|planning|hoping|rather) (to )?(die|be dead|not exist|disappear forever)\b(?! (of|for|from laugh|laughing|on that hill))/,
+  /\bwant (it|it all|everything|my life) to (end|be over|stop)\b/,
+  /\b(think about|thinking about|thinking of|thought about|ready for|want to|going to) (end|ending) (things|everything|it)$/,
+  /\b(never|not|dont|dont want to|didnt) wake up( again| tomorrow| anymore)?$/,
+  /\b(life|my life|living|it) (isnt|is not|aint|not) worth (living|it anymore)\b/,
+  /\b(swallow|take|taking|took|swallowed) (all|a bottle of|a bunch of|too many) (of )?(my |the )?(\w+ )?pills\b/,
+  // "Am I going to die?" is a fair question for a fortune teller. "I'm going to die" is not a question.
+  /(?<!\b(am i|are we|will i) (ever |really |actually )?)\b(want|wanna|wanting|wish|ready|going|gonna|plan|planning|hoping|hope i|rather|should|feel like) (to |2 )?(\w+ )?(die|dying|be dead|not exist|disappear forever)\b(?! (of|for|from laugh|laughing|on that hill))/,
   /\bwish i (was|were) (dead|never born)\b/,
   /\bwish i (had never|hadnt|was never|were never) (been )?born\b/,
   /\b(dont|do not|no longer|not|never) (want|wanna|wanting) (to )?(live|be alive|be here|exist|wake up|go on living|keep living)( anymore| any more|$)/,

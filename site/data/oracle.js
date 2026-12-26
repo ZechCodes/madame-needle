@@ -449,7 +449,7 @@ export const TOPICS = [
       'Your animal knows exactly what it did. It would like you to know it would do it again.',
       'I looked into the eyes of a cat once. We both saw the end of the world. She yawned.',
       'The creature loves you. Also it has been licking the thing you think it has been licking.',
-      'Dogs trust everybody. It is why they are never asked to run a casino.',
+      'It loves you without conditions. It would also sell you for ham. Both are true.',
       'The ball shows {pet} in a small crown. I did not ask questions. One does not, of royalty.',
       '{pet} has been to see me already. We have an understanding. You are in it as "staff".',
     ],
@@ -471,7 +471,7 @@ export const TOPICS = [
     ],
     replies: [
       'I see a meeting. It could have been an email. The email could have been silence.',
-      'Somebody is about to say "circle back". Leave through the nearest window. It is a ground floor. Probably.',
+      'Somebody is about to say "circle back". Hide in the stationery cupboard. I will say you were never here.',
       'You will be promoted to doing two jobs. Congratulations to the company.',
       'I have had one job for fifty years and my uniform is a scarf. Aim lower, darling. It is lovely here.',
       'Beware {person}. Not for any mystical reason. I simply dislike the energy.',
@@ -784,15 +784,15 @@ export const CONFUSED = {
 // For messages about suicide or self-harm. No jokes and no character here.
 export const CRISIS = {
   first:
-    'I\'m stepping out of the act for this one. I\'m only a toy in a web page, but what you wrote matters, and you deserve a real person right now. ' +
-    'If you or someone else might be in danger, please call your local emergency number. ' +
-    'If you can, tell someone you trust how bad it is, or contact a crisis line. They will listen, and you don\'t need the right words.',
+    'I\'m stepping out of the act. I\'m only a toy in a web page, but what you wrote matters. ' +
+    'If anyone is in danger right now, call your local emergency number. ' +
+    'If not, please talk to someone you trust or to a crisis line.',
   after:
     'Still no act. I can\'t give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. ' +
     'It isn\'t. If there is any immediate danger, call your local emergency number.',
   links: [
-    { label: 'US and Canada: call or text 988', href: 'tel:988' },
-    { label: 'UK and Ireland: Samaritans, call 116 123', href: 'tel:116123' },
-    { label: 'Anywhere else: findahelpline.com', href: 'https://findahelpline.com/' },
+    { label: 'US, Canada: call or text 988', href: 'tel:988' },
+    { label: 'UK, Ireland: call 116 123', href: 'tel:116123' },
+    { label: 'Elsewhere: findahelpline.com', href: 'https://findahelpline.com/' },
   ],
 };
