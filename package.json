@@ -1,0 +1,24 @@
+{
+  "name": "madame-needle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A haunted arcade fortune teller who is also a cactus. Runs entirely in the browser.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs site",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "model": "node scripts/fetch-model.mjs",
+    "vectors": "node scripts/train.mjs",
+    "eval": "node scripts/evaluate.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "social": "node scripts/social-image.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
