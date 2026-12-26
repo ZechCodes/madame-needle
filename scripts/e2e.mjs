@@ -122,6 +122,9 @@ const checks = {
     report.desktopReplyMs = median(answers.map(({ reply }) => reply));
     report.desktopWhisperMs = median(answers.map(({ whisperAfter }) => whisperAfter));
     assert.equal(answers[2].title, answers[1].title, '"why?" stays on the topic');
+    assert.deepEqual(await page.locator('.card-question').allTextContents(), answers.map(({ asked }) => asked).reverse(), 'every question is on its card, newest first');
+    const spoken = await page.locator('#announcer').textContent();
+    assert.ok(spoken.includes(answers.at(-1).whisper), 'the last whisper was announced');
     assert.equal(await page.locator('.cards img, .cards b').count(), 0, 'visitor text is never HTML');
     await page.waitForTimeout(1200);
     await shoot('4-conversation');

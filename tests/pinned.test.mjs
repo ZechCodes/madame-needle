@@ -1,0 +1,26 @@
+// A long visit, pinned word for word. It fails on any change in reply choice, memory or screening,
+// so a reshaping of the code can be shown to change nothing.
+// After a deliberate change: UPDATE_PINNED=1 npm test
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { test } from 'node:test';
+import * as data from '../site/data/oracle.js';
+import { Oracle } from '../site/js/oracle.js';
+import { normalise } from '../site/js/matcher.js';
+import { VISIT, scoreByKeyword, seededRandom } from './support.mjs';
+
+const PINNED = new URL('./fixtures/pinned-visit.json', import.meta.url);
+
+function play(seed) {
+  const oracle = new Oracle({ matcher: scoreByKeyword, data, random: seededRandom(seed) });
+  return VISIT.map((message) => {
+    const card = oracle.screen(message) ?? oracle.answer(message, normalise(message) ? [] : null);
+    return { message, ...card, links: card.links?.length };
+  });
+}
+
+test('a whole visit goes exactly as it did before', () => {
+  const visits = JSON.parse(JSON.stringify([1, 2, 3].map(play)));
+  if (process.env.UPDATE_PINNED) writeFileSync(PINNED, `${JSON.stringify(visits, null, 1)}\n`);
+  assert.deepEqual(visits, JSON.parse(readFileSync(PINNED, 'utf8')));
+});

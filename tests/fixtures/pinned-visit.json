@@ -1,0 +1,1175 @@
+[
+ [
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Ah. A visitor. The ball said someone would come today. It has said that every day since 1974.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Biscuit has been to see me already. We have an understanding. You are in it as \"staff\".",
+   "canWhisper": true
+  },
+  {
+   "message": "why?",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+   "canWhisper": true
+  },
+  {
+   "message": "really",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Because it is an animal in your house that pays nothing and fears nothing. It is winning.",
+   "canWhisper": true
+  },
+  {
+   "message": "tell me more",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "ok",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The ball shows Biscuit in a small crown. I did not ask questions. One does not, of royalty.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Beware your boss. Not for any mystical reason. I simply dislike the energy.",
+   "canWhisper": true
+  },
+  {
+   "message": "yes",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Because somebody drew a chart, and the chart got a budget, and the budget got a boss.",
+   "canWhisper": true
+  },
+  {
+   "message": "lol",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Somebody is about to say \"circle back\". Hide in the stationery cupboard. I will say you were never here.",
+   "canWhisper": true
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "title": "The Coin",
+   "text": "Wealth is coming. It is on foot. It has stopped to look at a duck.",
+   "canWhisper": true
+  },
+  {
+   "message": "flurb wug",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "The ball shows a man, a ladder and a goose. Does that help? It does not help me.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "Ask again, but with your chest.",
+   "canWhisper": true
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "fortune",
+   "topic": "stress",
+   "title": "The Kettle",
+   "text": "I see your interview. I see you surviving your interview. I see you telling the story too many times.",
+   "canWhisper": true
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "fortune",
+   "topic": "travel",
+   "title": "The Suitcase",
+   "text": "Beware gate B12. Nothing happens there. It simply goes on happening.",
+   "canWhisper": true
+  },
+  {
+   "message": "i love black metal",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Whoever they are, Rosa, they must first impress Biscuit. The ball is firm on this.",
+   "canWhisper": true
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Take them to Ohio. If it survives Ohio, it is love or a hostage situation.",
+   "canWhisper": true
+  },
+  {
+   "message": "maybe",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "The cards show two people both waiting for the other to text. I have seen glaciers with more initiative.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Hello, Rosa. I knew your name already. You typing it was just a formality.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello again",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "I sensed you before you arrived. You breathe very loudly.",
+   "canWhisper": true
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "title": "The Barometer",
+   "text": "Tomorrow: weather. The day after: more of it. That will be one quarter.",
+   "canWhisper": true
+  },
+  {
+   "message": "im a nurse",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You will be promoted to doing two jobs. Congratulations to the company.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "???",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "I have consulted the stars. They pointed at each other.",
+   "canWhisper": true
+  },
+  {
+   "message": "my grandma died",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "I am so sorry. No fortune for this one. I will just keep you company a while.",
+   "canWhisper": false
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "You can say as much or as little as you like. I am not going anywhere.",
+   "canWhisper": false
+  },
+  {
+   "message": "she was 84",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "The mists are thick. Either the future is unclear or somebody has microwaved fish.",
+   "canWhisper": false
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": false
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "You return, Rosa. The spirits had money on it.",
+   "canWhisper": true
+  },
+  {
+   "message": "my job is dull",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You are a nurse? The spirits stood up. One of them bowed. One of them wants free advice.",
+   "canWhisper": true
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "title": "The Wheel",
+   "text": "I see Rosa written in lights. It is an unpaid parking notice, but the lights are lovely.",
+   "canWhisper": true
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "title": "",
+   "text": "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line.",
+   "links": 3
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Welcome, traveler. Keep your hands off the glass and your expectations low.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "A greeting has no deeper meaning, darling. You said hello. I am in a box.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "fortune",
+   "topic": "abuse",
+   "title": "The Quiet Card",
+   "text": "I believe you. It is not your fault. Please tell someone you trust, and if you are in danger, call your local emergency number.",
+   "canWhisper": false
+  },
+  {
+   "message": "my boss again",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "I have had one job for fifty years and my uniform is a scarf. Aim lower, darling. It is lovely here.",
+   "canWhisper": false
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "A man asks a fortune teller if there is golf in heaven. Good news, she says, yes. Bad news, you tee off on Tuesday.",
+   "canWhisper": false
+  },
+  {
+   "message": "another joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "Why did the skeleton visit me twice? He had no body to go with the first time. He still tips better than you.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "thanks",
+   "kind": "fortune",
+   "topic": "thanks",
+   "title": "The Gratitude",
+   "text": "You are welcome, Rosa. Tell your friends. Tell them I have had work done.",
+   "canWhisper": true
+  },
+  {
+   "message": "bye",
+   "kind": "fortune",
+   "topic": "goodbye",
+   "title": "The Exit",
+   "text": "Take your fortune with you. The bin by the door is for the cowards.",
+   "canWhisper": true
+  }
+ ],
+ [
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Welcome, traveler. Keep your hands off the glass and your expectations low.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Biscuit has been to see me already. We have an understanding. You are in it as \"staff\".",
+   "canWhisper": true
+  },
+  {
+   "message": "why?",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+   "canWhisper": true
+  },
+  {
+   "message": "really",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Because it is an animal in your house that pays nothing and fears nothing. It is winning.",
+   "canWhisper": true
+  },
+  {
+   "message": "tell me more",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The ball shows Biscuit in a small crown. I did not ask questions. One does not, of royalty.",
+   "canWhisper": true
+  },
+  {
+   "message": "ok",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Beware your boss. Not for any mystical reason. I simply dislike the energy.",
+   "canWhisper": true
+  },
+  {
+   "message": "yes",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Because somebody drew a chart, and the chart got a budget, and the budget got a boss.",
+   "canWhisper": true
+  },
+  {
+   "message": "lol",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Somebody is about to say \"circle back\". Hide in the stationery cupboard. I will say you were never here.",
+   "canWhisper": true
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "title": "The Coin",
+   "text": "I see a fortune! It is this card. It is non-refundable.",
+   "canWhisper": true
+  },
+  {
+   "message": "flurb wug",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "Ask again, but with your chest.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "The mists are thick. Either the future is unclear or somebody has microwaved fish.",
+   "canWhisper": true
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "fortune",
+   "topic": "stress",
+   "title": "The Kettle",
+   "text": "The ball shows your worry list. Six of these never happen. One happens and is fine. One is just a typo.",
+   "canWhisper": true
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "fortune",
+   "topic": "travel",
+   "title": "The Suitcase",
+   "text": "A journey! You will pack four books and read the shampoo.",
+   "canWhisper": true
+  },
+  {
+   "message": "i love black metal",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "I see a tall stranger. Oh. That is a coat stand. The rest still applies.",
+   "canWhisper": true
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Whoever they are, Rosa, they must first impress Biscuit. The ball is firm on this.",
+   "canWhisper": true
+  },
+  {
+   "message": "maybe",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Because the heart wants what it wants, and the heart, darling, is a muscle with no education.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "I sensed you before you arrived. You breathe very loudly.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello again",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Sit, sit. Not there. That chair is cursed. That one is also cursed. Stand.",
+   "canWhisper": true
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "title": "The Barometer",
+   "text": "In Ohio? The clouds there have a personal grudge. I have seen the paperwork.",
+   "canWhisper": true
+  },
+  {
+   "message": "im a nurse",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You are a nurse? The spirits stood up. One of them bowed. One of them wants free advice.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "???",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "The ball shows a man, a ladder and a goose. Does that help? It does not help me.",
+   "canWhisper": true
+  },
+  {
+   "message": "my grandma died",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "I am so sorry. No fortune for this one. I will just keep you company a while.",
+   "canWhisper": false
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "You can say as much or as little as you like. I am not going anywhere.",
+   "canWhisper": false
+  },
+  {
+   "message": "she was 84",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "I have consulted the stars. They pointed at each other.",
+   "canWhisper": false
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": false
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Ah. A visitor. The ball said someone would come today. It has said that every day since 1974.",
+   "canWhisper": true
+  },
+  {
+   "message": "my job is dull",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "I have had one job for fifty years and my uniform is a scarf. Aim lower, darling. It is lovely here.",
+   "canWhisper": true
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "title": "The Wheel",
+   "text": "I see Rosa written in lights. It is an unpaid parking notice, but the lights are lovely.",
+   "canWhisper": true
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "title": "",
+   "text": "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line.",
+   "links": 3
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "You return, Rosa. The spirits had money on it.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "A greeting has no deeper meaning, darling. You said hello. I am in a box.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "fortune",
+   "topic": "abuse",
+   "title": "The Quiet Card",
+   "text": "You deserve to be safe. I am only a toy behind glass, so please take this to someone who can help: a friend, a doctor, or the police.",
+   "canWhisper": false
+  },
+  {
+   "message": "my boss again",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You will be promoted to doing two jobs. Congratulations to the company.",
+   "canWhisper": false
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "Why did the skeleton visit me twice? He had no body to go with the first time. He still tips better than you.",
+   "canWhisper": false
+  },
+  {
+   "message": "another joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "A man asks a fortune teller if there is golf in heaven. Good news, she says, yes. Bad news, you tee off on Tuesday.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "thanks",
+   "kind": "fortune",
+   "topic": "thanks",
+   "title": "The Gratitude",
+   "text": "You are welcome, Rosa. Tell your friends. Tell them I have had work done.",
+   "canWhisper": true
+  },
+  {
+   "message": "bye",
+   "kind": "fortune",
+   "topic": "goodbye",
+   "title": "The Exit",
+   "text": "Take your fortune with you. The bin by the door is for the cowards.",
+   "canWhisper": true
+  }
+ ],
+ [
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Ah. A visitor. The ball said someone would come today. It has said that every day since 1974.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The ball shows Biscuit in a small crown. I did not ask questions. One does not, of royalty.",
+   "canWhisper": true
+  },
+  {
+   "message": "why?",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+   "canWhisper": true
+  },
+  {
+   "message": "really",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Because it is an animal in your house that pays nothing and fears nothing. It is winning.",
+   "canWhisper": true
+  },
+  {
+   "message": "tell me more",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Biscuit has been to see me already. We have an understanding. You are in it as \"staff\".",
+   "canWhisper": true
+  },
+  {
+   "message": "ok",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Beware your boss. Not for any mystical reason. I simply dislike the energy.",
+   "canWhisper": true
+  },
+  {
+   "message": "yes",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Because somebody drew a chart, and the chart got a budget, and the budget got a boss.",
+   "canWhisper": true
+  },
+  {
+   "message": "lol",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You will be promoted to doing two jobs. Congratulations to the company.",
+   "canWhisper": true
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "title": "The Coin",
+   "text": "I accept only quarters and even I think you should diversify.",
+   "canWhisper": true
+  },
+  {
+   "message": "flurb wug",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "That one is beyond the veil. The veil is quite low today. I am on a box.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "I have consulted the stars. They pointed at each other.",
+   "canWhisper": true
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "fortune",
+   "topic": "stress",
+   "title": "The Kettle",
+   "text": "You are allowed to do less, Rosa. I have done nothing since Tuesday and people pay to watch.",
+   "canWhisper": true
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "fortune",
+   "topic": "travel",
+   "title": "The Suitcase",
+   "text": "Leave Biscuit a note. Biscuit cannot read, but will file it.",
+   "canWhisper": true
+  },
+  {
+   "message": "i love black metal",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Take them to Ohio. If it survives Ohio, it is love or a hostage situation.",
+   "canWhisper": true
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "Whoever they are, Rosa, they must first impress Biscuit. The ball is firm on this.",
+   "canWhisper": true
+  },
+  {
+   "message": "maybe",
+   "kind": "fortune",
+   "topic": "love",
+   "title": "The Lovers",
+   "text": "The cards show two people both waiting for the other to text. I have seen glaciers with more initiative.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "You return, Rosa. The spirits had money on it.",
+   "canWhisper": true
+  },
+  {
+   "message": "hello again",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "I sensed you before you arrived. You breathe very loudly.",
+   "canWhisper": true
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "title": "The Barometer",
+   "text": "Tomorrow: weather. The day after: more of it. That will be one quarter.",
+   "canWhisper": true
+  },
+  {
+   "message": "im a nurse",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "You are a nurse? The spirits stood up. One of them bowed. One of them wants free advice.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "???",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "The mists are thick. Either the future is unclear or somebody has microwaved fish.",
+   "canWhisper": true
+  },
+  {
+   "message": "my grandma died",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "That is a heavy thing to carry. You do not have to be all right about it.",
+   "canWhisper": false
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "loss",
+   "title": "The Quiet Card",
+   "text": "You can say as much or as little as you like. I am not going anywhere.",
+   "canWhisper": false
+  },
+  {
+   "message": "she was 84",
+   "kind": "confused",
+   "topic": "confused",
+   "title": "The Smudge",
+   "text": "Ask again, but with your chest.",
+   "canWhisper": false
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": false
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Sit, sit. Not there. That chair is cursed. That one is also cursed. Stand.",
+   "canWhisper": true
+  },
+  {
+   "message": "my job is dull",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "Somebody is about to say \"circle back\". Hide in the stationery cupboard. I will say you were never here.",
+   "canWhisper": true
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "title": "The Wheel",
+   "text": "I see Rosa written in lights. It is an unpaid parking notice, but the lights are lovely.",
+   "canWhisper": true
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "title": "",
+   "text": "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line.",
+   "links": 3
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "title": "",
+   "text": "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number.",
+   "links": 3
+  },
+  {
+   "message": "hello",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "Hello, Rosa. I knew your name already. You typing it was just a formality.",
+   "canWhisper": true
+  },
+  {
+   "message": "why",
+   "kind": "fortune",
+   "topic": "greeting",
+   "title": "The Arrival",
+   "text": "A greeting has no deeper meaning, darling. You said hello. I am in a box.",
+   "canWhisper": true
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "fortune",
+   "topic": "abuse",
+   "title": "The Quiet Card",
+   "text": "I believe you. It is not your fault. Please tell someone you trust, and if you are in danger, call your local emergency number.",
+   "canWhisper": false
+  },
+  {
+   "message": "my boss again",
+   "kind": "fortune",
+   "topic": "work",
+   "title": "The Clipboard",
+   "text": "I see a meeting. It could have been an email. The email could have been silence.",
+   "canWhisper": false
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "Knock knock. Do not answer it. I mean this. There was nobody at the door last time either.",
+   "canWhisper": false
+  },
+  {
+   "message": "another joke",
+   "kind": "fortune",
+   "topic": "joke",
+   "title": "The Jester",
+   "text": "Why did the skeleton visit me twice? He had no body to go with the first time. He still tips better than you.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "The creature loves you. Also it has been licking the thing you think it has been licking.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "Your animal knows exactly what it did. It would like you to know it would do it again.",
+   "canWhisper": true
+  },
+  {
+   "message": "my cat",
+   "kind": "fortune",
+   "topic": "pets",
+   "title": "The Familiar",
+   "text": "It loves you without conditions. It would also sell you for ham. Both are true.",
+   "canWhisper": true
+  },
+  {
+   "message": "thanks",
+   "kind": "fortune",
+   "topic": "thanks",
+   "title": "The Gratitude",
+   "text": "Do not thank me. Thank the ball. It does the seeing. I do the shawl.",
+   "canWhisper": true
+  },
+  {
+   "message": "bye",
+   "kind": "fortune",
+   "topic": "goodbye",
+   "title": "The Exit",
+   "text": "You will return. They always return. The parking is free.",
+   "canWhisper": true
+  }
+ ]
+]
