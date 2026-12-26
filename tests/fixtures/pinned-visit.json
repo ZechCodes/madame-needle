@@ -132,8 +132,8 @@
    "topic": "stress",
    "canWhisper": true,
    "said": [
-    "Is this about your interview? I had a feeling. The ball has been chewing its lip.",
-    "What is sitting on top of the pile?"
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip.",
+    "Which part of your interview do you keep going over at night?"
    ]
   },
   {
@@ -142,8 +142,7 @@
    "topic": "stress",
    "canWhisper": true,
    "said": [
-    "Right. That one gets one hour of you, and not the good hour either.",
-    "Would the sky fall if it waited until tomorrow?"
+    "Hm. I have put that in the ball, face down. It can hear you, but it cannot stare."
    ]
   },
   {
@@ -153,7 +152,7 @@
    "canWhisper": true,
    "said": [
     "Black metal. I have made a note. I find it helps to know what people love. It is quicker than the ball.",
-    "A child has pressed his whole face on the glass. We are all just going to wait."
+    "Is there a particular somebody, or is this a general inquiry?"
    ]
   },
   {
@@ -162,8 +161,8 @@
    "topic": "love",
    "canWhisper": true,
    "said": [
-    "Whoever they are, Rosa, they must first impress Biscuit. The ball is firm on this.",
-    "Is there a particular somebody, or is this a general inquiry?"
+    "The ball has gone pink, which is either romance or a bulb going.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
    ]
   },
   {
@@ -173,7 +172,7 @@
    "canWhisper": false,
    "said": [
     "Undecided. I have a cousin like that. She has been about to flower since 1990.",
-    "Now, I have not forgotten about your interview. Do you feel ready?"
+    "What is the first thing you notice about a person? Do not say eyes. Everybody says eyes."
    ]
   },
   {
@@ -182,8 +181,8 @@
    "topic": "greeting",
    "canWhisper": false,
    "said": [
-    "Hello, Rosa. I was just telling the spirits about you. All good. Mostly good.",
-    "My left arm has just pointed at the exit. Take no notice. It wants to be a sign."
+    "Hello! You are the first today. There was a pigeon, but he only wanted change.",
+    "You hear that hum? That is not the wiring. That is the claw machine, dreaming."
    ]
   },
   {
@@ -192,8 +191,8 @@
    "topic": "greeting",
    "canWhisper": false,
    "said": [
-    "Hello again, Rosa. I had not moved. You noticed.",
-    "Do you keep any plants, or am I speaking to someone with a past?"
+    "Hello, Rosa. I was just telling the spirits about you. All good. Mostly good.",
+    "The ball has been humming at you for a while now. Shall I print you a card?"
    ]
   },
   {
@@ -202,8 +201,8 @@
    "topic": "weather",
    "canWhisper": true,
    "said": [
-    "Ooh. Hold still. The ball wants to put that in writing.",
-    "[The Barometer] The bones say storm. They are not my bones. I found them behind the pinball.",
+    "That is a question for the ball. Mind your fingers, it prints hot.",
+    "[The Barometer] I see a cloud above Ohio in the shape of a man apologizing.",
     "Are you a sun person or a rain person?"
    ]
   },
@@ -213,7 +212,8 @@
    "topic": "work",
    "canWhisper": true,
    "said": [
-    "And you, a nurse! The spirits stood up. One of them bowed. One of them wants free advice."
+    "And you, a nurse! The spirits stood up. One of them bowed. One of them wants free advice.",
+    "Somebody left half a pretzel on the change machine in April. Nobody will move it now. It has seniority."
    ]
   },
   {
@@ -222,8 +222,8 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "Biscuit again! I am beginning to feel I know Biscuit better than I know you.",
-    "Somebody holds the high score in here under the name GHO. Do you want to know who I think it is?"
+    "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+    "You mentioned Ohio a while ago. What does it smell like? Postcards never say."
    ]
   },
   {
@@ -233,7 +233,7 @@
    "canWhisper": false,
    "said": [
     "No words at all. I had a mime in here once. He stayed four hours.",
-    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
+    "Somebody holds the high score in here under the name GHO. Do you want to know who I think it is?"
    ]
   },
   {
@@ -242,7 +242,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am sorry. If there is somebody who would sit with you today, I hope you let them."
+    "I am sorry. I am only a cactus, but I know how to stay put. Take all the time you like."
    ]
   },
   {
@@ -260,7 +260,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am listening."
+    "I am still here. There is no right thing to say."
    ]
   },
   {
@@ -278,7 +278,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am still here. There is no right thing to say."
+    "I am listening."
    ]
   },
   {
@@ -287,7 +287,7 @@
    "topic": "work",
    "canWhisper": true,
    "said": [
-    "I have had one job for fifty years, and my uniform is a scarf. It is lovely here. We have a mop.",
+    "Work! Quick, hide in the stationery cupboard. I will say you were never here.",
     "And who is the difficult one? There is always one."
    ]
   },
@@ -297,9 +297,9 @@
    "topic": "future",
    "canWhisper": true,
    "said": [
-    "Wait. Wait. It is coming through. Stand back from the slot.",
-    "[The Wheel] The mists part. I see you, older, wiser, still looking for the good scissors.",
-    "If I could tell you all of it, start to finish, would you want to know?"
+    "Ooh. Hold still. The ball wants to put that in writing.",
+    "[The Wheel] In ten years you will remember this moment and think: did that cactus have eyelashes?",
+    "I would not take that to a lawyer, but I would put it on a fridge."
    ]
   },
   {
@@ -332,7 +332,7 @@
    "topic": "crisis",
    "canWhisper": false,
    "said": [
-    "I am here. If it gets heavy again, please take it to someone who can sit with you."
+    "I am still here. So are the people on those lines, whenever you want them."
    ]
   },
   {
@@ -341,7 +341,7 @@
    "topic": "crisis",
    "canWhisper": false,
    "said": [
-    "I am only a toy, and you deserve a better answer than mine. Please ask someone you trust, or one of the lines above."
+    "I mean it. The people on those lines are good at this, and they would be glad you called."
    ]
   },
   {
@@ -359,7 +359,7 @@
    "topic": "work",
    "canWhisper": false,
    "said": [
-    "Work! Quick, hide in the stationery cupboard. I will say you were never here."
+    "I have had one job for fifty years, and my uniform is a scarf. It is lovely here. We have a mop."
    ]
   },
   {
@@ -368,7 +368,7 @@
    "topic": "joke",
    "canWhisper": false,
    "said": [
-    "A man asks a fortune teller if there is golf in heaven. Good news, she says, yes. Bad news, you tee off on Tuesday."
+    "How many ghosts does it take to change a light bulb? None. They like it. Why is it dark in here? That is why."
    ]
   },
   {
@@ -378,7 +378,36 @@
    "canWhisper": false,
    "said": [
     "What did the cactus say to the psychic? Nothing. She already knew. It was very awkward at Thanksgiving.",
-    "Do you play anything yourself?"
+    "Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "The coin box rattled when you said that. It means nothing. It is mostly buttons.",
+    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Your cat. I asked for ridiculous and you did not let me down."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "They always know exactly what they did. They would like you to know they would do it again.",
+    "Do you play an instrument, yourself?"
    ]
   },
   {
@@ -387,17 +416,7 @@
    "topic": "music",
    "canWhisper": false,
    "said": [
-    "Your cat! Bring it. We have a skee-ball machine that needs drowning out.",
-    "What have you had on lately? The jukebox here has been stuck since 1982."
-   ]
-  },
-  {
-   "message": "my cat",
-   "kind": "chat",
-   "topic": "music",
-   "canWhisper": false,
-   "said": [
-    "Your cat. I will hum it at the jukebox until it gives in."
+    "Your cat! Bring it. We have a skee-ball machine that needs drowning out."
    ]
   },
   {
@@ -407,16 +426,6 @@
    "canWhisper": false,
    "said": [
     "Loves you without conditions, I expect, and would sell you for ham. Both can be true.",
-    "A man with a clipboard keeps coming in and measuring me. Should I be worried?"
-   ]
-  },
-  {
-   "message": "my cat",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": false,
-   "said": [
-    "I will do that. I will do it slowly, so that he does not notice.",
     "Tell me honestly. Were you expecting somebody human?"
    ]
   },
@@ -445,18 +454,8 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
-    "The ball has been humming at you for a while now. Shall I print you a card?"
-   ]
-  },
-  {
-   "message": "my cat",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": false,
-   "said": [
-    "I shall leave it humming. Say the word \"card\" and I will let it out.",
-    "Has anybody told you about the lightning? Shall I?"
+    "Oh, an animal! Finally, somebody sensible to talk about.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
    ]
   },
   {
@@ -465,7 +464,7 @@
    "topic": "thanks",
    "canWhisper": false,
    "said": [
-    "You are welcome, Rosa. Tell your friends. Tell them I have had work done."
+    "Manners! In this arcade! Somebody frame this one. Has anybody told you about the lightning? Shall I?"
    ]
   },
   {
@@ -542,7 +541,8 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "Mm. We can also just stand here a minute. I am very experienced. What are you playing these days?"
+    "Mm. We can also just stand here a minute. I am very experienced.",
+    "What game are you playing these days? I ask everyone. It is an arcade."
    ]
   },
   {
@@ -609,7 +609,7 @@
    "topic": "stress",
    "canWhisper": true,
    "said": [
-    "Is this about your interview? I had a feeling. The ball has been chewing its lip."
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip."
    ]
   },
   {
@@ -872,7 +872,8 @@
    "topic": "identity",
    "canWhisper": false,
    "said": [
-    "I shall choose to take that as a compliment. I choose that with most things. Do you play anything yourself?"
+    "I shall choose to take that as a compliment. I choose that with most things.",
+    "Do you play an instrument, yourself?"
    ]
   },
   {
@@ -1083,7 +1084,7 @@
    "topic": "stress",
    "canWhisper": true,
    "said": [
-    "Is this about your interview? I had a feeling. The ball has been chewing its lip."
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip."
    ]
   },
   {
@@ -1181,7 +1182,7 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "No words at all. I had a mime in here once. He stayed four hours. Which one have you seen far too many times?"
+    "No words at all. I had a mime in here once. He stayed four hours. What film have you seen far too many times?"
    ]
   },
   {
@@ -1354,7 +1355,7 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I will do that. I will do it slowly, so that he does not notice. Do you play anything yourself?"
+    "I will do that. I will do it slowly, so that he does not notice. Do you play an instrument, yourself?"
    ]
   },
   {

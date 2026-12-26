@@ -100,9 +100,10 @@ export class Prompter {
     return this.#questions.find((question) => question.id === id && this.#isAskable(question));
   }
 
-  #isAskable({ id, ask, learns, spooky, topic, early, after = 0 }) {
+  #isAskable({ id, ask, learns, unless, spooky, topic, early, after = 0 }) {
     if (this.#asked.has(id) || this.#turn < after || (early && this.#turn > 3)) return false;
     if (this.#isTender && (spooky || TENDER_TOPICS.has(topic))) return false;
+    if (unless && this.#memory.recall(unless)) return false;
     // "Your cat" is known, but not by name.
     if (learns && this.#memory.recall(learns) && !(learns === 'pet' && this.#memory.recall('pet').startsWith('your '))) return false;
     return this.#memory.fill(ask) !== null;

@@ -15,6 +15,7 @@
 //   recall    said much later, about {it}
 //   again     repeats the question to somebody who only said hello, or "ok"
 //   prompted  only makes sense straight after a message about its topic
+//   unless    a slot which, once known, makes the question a silly one to ask
 //   anytime   has a topic, but can be raised out of nowhere too
 //   chained   only makes sense after the answer it follows. `early` and `after` keep a question to
 //             the first few turns, or for later than a given turn.
@@ -184,17 +185,25 @@ export const QUESTIONS = [
     ask: 'Is there somebody out there you can tell, too? Somebody with arms that bend?',
     yes: ['Good. Tell them today. Use small words, or no words and a sandwich.'],
     no: ['Then I am glad you told me, at least. I am only a cactus, but I am a cactus who is listening.'],
-    got: ['Good. Go and be near them. That is worth more than anything I print.'],
+    got: ['Then start there. It does not have to be a long talk. It can be a sandwich.'],
     other: ['Whoever is nearest, then. Nearest will do.'],
   },
   {
-    id: 'biggest', prompted: true, topic: 'stress', near: ['work', 'school', 'money', 'family', 'love', 'health', 'travel', 'code', 'sad', 'sleep', 'games', 'movies', 'goodbye'],
+    id: 'biggest', prompted: true, unless: 'event', topic: 'stress', near: ['work', 'school', 'money', 'family', 'love', 'health', 'travel', 'code', 'sad', 'sleep', 'games', 'movies', 'goodbye'],
     ask: 'What is sitting on top of the pile?',
     got: ['{it}. All right. Now we have its name, it is already smaller.', 'Right. That one gets one hour of you, and not the good hour either.'],
     no: ['No single thing, just the pile. That is the worst sort. Take one off the top and do not look down.'],
     other: ['Right. That one gets one hour of you, and not the good hour either.'],
     recall: 'You had a pile earlier, with something on top of it. {it}. Remember, it only gets an hour.',
     then: 'can-wait',
+  },
+  {
+    id: 'event-fear', prompted: true, topic: 'stress', near: ['work', 'school', 'money', 'family', 'love', 'sad', 'angry', 'health', 'sleep', 'travel', 'meaning'],
+    ask: 'Which part of {event} do you keep going over at night?',
+    got: ['Hm. I have put that in the ball, face down. It can hear you, but it cannot stare.'],
+    no: ['No one part. The whole thing, in a coat. Then we go around the back of it and take the coat.'],
+    other: ['Hm. I have put that in the ball, face down. It can hear you, but it cannot stare.'],
+    mine: ['Mine is the day they service the light bulbs. I am in the dark for eleven minutes and nobody holds my arm.'],
   },
   {
     id: 'can-wait', chained: true, topic: 'stress', near: ['work', 'school'],
@@ -468,7 +477,7 @@ export const QUESTIONS = [
   },
   {
     id: 'instrument', anytime: true, topic: 'music', near: ['games', 'school'],
-    ask: 'Do you play anything yourself?',
+    ask: 'Do you play an instrument, yourself?',
     yes: ['I thought so. Your typing has rhythm. The spelling is jazz.'],
     no: ['Me neither. I was asked to be a maraca, and I said yes too fast.'],
     got: ['{it}! Bring it. We have a skee-ball machine that needs drowning out.'],
@@ -477,7 +486,7 @@ export const QUESTIONS = [
   },
   {
     id: 'rewatch', anytime: true, topic: 'movies', near: ['code', 'pets', 'money', 'ghosts', 'games', 'love', 'food', 'family', 'music', 'travel', 'sleep', 'weather', 'insult', 'greeting'],
-    ask: 'Which one have you seen far too many times?',
+    ask: 'What film have you seen far too many times?',
     got: ['{it}. And you know every line, and you say them out loud, and someone has asked you to stop.', 'I have only ever seen the back of a television. The sound was marvellous.'],
     no: ['None? You move on. A clean break every time. I find that chilling.'],
     other: ['I have only ever seen the back of a television. The sound was marvellous.'],
@@ -485,7 +494,7 @@ export const QUESTIONS = [
   },
   {
     id: 'playing', anytime: true, topic: 'games', near: ['music', 'code', 'movies', 'ghosts', 'food', 'pets', 'bored', 'weather', 'love', 'travel'],
-    ask: 'What are you playing these days?',
+    ask: 'What game are you playing these days? I ask everyone. It is an arcade.',
     got: ['{it}. And you said "one more" and then it got light outside.', 'The machines in here heard you and they are pretending not to be hurt.'],
     no: ['Nothing? Come by after closing. The air hockey ghost is desperate.'],
     other: ['The machines in here heard you and they are pretending not to be hurt.'],
@@ -558,7 +567,7 @@ export const QUESTIONS = [
   // The other side
   {
     id: 'seen-one', anytime: true, topic: 'ghosts', spooky: true, near: ['family', 'movies', 'sleep'],
-    ask: 'Have you ever seen one yourself?',
+    ask: 'Have you ever seen a ghost yourself?',
     yes: ['I believe you. They like you, then. They do not turn up for just anyone. They never turn up for the landlord.'],
     no: ['They have seen you. Do not worry. They said you seemed nice.'],
     got: ['That was almost certainly one. Or a coat. The coats in here are also something.'],

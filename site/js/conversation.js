@@ -25,6 +25,8 @@ const STILL_HURTS = /\b(?:hurts?|hurting|miss (?:him|her|them|it|my)|cry|cries|c
 
 // How sure the matcher must be that a message is about something else than her question.
 const CHANGE = { afterTurningWord: 0.4, social: 0.5, plain: 0.55, aboutMe: 0.45, afterYesOrNo: 0.65, whileQuiet: 0.6, whileQuietAsking: 0.45, scrap: 0.45, short: 0.55, aboutThem: 0.75 };
+/** "My car broke down again" is no answer to "what is your name?", whatever it is about. */
+const STATEMENT = /^(?:(?:so|well|oh|um|uh|yeah|ok|okay|and|also) )*(?:i|im|ive|id|my|we|weve|our|the|theres|there|theyre|this|that|today|yesterday) (?!.*\b(?:names?|named|call(?:s|ed)?)\b)(?:\S+ ){2,}\S+/;
 const TURNING_WORD = /\b(?:but|actually|anyway|instead|by the way|btw|speaking of|different subject|change the subject)\b/;
 const SOCIAL_TOPICS = new Set(['greeting', 'goodbye', 'thanks', 'joke', 'insult', 'compliment', 'identity', 'howareyou']);
 // Shortly after a loss or abuse, these still count as talking about it.
@@ -190,6 +192,7 @@ export class Conversation {
     this.#pending = null;
     this.#topic = null;
     this.#topics.forget();
+    this.#memory.loseTrack();
     this.#prompter.beTender();
     this.#prompter.rest();
   }
@@ -232,6 +235,7 @@ export class Conversation {
 
   #isAnotherSubject(answer, question, { message, normalised, embedding, learned }) {
     if (answer.isFirm) return false;
+    if (answer.kind === 'unread' && question.learns && STATEMENT.test(normalised)) return true;
     const { topic, score } = this.#subjectOf(normalised, embedding);
     const hasTurned = TURNING_WORD.test(normalised);
     const words = normalised.split(' ').length;
@@ -389,9 +393,7 @@ export class Conversation {
   // Remembering
 
   #learn(message) {
-    const before = Object.fromEntries(Object.keys(extract(message)).map((slot) => [slot, this.#memory.recall(slot)]));
-    this.#memory.learn(message);
-    const learned = Object.keys(before).filter((slot) => this.#memory.recall(slot) && this.#memory.recall(slot) !== before[slot]);
+    const learned = this.#memory.learn(message);
     for (const slot of learned) this.#prompter.learned(slot);
     return learned;
   }

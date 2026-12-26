@@ -262,7 +262,7 @@ export const TOPICS = [
       'You are carrying tomorrow in both arms. Set it down. It will still be there, it is tomorrow.',
       'Oh, I know that hum. The change machine makes it when all the children want nickels at once.',
       'Pick one thing. Do it badly. The spirits have never once checked the quality.',
-      'Is this about {event}? I had a feeling. The ball has been chewing its lip.',
+      'Ah. {event}. I had a feeling. The ball has been chewing its lip.',
       'You are allowed to do less, {name}. I have done nothing since Tuesday and people pay to watch.',
     ],
     fortunes: [
@@ -369,7 +369,7 @@ export const TOPICS = [
     ],
     replies: [
       'Love! Pull up a stool. No, the other stool. That one is also a machine.',
-      'Oh, I have heard them all through this glass. The ones who whisper are the serious ones.',
+      'I have heard every kind of heart trouble through this glass. The people who whisper are the serious ones.',
       'Love is like me. Sharp, slow to bloom, and people keep trying to buy it at airports.',
       'The love tester by the door gave the mop an eight. I would not go to it for advice. Come to me.',
       'Whoever they are, {name}, they must first impress {pet}. The ball is firm on this.',
@@ -668,7 +668,7 @@ export const TOPICS = [
       'Sit up. No, more. There. A moment ago you were a question mark, and now you are a statement.',
       'Bodies! I once lost an arm and simply grew another. I gather yours is more paperwork.',
       'I am ninety percent water and I have never had a cold. I am not saying anything. I am only saying drink something.',
-      'I once saw a man buy a gym membership in here. It was a raffle. He looked so frightened.',
+      'The air hockey champion of 1983 played a whole final with a bad back. He lost. Go gently, is what I am saying.',
     ],
     fortunes: [
       'I see water, rest and an actual doctor. The ball had a good upbringing.',

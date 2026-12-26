@@ -36,6 +36,21 @@ test('fills slots, starts sentences with a capital, and refuses when a slot is u
   assert.equal(memory.fill('Ask {pet}, {name}.'), null);
 });
 
+test('"his name is Biscuit" names the pet that was just mentioned, and nobody else', () => {
+  const petAfter = (...messages) => {
+    const memory = new Memory();
+    for (const message of messages) memory.learn(message);
+    return memory.recall('pet');
+  };
+  assert.equal(petAfter('my cat hates it', 'his name is Biscuit'), 'Biscuit');
+  assert.equal(petAfter('my cat hates it', "she's called biscuit!"), 'Biscuit');
+  assert.equal(petAfter('my cat hates it', 'i work nights', 'his name is Tom'), 'your cat');
+  assert.equal(petAfter('my cat hates my ex', 'his name is Tom'), 'your cat');
+  assert.equal(petAfter('my cat hates it', 'his name is not important'), 'your cat');
+  assert.equal(petAfter('my boss is awful', 'his name is Tom'), undefined);
+  assert.equal(petAfter('my cat hates it', 'my dad died', 'his name is Tom'), undefined);
+});
+
 test('newer facts win, but a pet keeps the name it already has', () => {
   const memory = new Memory();
   memory.learn('my name is Sam');

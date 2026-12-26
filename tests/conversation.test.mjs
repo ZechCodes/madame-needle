@@ -195,6 +195,21 @@ test('a change of subject wins over the question, however it is put', () => {
   }
 });
 
+test('a remark is not mistaken for the name she asked for', () => {
+  const visit = askedBy({ learns: 'name', got: ['GOT'], other: ['OTHER'] });
+  assert.doesNotMatch(textOf(visit.answer('my car broke down again')), /GOT|OTHER/);
+  for (const answer of ['my name is too hard to say', 'my friends call me lots of things']) {
+    assert.match(textOf(askedBy({ learns: 'name', got: ['GOT'], other: ['OTHER'] }).answer(answer)), /GOT|OTHER/, answer);
+  }
+});
+
+test('she does not ask what is wrong when she has just been told', () => {
+  const visit = createVisit({ 'i am nervous i have an interview on thursday': { stress: 0.8 } }, ALWAYS_FIRST);
+  const text = textOf(visit.answer('I am nervous, I have an interview on Thursday'));
+  assert.ok(!text.includes(questionNamed('biggest').ask), text);
+  assert.ok(text.includes('your interview'), text);
+});
+
 test('a bare answer beats what the matcher makes of it', () => {
   const visit = askedBy({ ...PLAIN, topic: 'pets' }, { no: { sad: 0.9 }, tea: { food: 0.9 } });
   assert.ok(hasOneOf(visit.answer('no'), ['NO']));

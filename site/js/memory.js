@@ -18,23 +18,39 @@ const NOT_A_THING = new Set('you u it this that these those them him her he she 
 export class Memory {
   #facts = {};
   #avoidPeopleAndPets = false;
+  #hasJustMetPet = false;
 
-  /** Picks up anything worth remembering from a message. Newer facts replace older ones. */
+  /**
+   * Picks up anything worth remembering from a message. Newer facts replace older ones.
+   * @returns {string[]} the slots that changed
+   */
   learn(text) {
     if (hardSubject(text)) {
       this.#avoidPeopleAndPets = true;
       delete this.#facts.pet;
       delete this.#facts.person;
-      return;
+      this.loseTrack();
+      return [];
     }
     const facts = extract(text);
+    // "My cat hates it", and then "his name is Biscuit".
+    const petName = this.#hasJustMetPet && nameOfThem(text);
+    if (petName) facts.pet ??= petName;
     if (this.#avoidPeopleAndPets) {
       delete facts.pet;
       delete facts.person;
     }
     // "my cat did it again" should not replace a pet we already know by name.
     if (this.#facts.pet && facts.pet?.startsWith('your ') && !this.#facts.pet.startsWith('your ')) delete facts.pet;
+    const changed = Object.keys(facts).filter((slot) => facts[slot] !== this.#facts[slot]);
     Object.assign(this.#facts, facts);
+    this.#hasJustMetPet = Boolean(facts.pet?.startsWith('your ')) && text.match(/\bmy\b/gi)?.length === 1;
+    return changed;
+  }
+
+  /** "His name is Tom" is no longer about the pet. */
+  loseTrack() {
+    this.#hasJustMetPet = false;
   }
 
   /** Remembers the answer to a question, unless it is about people or pets we no longer mention. */
@@ -113,6 +129,12 @@ function findName(text, shouting) {
   if (alone && /^\p{Lu}\p{Ll}+$/u.test(alone[1]) && !shouting) return toName(alone[1]);
   const isCapitalised = introduced && /^\p{Lu}\p{Ll}+$/u.test(introduced[1]);
   return isCapitalised && !shouting ? toName(introduced[1]) : undefined;
+}
+
+/** "His name is Biscuit", and nothing else. */
+function nameOfThem(text) {
+  const named = text.match(new RegExp(`^(?:(?:oh|and|well|yes|yeah)[, ]+)*(?:(?:his|her|its|their) name(?:'s| is)|(?:he|she|it|they)(?:'s| is|'re| are) (?:called|named)) ${NAME}[ .!]*$`, 'iu'));
+  return toName(named?.[1]);
 }
 
 function findPet(text, shouting) {
