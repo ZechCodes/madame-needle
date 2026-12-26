@@ -11,10 +11,13 @@ await page.click('#plug');
 await page.waitForFunction(() => !document.querySelector('#question').disabled, null, { timeout: 90_000 });
 await page.fill('#question', 'will i ever find love?');
 await page.keyboard.press('Enter');
-await page.waitForSelector('.card-whisper');
+await page.waitForSelector('#log .ghostly', { timeout: 30_000 });
 await page.waitForTimeout(3500);
 await page.evaluate(() => {
   document.activeElement.blur();
+  // From the visitor's question down, so both sides of the chat are in the picture.
+  const asked = document.querySelector('#log .yours');
+  document.querySelector('#talk').scrollTop += asked.getBoundingClientRect().top - document.querySelector('#talk').getBoundingClientRect().top - 14;
   document.querySelector('#whisper').textContent = '';
   document.querySelector('#whisper').classList.remove('drifting');
 });

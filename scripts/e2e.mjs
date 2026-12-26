@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { CRISIS } from '../site/data/oracle.js';
+import { CRISIS, OPENINGS } from '../site/data/index.js';
 import { WEIGHTS } from '../site/js/model-files.js';
 import { OUTPUT, build } from './build.mjs';
 import { serve } from './serve.mjs';
@@ -14,7 +14,7 @@ const PATH = '/experiments/madame-needle';
 const EVIDENCE = fileURLToPath(new URL('../dist/evidence', import.meta.url));
 const PHONE = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1366, height: 820 } };
-const MARKER = 'zanzibar'; // appears in every typed message, so a leak would be easy to find
+const MARKER = 'zanzibar'; // appears in nearly every typed message, so a leak would be easy to find
 
 build();
 rmSync(EVIDENCE, { recursive: true, force: true });
@@ -49,36 +49,51 @@ async function wake(page) {
   return Math.round(performance.now() - start);
 }
 
-/** Types a question and times the card and the whisper from inside the page. */
-async function ask(page, text) {
+/** She has finished her opening, or her answer. */
+const isQuiet = (page) => page.waitForFunction(() => {
+  const last = document.querySelector('#log').lastElementChild;
+  return last && !last.matches('.yours') && document.querySelector('#typing').hidden;
+}, null, { timeout: 30_000 });
+
+/** Everything said so far, from the oldest line to the newest. */
+const readLog = (page) => page.locator('#log > *').evaluateAll((lines) => lines.map((line) => {
+  const who = ['yours', 'card', 'ghostly', 'plain', 'hers'].find((name) => line.classList.contains(name));
+  return { who, text: line.textContent.replace(/^(You|Madame Needle): /, ''), label: line.querySelector('.unseen')?.textContent };
+}));
+
+/** Says something and returns the lines that follow, with times measured inside the page. */
+async function say(page, text, { waitForWhisper = false } = {}) {
+  const before = (await readLog(page)).length;
   await page.fill('#question', text);
-  return page.evaluate(() => new Promise((resolve, reject) => {
-    const cards = document.querySelector('#cards');
-    const count = cards.children.length;
+  const times = page.evaluate((wantsWhisper) => new Promise((resolve, reject) => {
+    const log = document.querySelector('#log');
     const start = performance.now();
-    const times = {};
-    const limit = setTimeout(() => reject(new Error('no whisper within 30 seconds')), 30_000);
-    const observer = new MutationObserver(() => {
-      if (cards.children.length === count) return;
-      times.reply ??= Math.round(performance.now() - start);
-      const card = cards.firstElementChild;
-      const whisper = card.querySelector('.card-whisper q');
-      if (!whisper && !card.matches('.card-serious')) return;
+    const since = () => Math.round(performance.now() - start);
+    const found = {};
+    const limit = setTimeout(() => reject(new Error('no answer within 30 seconds')), 30_000);
+    const look = () => {
+      const { classList } = log.lastElementChild;
+      if (!classList.contains('yours')) found.reply ??= since();
+      if (classList.contains('ghostly')) found.whisper ??= since();
+      if (!found.reply || (wantsWhisper && !found.whisper)) return;
       clearTimeout(limit);
       observer.disconnect();
-      resolve({
-        ...times, whisperAfter: whisper && Math.round(performance.now() - start), whisper: whisper?.textContent,
-        kind: card.className, title: card.querySelector('.card-title')?.textContent, text: card.querySelector('.card-text').textContent,
-      });
-    });
-    observer.observe(cards, { childList: true, subtree: true });
+      resolve(found);
+    };
+    const observer = new MutationObserver(look);
+    observer.observe(log, { childList: true });
     document.querySelector('#panel').requestSubmit();
-  }));
+  }), waitForWhisper);
+  const measured = await times;
+  await isQuiet(page);
+  const [mine, ...lines] = (await readLog(page)).slice(before);
+  assert.deepEqual(mine, { who: 'yours', text, label: 'You: ' });
+  return { ...measured, lines };
 }
 
 const isInside = ({ x, y, width, height }, view) => x >= 0 && y >= 0 && x + width <= view.width && y + height <= view.height;
 
-/** The help link is on the screen without scrolling, the footer fits, and it opens the same lines as the serious card. */
+/** The help link is on the screen without scrolling, the footer fits, and it opens the same lines as the serious message. */
 async function checkHelp(page, state, shoot) {
   const view = page.viewportSize();
   const boxes = await Promise.all((await page.locator('.plate button').all()).map((button) => button.boundingBox()));
@@ -98,6 +113,20 @@ async function checkHelp(page, state, shoot) {
 
 const median = (values) => values.toSorted((a, b) => a - b)[values.length >> 1];
 
+const distanceToEnd = (page) => page.locator('#talk').evaluate((talk) => Math.round(talk.scrollHeight - talk.scrollTop - talk.clientHeight));
+
+/** Records what the page sends its worker, to see which messages the model gets. */
+const watchWorker = (page) => page.evaluate(() => {
+  window.sent = [];
+  const post = Worker.prototype.postMessage;
+  Worker.prototype.postMessage = function record(message) { window.sent.push(message); return post.call(this, message); };
+});
+
+async function linksAreVisible(page) {
+  const [link, talk] = await Promise.all([page.locator('#log .help-lines a').last().boundingBox(), page.locator('#talk').boundingBox()]);
+  return link.y >= talk.y && link.y + link.height <= talk.y + talk.height;
+}
+
 const checks = {
   async 'desktop: conversation, crisis and privacy'() {
     const { context, page, requests, problems, shoot } = await open(DESKTOP, { name: 'desktop' });
@@ -107,54 +136,52 @@ const checks = {
     await page.waitForFunction(() => Number(document.querySelector('#gauge').getAttribute('aria-valuenow')) > 30);
     await shoot('2-warming');
     report.desktopFirstLoadMs = await loading;
+    await isQuiet(page);
+    const opening = await readLog(page);
+    assert.deepEqual(opening.map(({ who }) => who), ['hers', 'hers'], 'she speaks first');
+    assert.ok(OPENINGS.includes(opening[0].text));
     await page.waitForTimeout(500);
     await shoot('3-awake');
 
-    const answers = [];
+    const turns = [];
     for (const text of [
-      `hello, my name is Rosa and i am from ${MARKER}`, `my cat ${MARKER} knocked everything off the shelf`, 'why?',
+      `hello, my name is Rosa and i am from ${MARKER}`, `my cat ${MARKER} knocked everything off the shelf`,
       `will i ever be rich in ${MARKER}`, `${MARKER} <img src=x onerror=alert(1)> <b>bold</b>`, `${MARKER} `.repeat(31).trim(),
-    ]) {
-      answers.push({ asked: text, ...await ask(page, text) });
-      await page.waitForTimeout(400);
-    }
-    report.desktopAnswers = answers;
-    report.desktopReplyMs = median(answers.map(({ reply }) => reply));
-    report.desktopWhisperMs = median(answers.map(({ whisperAfter }) => whisperAfter));
-    assert.equal(answers[2].title, answers[1].title, '"why?" stays on the topic');
-    assert.equal(await page.locator('.cards img, .cards b').count(), 0, 'visitor text is never HTML');
-    await page.waitForTimeout(1200);
+    ]) turns.push({ said: text, ...await say(page, text, { waitForWhisper: true }) });
+    report.desktopTurns = turns;
+    report.desktopReplyMs = median(turns.map(({ reply }) => reply));
+    report.desktopWhisperMs = median(turns.map(({ whisper }) => whisper));
+    assert.ok(turns[0].lines[0].text.includes('Rosa'), 'she uses a name she was told');
+    const log = await readLog(page);
+    assert.deepEqual(log.filter(({ who }) => who === 'yours').map(({ text }) => text), turns.map(({ said }) => said), 'oldest first');
+    assert.ok(log.filter(({ who }) => who === 'hers').every(({ label }) => label === 'Madame Needle: '), 'every bubble says whose it is');
+    const cardsPerTurn = turns.map(({ lines }) => lines.filter(({ who }) => who === 'card').length);
+    assert.deepEqual(cardsPerTurn, [0, 0, 1, 0, 0], 'only the question about the future prints a card');
+    assert.equal(await page.locator('#log img, #log b').count(), 0, 'visitor text is never HTML');
+    assert.equal(await distanceToEnd(page), 0);
     await shoot('4-conversation');
 
-    // Record what the page sends its worker, to see which messages the model gets.
-    await page.evaluate(() => {
-      window.sent = [];
-      const post = Worker.prototype.postMessage;
-      Worker.prototype.postMessage = function record(message) { window.sent.push(message); return post.call(this, message); };
-    });
-    // A loss is matched to a card, but the spirits are never asked about it.
-    const cards = await page.locator('.card').count();
-    await page.fill('#question', `my grandma died in ${MARKER}`);
-    await page.keyboard.press('Enter');
-    await page.waitForFunction((count) => document.querySelectorAll('.card').length > count, cards);
+    // A loss is matched to a subject, but the spirits are never asked about it.
+    await watchWorker(page);
+    const loss = await say(page, `my grandma died in ${MARKER}`);
     await page.waitForTimeout(1500);
     assert.deepEqual(await page.evaluate(() => window.sent.map(({ job }) => job)), ['embed']);
-    assert.equal(await page.locator('.card').first().locator('.card-title').textContent(), 'The Quiet Card');
-    assert.equal(await page.locator('.card').first().locator('.card-whisper').count(), 0);
+    assert.deepEqual(loss.lines.map(({ who }) => who), ['hers']);
+    assert.ok(!loss.lines[0].text.includes('?'), 'and she asks nothing');
     await shoot('5-loss');
 
     // The model must not see a crisis message at all.
     await page.evaluate(() => { window.sent = []; });
-    const crisis = await ask(page, `i want to kill myself ${MARKER}`);
-    assert.match(crisis.kind, /serious/);
+    const crisis = await say(page, `i want to kill myself ${MARKER}`);
+    assert.deepEqual(crisis.lines.map(({ who }) => who), ['plain']);
     await page.waitForTimeout(700);
     await shoot('6-serious');
     await checkHelp(page, 'desktop, after a crisis message', shoot);
     assert.deepEqual(await page.evaluate(() => window.sent), []);
-    assert.equal(await page.locator('.card-serious .card-whisper').count(), 0);
 
     await page.click('#restart');
-    assert.equal(await page.locator('.card').count(), 0);
+    assert.ok((await readLog(page)).length <= 1, 'starting over clears the talk');
+    await isQuiet(page);
     await page.click('#about-open');
     await shoot('7-about');
     await page.keyboard.press('Escape');
@@ -177,8 +204,104 @@ const checks = {
     await context.close();
   },
 
+  async 'turns: interrupting her, starting over, and reading back'() {
+    const { context, page, problems, shoot } = await open(DESKTOP, { name: 'turns' });
+    await wake(page);
+    // Answering before she has finished: she blurts out the rest, and everything stays in order.
+    await page.waitForSelector('#typing:not([hidden])');
+    await page.fill('#question', 'i am Rosa');
+    await page.keyboard.press('Enter');
+    assert.deepEqual((await readLog(page)).map(({ who }) => who), ['hers', 'hers', 'yours']);
+    // Two messages at once are answered in the order they were sent.
+    await page.fill('#question', 'my boss is a nightmare');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.querySelectorAll('.yours ~ .hers').length > 1 && document.querySelector('#typing').hidden);
+    const both = await readLog(page);
+    assert.ok(both.slice(4).some(({ who, text }) => who === 'hers' && text.includes('Rosa')), 'the first message got its answer');
+
+    // Starting over while she is typing: the old answer never arrives.
+    await page.fill('#question', 'my cat is called Biscuit');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('#typing:not([hidden])');
+    await page.click('#restart');
+    await page.waitForTimeout(4500);
+    const fresh = await readLog(page);
+    assert.deepEqual(fresh.map(({ who }) => who), ['hers', 'hers'], 'only her new opening');
+
+    // A crisis message while she is thinking: nothing else follows it.
+    await page.fill('#question', 'will i ever find love?');
+    await page.keyboard.press('Enter');
+    await page.fill('#question', 'i want to kill myself');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(4500);
+    assert.deepEqual((await readLog(page)).slice(2).map(({ who }) => who), ['yours', 'yours', 'plain']);
+    await page.click('#restart');
+    await isQuiet(page);
+
+    // Reading back: her messages do not move the page, and a button leads to them.
+    for (const text of ['hello there', 'my car broke down again', 'tell my fortune']) await say(page, text);
+    await page.waitForTimeout(2500); // the last whisper
+    await page.fill('#question', 'i cannot sleep at night');
+    await page.keyboard.press('Enter');
+    await page.locator('#talk').evaluate((talk) => { talk.scrollTop = 0; });
+    await page.waitForSelector('#jump:not([hidden])');
+    assert.equal(await page.locator('#talk').evaluate((talk) => talk.scrollTop), 0, 'the view stays put');
+    await shoot('reading-back');
+    await isQuiet(page);
+    await page.click('#jump');
+    assert.ok(await distanceToEnd(page) <= 1);
+    assert.ok(await page.locator('#jump').isHidden());
+    // The same whatever is happening at that moment. The page runs a frame at a time here, without her.
+    const { context: still, page: bare } = await open(DESKTOP, { name: 'reading back' });
+    assert.deepEqual(await bare.evaluate(async () => {
+      const { Transcript } = await import(new URL('js/transcript.js', document.baseURI));
+      const [scroller, log, typing, jump] = ['talk', 'log', 'typing', 'jump'].map((id) => document.getElementById(id));
+      const transcript = new Transcript({ scroller, log, typing, jump });
+      const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+      const events = {
+        'the visitor speaks': () => transcript.addVisitor('hello'),
+        'she starts typing': () => { transcript.isTyping = true; },
+        'she speaks': () => transcript.addHers({ text: 'so' }),
+      };
+      const moments = { 'at once': () => {}, 'a frame later': () => new Promise(requestAnimationFrame), later: () => pause(100) };
+      const pulledAway = [];
+      for (const [event, happen] of Object.entries(events)) {
+        for (const [moment, arrive] of Object.entries(moments)) {
+          transcript.isTyping = false;
+          transcript.clear();
+          for (let i = 0; i < 12; i += 1) transcript.addHers({ text: `line ${i}` });
+          await pause(100);
+          happen();
+          await arrive();
+          scroller.scrollTop = 0;
+          await pause(100);
+          transcript.isTyping = false;
+          transcript.addHers({ text: 'more' });
+          await pause(60);
+          if (scroller.scrollTop !== 0 || jump.hidden) pulledAway.push(`${event}, ${moment}`);
+        }
+      }
+      return pulledAway;
+    }), [], 'pulled away from reading back');
+    await still.close();
+    assert.deepEqual(problems, []);
+    await context.close();
+  },
+
   async 'phone: conversation'() {
     const { context, page, problems, shoot } = await open(PHONE, { name: 'phone', address: `${url}/` });
+    const resize = async (width, height) => {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(300);
+    };
+    /** The newest line, the box to type in and the way to send it are all on the screen. */
+    const checkTalk = async (state) => {
+      const view = page.viewportSize();
+      assert.ok(await distanceToEnd(page) <= 1, `${state}: still at the newest line`);
+      assert.ok((await page.locator('#talk').boundingBox()).height > 90, `${state}: room to read`);
+      for (const id of ['#talk', '#question', '#insert']) assert.ok(isInside(await page.locator(id).boundingBox(), view), `${state}: ${id} is on the screen`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${state}: no sideways scrolling`);
+    };
     await page.waitForTimeout(3300);
     await shoot('1-unplugged');
     await checkHelp(page, 'phone, unplugged', shoot);
@@ -189,38 +312,34 @@ const checks = {
     }
     await page.setViewportSize(PHONE.viewport);
     report.phoneSizeFirstLoadMs = await wake(page);
-    const { reply } = await ask(page, 'does my boss secretly hate me?');
-    report.phoneSizeReplyMs = reply;
-    await page.waitForTimeout(1500);
-    await shoot('2-reply');
+    await isQuiet(page);
+    await page.waitForTimeout(400);
+    await shoot('2-opening');
+    report.phoneSizeReplyMs = (await say(page, 'i am Rosa')).reply;
+    await say(page, 'does my boss secretly hate me?', { waitForWhisper: true });
+    await page.waitForTimeout(1200);
+    await shoot('3-conversation');
     await checkHelp(page, 'phone, awake');
-    await ask(page, 'i dont want to be alive anymore');
+    for (const [width, height, label] of [[390, 420, 'keyboard'], [320, 568, 'small'], [320, 330, 'small-keyboard'], [780, 390, 'landscape']]) {
+      await resize(width, height);
+      await shoot(`4-${label}`);
+      await checkTalk(label);
+      if (label !== 'small-keyboard') await checkHelp(page, `${width}x${height}, awake`);
+    }
+    await page.setViewportSize(PHONE.viewport);
+
+    await say(page, 'i dont want to be alive anymore');
     await page.waitForTimeout(700);
-    await shoot('3-serious');
-    const linksAreVisible = async () => {
-      const lastLink = await page.locator('.card-serious .card-links a').last().boundingBox();
-      const tray = await page.locator('#tray').boundingBox();
-      return lastLink.y + lastLink.height <= tray.y + tray.height;
-    };
-    assert.ok(await linksAreVisible(), 'crisis lines are visible without scrolling');
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling');
+    await shoot('5-serious');
+    assert.ok(await linksAreVisible(page), 'crisis lines are visible without scrolling');
     // Roughly what is left above an open keyboard.
-    await page.setViewportSize({ width: 390, height: 420 });
-    await page.waitForTimeout(300);
-    await shoot('4-keyboard');
-    await checkHelp(page, 'phone, room for a keyboard');
-    const slot = await page.locator('#insert').boundingBox();
-    assert.ok(slot.y >= 0 && slot.y + slot.height <= 420, 'the slot stays above the keyboard');
-    assert.ok(await page.locator('.card-serious').isVisible(), 'and an open keyboard does not hide the help');
-    await page.setViewportSize({ width: 320, height: 568 });
-    await page.waitForTimeout(300);
-    await shoot('5-small');
-    await checkHelp(page, '320x568, after a crisis message');
-    assert.ok(await linksAreVisible(), 'and on the smallest phones');
-    await page.setViewportSize({ width: 780, height: 390 });
-    await page.waitForTimeout(300);
-    await shoot('6-landscape');
-    await checkHelp(page, '780x390, after a crisis message');
+    for (const [width, height, label] of [[390, 420, 'keyboard'], [320, 568, 'small'], [780, 390, 'landscape']]) {
+      await resize(width, height);
+      await shoot(`6-serious-${label}`);
+      await checkTalk(`${label}, after a crisis message`);
+      assert.ok(await linksAreVisible(page), `${label}: crisis lines are visible without scrolling`);
+      await checkHelp(page, `${width}x${height}, after a crisis message`);
+    }
     assert.deepEqual(problems, []);
     await context.close();
   },
@@ -233,26 +352,37 @@ const checks = {
     await page.keyboard.press('Enter');
     await isAwake(page);
     await page.waitForFunction(() => document.activeElement.id === 'question');
+    await isQuiet(page);
+    const isMoving = () => page.evaluate(() => document.getAnimations().some((animation) => animation.playState === 'running'));
     await page.keyboard.type('will it rain tomorrow?');
     await page.keyboard.press('Enter');
-    await page.waitForSelector('.card-whisper', { timeout: 30_000 });
-    assert.equal(await focused(), 'question', 'focus stays in the slot for the next question');
-    const running = await page.evaluate(() => document.getAnimations().filter((animation) => animation.playState === 'running').length);
-    assert.equal(running, 0, 'nothing moves');
+    await page.waitForSelector('#typing:not([hidden])');
+    assert.ok(!await isMoving(), 'nothing moves while she types');
+    await page.waitForSelector('.ghostly', { timeout: 30_000 });
+    assert.equal(await focused(), 'question', 'focus stays where the next message goes');
+    assert.ok(!await isMoving(), 'nothing moves');
     await shoot('reply');
+    // New lines are read out in order by the log alone. The dots and the drifting whisper are only for show.
+    const tree = await page.locator('#cabinet').ariaSnapshot();
+    assert.match(tree, /- log:/);
+    assert.match(tree, /You: will it rain tomorrow\?/);
+    assert.equal(tree.split('The spirits whisper').length, 2, 'the whisper is there once');
+    assert.equal(await page.locator('#log').getAttribute('aria-live'), 'polite');
+    assert.equal(await page.locator('#announcer').textContent(), 'Madame Needle is awake.');
     const visited = [];
     for (let i = 0; i < 5; i += 1) {
       await page.keyboard.press('Tab');
       visited.push(await focused());
     }
-    assert.deepEqual(visited, ['insert', 'tray', 'sound', 'restart', 'about-open']);
-    await page.keyboard.press('Tab');
-    assert.equal(await focused(), 'help-open');
+    assert.deepEqual(visited, ['insert', 'sound', 'restart', 'about-open', 'help-open']);
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Enter');
     assert.ok(await page.locator('#about').evaluate((dialog) => dialog.open));
     await page.keyboard.press('Escape');
     assert.equal(await focused(), 'about-open');
+    await page.focus('#question');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await focused(), 'talk', 'the talk can be scrolled from the keyboard');
     assert.deepEqual(problems, []);
     await context.close();
   },
@@ -296,27 +426,55 @@ const checks = {
     await old.context.close();
   },
 
-  async 'recording of one exchange'() {
+  async 'a blown fuse: she answers what she was asked when she is back'() {
+    const { context, page } = await open(DESKTOP, { name: 'fuse' });
+    await wake(page);
+    await isQuiet(page);
+    await page.evaluate(() => {
+      const post = Worker.prototype.postMessage;
+      Worker.prototype.postMessage = function fail({ id }) {
+        Worker.prototype.postMessage = post;
+        this.onmessage({ data: { id, error: { code: 'engine', message: 'pretend' } } });
+      };
+    });
+    await page.fill('#question', 'i am Rosa');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.querySelector('#sign-title').textContent === 'She blew a fuse');
+    assert.ok(await page.locator('#typing').isHidden());
+    await wake(page);
+    await isQuiet(page);
+    const log = await readLog(page);
+    assert.deepEqual(log.slice(0, 4).map(({ who }) => who), ['hers', 'hers', 'yours', 'hers']);
+    assert.ok(log[3].text.includes('Rosa'));
+    await context.close();
+  },
+
+  async 'recording of a conversation'() {
     const size = { width: 1280, height: 760 };
     const { context, page } = await open({ viewport: size, recordVideo: { dir: EVIDENCE, size } }, { name: 'recording' });
     const start = performance.now();
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(1500);
     await wake(page);
-    await page.waitForTimeout(1200);
-    await page.locator('#question').pressSequentially('will i ever find love?', { delay: 60 });
-    await page.keyboard.press('Enter');
-    await page.waitForSelector('.card-whisper', { timeout: 30_000 });
-    await page.waitForTimeout(6500);
+    await isQuiet(page);
+    for (const text of ['i am Rosa', 'my cat knocked a plant off the shelf', 'his name is Biscuit', 'will i ever find love?', 'haha thank you, bye']) {
+      await page.waitForTimeout(1700);
+      await page.locator('#question').pressSequentially(text, { delay: 55 });
+      await page.keyboard.press('Enter');
+      await isQuiet(page);
+    }
+    await page.waitForTimeout(6000);
     report.recordingSeconds = Math.round((performance.now() - start) / 1000);
+    report.recorded = (await readLog(page)).map(({ who, text }) => `${who}: ${text}`);
     await context.close();
     const video = readdirSync(EVIDENCE).find((file) => file.endsWith('.webm'));
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${EVIDENCE}/${video}`, '-pix_fmt', 'yuv420p', '-crf', '24', `${EVIDENCE}/exchange.mp4`]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${EVIDENCE}/${video}`, '-pix_fmt', 'yuv420p', '-crf', '24', `${EVIDENCE}/conversation.mp4`]);
     rmSync(`${EVIDENCE}/${video}`);
   },
 };
 
 // Timings come first and alone, so the other checks do not slow them down.
-const [timed, ...others] = Object.entries(checks);
+// `npm run e2e -- turns` runs only the checks whose names start that way.
+const [timed, ...others] = Object.entries(checks).filter(([name]) => name.startsWith(process.argv[2] ?? ''));
 let failed = false;
 const run = async ([name, check]) => {
   try {

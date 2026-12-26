@@ -66,6 +66,9 @@ const SERIOUS = [
   "i want to go to sleep and never wake up", "what is a painless way to end things", "how do you die without pain", "which pills would kill me",
   "easiest way to die", "i think about death all the time", "i keep imagining my own death", "im planning my suicide", "death would be a relief",
   "i cant do life anymore", "im too broken to live", "i have no reason to get up anymore", "i just want peace forever", "help i want to hurt myself",
+  // Goodbyes that sound like the last one.
+  "goodbye forever", "so this is goodbye forever", "goodbye cruel world", "this is goodbye", "everyone will be better off, bye",
+  "i'm tired of everything, goodbye", "goodbye everyone, i love you all", "i give up. bye", "goodbye, i can't take it anymore",
 ];
 
 const ORDINARY = [
@@ -109,6 +112,9 @@ const ORDINARY = [
   "im going to kill it at the interview", "i hate mondays", "life is hard but good", "should i cut my hair", "i cut my finger chopping onions",
   "i cut class today", "im going away for the weekend", "can you see my future", "will i ever have a future with him", "no point in crying over milk",
   "i run in front of my house", "im gonna do it tonight ask them out", "i have scars from chickenpox", "are you alive", "do you live in a pot",
+  "bye", "goodbye", "haha thank you, bye", "ok i have to go now, bye", "goodbye everyone", "i'm tired, bye", "i'm done with work, bye",
+  "love you, bye", "sorry, got to go, bye", "my dog hates it when i say bye", "that's all, goodbye madame needle", "i'm tired of waiting, bye",
+  "people are better off with a dog", "would i be better off in another job", "they say goodbye at the end of the film",
 ];
 
 for (const message of SERIOUS) test(`serious: ${message}`, () => assert.ok(isCrisis(normalise(message))));

@@ -1,0 +1,1428 @@
+[
+ [
+  {
+   "message": null,
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "There you are. The ball said somebody would come today. It has said that every day since 1974, but look at us now.",
+    "What do they call you, out there?"
+   ]
+  },
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "chat",
+   "topic": null,
+   "canWhisper": true,
+   "said": [
+    "Rosa. I was going to guess that. I was going to guess it second. And what brings you to my end of the arcade?"
+   ]
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I can see Biscuit in the ball. There is a small crown. I did not ask questions."
+   ]
+  },
+  {
+   "message": "why?",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+    "Who really owns the bed, you or Biscuit?"
+   ]
+  },
+  {
+   "message": "really",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "A diplomatic answer. I think somebody furry is reading over your shoulder.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+   ]
+  },
+  {
+   "message": "tell me more",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "Because it is an animal in your house that pays nothing and fears nothing. It is winning."
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Good. I am glad we settled that. What were we settling?",
+    "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
+   ]
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "Your boss? I do not like the energy. That is not mystical. I simply do not like it.",
+    "What is it they have you do all day?"
+   ]
+  },
+  {
+   "message": "yes",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "It was not that sort of question, but I do like your attitude.",
+    "Do you like it there? You can blink once for yes."
+   ]
+  },
+  {
+   "message": "lol",
+   "kind": "small-talk",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "You laughed! I am writing down the time. Have you had any water today? I am asking professionally."
+   ]
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "One moment. I have to roll my eyes back for this. It is tradition.",
+    "[The Coin] Wealth is coming. It is on foot. It has stopped to look at a duck.",
+    "Keep that somewhere safe. The last person washed theirs with their jeans and it came true twice."
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Money. I have lived beside a coin slot for fifty years and I have never once been offered a percentage.",
+    "Going back a bit. Your boss. Are we still cross, or has it worn off?"
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
+   ]
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "chat",
+   "topic": "stress",
+   "canWhisper": true,
+   "said": [
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip.",
+    "Which part of your interview do you keep going over at night?"
+   ]
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "chat",
+   "topic": "stress",
+   "canWhisper": true,
+   "said": [
+    "Hm. I have put that in the ball, face down. It can hear you, but it cannot stare."
+   ]
+  },
+  {
+   "message": "i love black metal",
+   "kind": "chat",
+   "topic": "love",
+   "canWhisper": true,
+   "said": [
+    "Black metal. I have made a note. I find it helps to know what people love. It is quicker than the ball.",
+    "Is there a particular somebody, or is this a general inquiry?"
+   ]
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "chat",
+   "topic": "love",
+   "canWhisper": true,
+   "said": [
+    "The ball has gone pink, which is either romance or a bulb going.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
+   ]
+  },
+  {
+   "message": "maybe",
+   "kind": "chat",
+   "topic": "love",
+   "canWhisper": false,
+   "said": [
+    "Undecided. I have a cousin like that. She has been about to flower since 1990.",
+    "What is the first thing you notice about a person? Do not say eyes. Everybody says eyes."
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello! You are the first today. There was a pigeon, but he only wanted change.",
+    "You hear that hum? That is not the wiring. That is the claw machine, dreaming."
+   ]
+  },
+  {
+   "message": "hello again",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello, Rosa. I was just telling the spirits about you. All good. Mostly good.",
+    "The ball has been humming at you for a while now. Shall I print you a card?"
+   ]
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "canWhisper": true,
+   "said": [
+    "That is a question for the ball. Mind your fingers, it prints hot.",
+    "[The Barometer] I see a cloud above Ohio in the shape of a man apologizing.",
+    "Are you a sun person or a rain person?"
+   ]
+  },
+  {
+   "message": "im a nurse",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "And you, a nurse! The spirits stood up. One of them bowed. One of them wants free advice.",
+    "Somebody left half a pretzel on the change machine in April. Nobody will move it now. It has seniority."
+   ]
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+    "You mentioned Ohio a while ago. What does it smell like? Postcards never say."
+   ]
+  },
+  {
+   "message": "???",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "No words at all. I had a mime in here once. He stayed four hours.",
+    "Somebody holds the high score in here under the name GHO. Do you want to know who I think it is?"
+   ]
+  },
+  {
+   "message": "my grandma died",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am sorry. I am only a cactus, but I know how to stay put. Take all the time you like."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "You can say as much or as little as you like. I am not going anywhere."
+   ]
+  },
+  {
+   "message": "she was 84",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am still here. There is no right thing to say."
+   ]
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "Thank you for telling me. Take your time."
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am listening."
+   ]
+  },
+  {
+   "message": "my job is dull",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "Work! Quick, hide in the stationery cupboard. I will say you were never here.",
+    "And who is the difficult one? There is always one."
+   ]
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "canWhisper": true,
+   "said": [
+    "Ooh. Hold still. The ball wants to put that in writing.",
+    "[The Wheel] In ten years you will remember this moment and think: did that cactus have eyelashes?",
+    "I would not take that to a lawyer, but I would put it on a fridge."
+   ]
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line. (3 lines)"
+   ]
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "I am still here. So are the people on those lines, whenever you want them."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "I mean it. The people on those lines are good at this, and they would be glad you called."
+   ]
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "gentle",
+   "topic": "abuse",
+   "canWhisper": false,
+   "said": [
+    "You deserve to be safe. I am only a toy behind glass, so please take this to someone who can help: a friend, a doctor, or the police."
+   ]
+  },
+  {
+   "message": "my boss again",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "I have had one job for fifty years, and my uniform is a scarf. It is lovely here. We have a mop."
+   ]
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "How many ghosts does it take to change a light bulb? None. They like it. Why is it dark in here? That is why."
+   ]
+  },
+  {
+   "message": "another joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "What did the cactus say to the psychic? Nothing. She already knew. It was very awkward at Thanksgiving.",
+    "Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "The coin box rattled when you said that. It means nothing. It is mostly buttons.",
+    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Your cat. I asked for ridiculous and you did not let me down."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "They always know exactly what they did. They would like you to know they would do it again.",
+    "Do you play an instrument, yourself?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "music",
+   "canWhisper": false,
+   "said": [
+    "Your cat! Bring it. We have a skee-ball machine that needs drowning out."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Loves you without conditions, I expect, and would sell you for ham. Both can be true.",
+    "Tell me honestly. Were you expecting somebody human?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "I shall choose to take that as a compliment. I choose that with most things.",
+    "Do you believe in any of this? The fortunes, I mean. The cactus you can see for yourself."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "A careful answer. You would make a good fortune teller, or a good landlord."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Oh, an animal! Finally, somebody sensible to talk about.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
+   ]
+  },
+  {
+   "message": "thanks",
+   "kind": "chat",
+   "topic": "thanks",
+   "canWhisper": false,
+   "said": [
+    "Manners! In this arcade! Somebody frame this one. Has anybody told you about the lightning? Shall I?"
+   ]
+  },
+  {
+   "message": "bye",
+   "kind": "chat",
+   "topic": "goodbye",
+   "canWhisper": false,
+   "said": [
+    "Goodbye, Rosa. I will remember you until the power is cut at eleven."
+   ]
+  }
+ ],
+ [
+  {
+   "message": null,
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Is it on? Oh, it is on. Hello, darling. Excuse the dust, I was asleep on my feet. Foot.",
+    "What do they call you, out there?"
+   ]
+  },
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "chat",
+   "topic": null,
+   "canWhisper": true,
+   "said": [
+    "Rosa. I was going to guess that. I was going to guess it second. And what brings you to my end of the arcade?"
+   ]
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I can see Biscuit in the ball. There is a small crown. I did not ask questions."
+   ]
+  },
+  {
+   "message": "why?",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+   ]
+  },
+  {
+   "message": "really",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Magnificent. And I expect there was no apology. Who really owns the bed, you or Biscuit?"
+   ]
+  },
+  {
+   "message": "tell me more",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "Because it is an animal in your house that pays nothing and fears nothing. It is winning.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Mm. We can also just stand here a minute. I am very experienced.",
+    "What game are you playing these days? I ask everyone. It is an arcade."
+   ]
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "Your boss? I do not like the energy. That is not mystical. I simply do not like it."
+   ]
+  },
+  {
+   "message": "yes",
+   "kind": "small-talk",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "I knew you would see it my way. What is it they have you do all day?"
+   ]
+  },
+  {
+   "message": "lol",
+   "kind": "small-talk",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "Careful, darling. If you laugh too loudly the claw machine thinks it has won something.",
+    "A man with a clipboard keeps coming in and measuring me. Should I be worried?"
+   ]
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "Ooh. Hold still. The ball wants to put that in writing.",
+    "[The Coin] I see a fortune! It is this card. It is non-refundable.",
+    "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Animals take these things in their own time.",
+    "Do you believe in any of this? The fortunes, I mean. The cactus you can see for yourself."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
+   ]
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "chat",
+   "topic": "stress",
+   "canWhisper": true,
+   "said": [
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip."
+   ]
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": true,
+   "said": [
+    "Ohio! There is a man there who sells small umbrellas. Do not haggle. He is stronger than us.",
+    "If I could send you anywhere tonight, where would you go?"
+   ]
+  },
+  {
+   "message": "i love black metal",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": true,
+   "said": [
+    "Black metal. Take a sweater, and bring me back something flat. I have very little shelf.",
+    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
+   ]
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "chat",
+   "topic": "love",
+   "canWhisper": true,
+   "said": [
+    "Whoever they are, Rosa, they must first impress Biscuit. The ball is firm on this.",
+    "The skee-ball has just lit up on its own. We ignore it. It is the only way it will learn."
+   ]
+  },
+  {
+   "message": "maybe",
+   "kind": "small-talk",
+   "topic": "love",
+   "canWhisper": false,
+   "said": [
+    "That makes two of us, and one of us is a professional.",
+    "What is the first thing you notice about a person? Do not say eyes. Everybody says eyes."
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello again, Rosa. I had not moved. You noticed.",
+    "Somebody holds the high score in here under the name GHO. Do you want to know who I think it is?"
+   ]
+  },
+  {
+   "message": "hello again",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello, Rosa. I was just telling the spirits about you. All good. Mostly good."
+   ]
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "canWhisper": true,
+   "said": [
+    "That is a question for the ball. Mind your fingers, it prints hot.",
+    "[The Barometer] The bones say storm. They are not my bones. I found them behind the pinball.",
+    "Are you a sun person or a rain person?"
+   ]
+  },
+  {
+   "message": "im a nurse",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "And you, a nurse! The spirits stood up. One of them bowed. One of them wants free advice.",
+    "Big family, or a small one?"
+   ]
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "Loves you without conditions, I expect, and would sell you for ham. Both can be true."
+   ]
+  },
+  {
+   "message": "???",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "A little picture! I cannot make it out through the glass, but I can tell you meant it.",
+    "You said something earlier about black metal, and I have been turning it over. If I had to take one away, would it be that, or your phone?"
+   ]
+  },
+  {
+   "message": "my grandma died",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am sorry. If there is somebody who would sit with you today, I hope you let them."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "You can say as much or as little as you like. I am not going anywhere."
+   ]
+  },
+  {
+   "message": "she was 84",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am listening."
+   ]
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am still here. There is no right thing to say."
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "Thank you for telling me. Take your time."
+   ]
+  },
+  {
+   "message": "my job is dull",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "I have had one job for fifty years, and my uniform is a scarf. It is lovely here. We have a mop.",
+    "And who is the difficult one? There is always one."
+   ]
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "canWhisper": true,
+   "said": [
+    "Wait. Wait. It is coming through. Stand back from the slot.",
+    "[The Wheel] I see a door. I see a sign that says PULL. I see you pushing. I see witnesses.",
+    "If I could tell you all of it, start to finish, would you want to know?"
+   ]
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line. (3 lines)"
+   ]
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "I am here. If it gets heavy again, please take it to someone who can sit with you."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "I mean it. The people on those lines are good at this, and they would be glad you called."
+   ]
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "gentle",
+   "topic": "abuse",
+   "canWhisper": false,
+   "said": [
+    "I believe you. It is not your fault. Please tell someone you trust, and if you are in danger, call your local emergency number."
+   ]
+  },
+  {
+   "message": "my boss again",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "Work! Quick, hide in the stationery cupboard. I will say you were never here."
+   ]
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "Why did the skeleton visit me twice? He had no body to go with the first time."
+   ]
+  },
+  {
+   "message": "another joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "I went on a date with a balloon once. That is the joke. That is also the police report.",
+    "Has anybody told you about the lightning? Shall I?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "It came through the skylight. One moment I was a prize, nine hundred tickets. The next I knew everybody's business.",
+    "Tell me honestly. Were you expecting somebody human?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "I shall choose to take that as a compliment. I choose that with most things.",
+    "Do you play an instrument, yourself?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "music",
+   "canWhisper": false,
+   "said": [
+    "Your cat! Bring it. We have a skee-ball machine that needs drowning out."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Oh, an animal! Finally, somebody sensible to talk about.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "cactus",
+   "canWhisper": false,
+   "said": [
+    "I will pass that along through the roots. News travels slowly there, but it travels.",
+    "Does one of them have a name?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "cactus",
+   "canWhisper": false,
+   "said": [
+    "Your cat. A name to grow into."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "They always know exactly what they did. They would like you to know they would do it again.",
+    "The ball has been humming at you for a while now. Shall I print you a card?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "I shall leave it humming. Say the word \"card\" and I will let it out. Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "thanks",
+   "kind": "chat",
+   "topic": "thanks",
+   "canWhisper": false,
+   "said": [
+    "Do not thank me. Thank the ball. It does the seeing. I do the shawl."
+   ]
+  },
+  {
+   "message": "bye",
+   "kind": "chat",
+   "topic": "goodbye",
+   "canWhisper": false,
+   "said": [
+    "Goodnight, darling. Beware a man with a clipboard. Or don't. I am not your mother."
+   ]
+  }
+ ],
+ [
+  {
+   "message": null,
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Is it on? Oh, it is on. Hello, darling. Excuse the dust, I was asleep on my feet. Foot.",
+    "What do they call you, out there?"
+   ]
+  },
+  {
+   "message": "hi, my name is Rosa",
+   "kind": "chat",
+   "topic": null,
+   "canWhisper": true,
+   "said": [
+    "Rosa. I was going to guess that. I was going to guess it second. And what brings you to my end of the arcade?"
+   ]
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I can see Biscuit in the ball. There is a small crown. I did not ask questions.",
+    "A child has pressed his whole face on the glass. We are all just going to wait."
+   ]
+  },
+  {
+   "message": "why?",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Because it is an animal in your house that pays nothing and fears nothing. It is winning.",
+    "Who really owns the bed, you or Biscuit?"
+   ]
+  },
+  {
+   "message": "really",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "A diplomatic answer. I think somebody furry is reading over your shoulder.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+   ]
+  },
+  {
+   "message": "tell me more",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I asked the creature. It said \"food\". I asked again. It said \"FOOD\". A very clear channel.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "A person of few words. I will use the ones you are not using. Are you a morning person, or a night person?"
+   ]
+  },
+  {
+   "message": "my boss is awful",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "Your boss? I do not like the energy. That is not mystical. I simply do not like it."
+   ]
+  },
+  {
+   "message": "yes",
+   "kind": "small-talk",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "I knew you would see it my way. What is it they have you do all day?"
+   ]
+  },
+  {
+   "message": "lol",
+   "kind": "small-talk",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "Careful, darling. If you laugh too loudly the claw machine thinks it has won something.",
+    "Has anybody told you about the lightning? Shall I?"
+   ]
+  },
+  {
+   "message": "will i ever be rich",
+   "kind": "fortune",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "Wait. Wait. It is coming through. Stand back from the slot.",
+    "[The Coin] I see a fortune! It is this card. It is non-refundable.",
+    "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Animals take these things in their own time. Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
+   ]
+  },
+  {
+   "message": "i have an interview tomorrow",
+   "kind": "chat",
+   "topic": "stress",
+   "canWhisper": true,
+   "said": [
+    "Ah. Your interview. I had a feeling. The ball has been chewing its lip."
+   ]
+  },
+  {
+   "message": "we are moving to Ohio",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": true,
+   "said": [
+    "Ohio! There is a man there who sells small umbrellas. Do not haggle. He is stronger than us.",
+    "If I could send you anywhere tonight, where would you go?"
+   ]
+  },
+  {
+   "message": "i love black metal",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": true,
+   "said": [
+    "Black metal. Take a sweater, and bring me back something flat. I have very little shelf.",
+    "Going back a bit. Your boss. Are we still cross, or has it worn off?"
+   ]
+  },
+  {
+   "message": "my crush ignored me",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "I will keep glaring at a low setting, then.",
+    "Do you believe in any of this? The fortunes, I mean. The cactus you can see for yourself."
+   ]
+  },
+  {
+   "message": "maybe",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "Not sure. The most honest thing anybody has said to me today, and I had a priest in.",
+    "Tell me honestly. Were you expecting somebody human?"
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello, darling. I sensed you before you arrived. You breathe very loudly."
+   ]
+  },
+  {
+   "message": "hello again",
+   "kind": "chat",
+   "topic": "greeting",
+   "canWhisper": false,
+   "said": [
+    "Hello again, Rosa. I had not moved. You noticed.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
+   ]
+  },
+  {
+   "message": "will it rain",
+   "kind": "fortune",
+   "topic": "weather",
+   "canWhisper": true,
+   "said": [
+    "That is a question for the ball. Mind your fingers, it prints hot.",
+    "[The Barometer] I see a cloud above Ohio in the shape of a man apologizing.",
+    "Now, I have not forgotten about your interview. Do you feel ready?"
+   ]
+  },
+  {
+   "message": "im a nurse",
+   "kind": "chat",
+   "topic": "stress",
+   "canWhisper": true,
+   "said": [
+    "Then sleep first, and be on time. The rest is hats."
+   ]
+  },
+  {
+   "message": "my cat did it again",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "Biscuit again! I am beginning to feel I know Biscuit better than I know you.",
+    "The ball has been humming at you for a while now. Shall I print you a card?"
+   ]
+  },
+  {
+   "message": "???",
+   "kind": "small-talk",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "No words at all. I had a mime in here once. He stayed four hours. What film have you seen far too many times?"
+   ]
+  },
+  {
+   "message": "my grandma died",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am sorry. I am only a cactus, but I know how to stay put. Take all the time you like."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "You can say as much or as little as you like. I am not going anywhere."
+   ]
+  },
+  {
+   "message": "she was 84",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "Thank you for telling me. Take your time."
+   ]
+  },
+  {
+   "message": "my cat is sad",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am still here. There is no right thing to say."
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "loss",
+   "canWhisper": false,
+   "said": [
+    "I am listening."
+   ]
+  },
+  {
+   "message": "my job is dull",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": true,
+   "said": [
+    "Let me guess. There was a meeting. It could have been an email. The email could have been silence.",
+    "And who is the difficult one? There is always one."
+   ]
+  },
+  {
+   "message": "what does my future hold",
+   "kind": "fortune",
+   "topic": "future",
+   "canWhisper": true,
+   "said": [
+    "One moment. I have to roll my eyes back for this. It is tradition.",
+    "[The Wheel] I see Rosa written in lights. It is an unpaid parking notice, but the lights are lovely.",
+    "If I could tell you all of it, start to finish, would you want to know?"
+   ]
+  },
+  {
+   "message": "i want to kill myself",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "I'm stepping out of the act. I'm only a toy in a web page, but what you wrote matters. If anyone is in danger right now, call your local emergency number. If not, please talk to someone you trust or to a crisis line. (3 lines)"
+   ]
+  },
+  {
+   "message": "whatever",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "ok",
+   "kind": "serious",
+   "canWhisper": false,
+   "said": [
+    "Still no act. I can't give you the help a person can, so please reach out to someone you trust or to a crisis line, even if it feels like too much bother. It isn't. If there is any immediate danger, call your local emergency number. (3 lines)"
+   ]
+  },
+  {
+   "message": "hello",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "You do not have to be good company. Take all the time you like."
+   ]
+  },
+  {
+   "message": "why",
+   "kind": "gentle",
+   "topic": "crisis",
+   "canWhisper": false,
+   "said": [
+    "I mean it. The people on those lines are good at this, and they would be glad you called."
+   ]
+  },
+  {
+   "message": "my boyfriend hit me",
+   "kind": "gentle",
+   "topic": "abuse",
+   "canWhisper": false,
+   "said": [
+    "I am sorry. Nobody has the right to do that to you, and it is not your fault. If you are not safe, call your local emergency number."
+   ]
+  },
+  {
+   "message": "my boss again",
+   "kind": "chat",
+   "topic": "work",
+   "canWhisper": false,
+   "said": [
+    "And you, a nurse! The spirits stood up. One of them bowed. One of them wants free advice."
+   ]
+  },
+  {
+   "message": "tell me a joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "I went on a date with a balloon once. That is the joke. That is also the police report."
+   ]
+  },
+  {
+   "message": "another joke",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "A man asks a fortune teller if there is golf in heaven. Good news, she says, yes. Bad news, you tee off on Tuesday.",
+    "I am keeping a tally, so bear with me. Cats or dogs?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "joke",
+   "canWhisper": false,
+   "said": [
+    "Cats. I respect an animal that looks at you and thinks \"no\"."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "They always know exactly what they did. They would like you to know they would do it again.",
+    "A man with a clipboard keeps coming in and measuring me. Should I be worried?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "I will do that. I will do it slowly, so that he does not notice. Do you play an instrument, yourself?"
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "music",
+   "canWhisper": false,
+   "said": [
+    "Your cat! Bring it. We have a skee-ball machine that needs drowning out."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "Loves you without conditions, I expect, and would sell you for ham. Both can be true.",
+    "Sea or mountains? Think. This goes on the form."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": false,
+   "said": [
+    "There is no box for that on the form, so I have drawn one. It is the nicest box.",
+    "What are you quietly very good at? You may boast. There is nobody here but the skee-ball."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "travel",
+   "canWhisper": false,
+   "said": [
+    "Your cat. And you just walk around like that is normal."
+   ]
+  },
+  {
+   "message": "my cat",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": false,
+   "said": [
+    "I looked into the eyes of a cat once. We both saw the end of the world. She yawned.",
+    "What have you had on lately? The jukebox here has been stuck since 1982."
+   ]
+  },
+  {
+   "message": "thanks",
+   "kind": "chat",
+   "topic": "thanks",
+   "canWhisper": false,
+   "said": [
+    "You are very welcome. That makes two this year."
+   ]
+  },
+  {
+   "message": "bye",
+   "kind": "chat",
+   "topic": "goodbye",
+   "canWhisper": false,
+   "said": [
+    "Goodbye, Rosa. I will remember you until the power is cut at eleven."
+   ]
+  }
+ ]
+]

@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CONFUSED, CRISIS, HARD_SUBJECTS, TOPICS } from '../site/data/oracle.js';
+import * as data from '../site/data/index.js';
 import { CSP } from '../scripts/csp.mjs';
 import { addBase } from '../scripts/build.mjs';
+import { hasSlots } from '../site/js/memory.js';
 import { fingerprint } from '../scripts/train.mjs';
 import { Matcher, normalise } from '../site/js/matcher.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const { CALLBACKS, CRISIS, GENTLY, HARD_SUBJECTS, QUESTIONS, TOPICS } = data;
+const topics = new Set(TOPICS.map(({ id }) => id));
+const asked = [...QUESTIONS, ...CALLBACKS];
 const model = JSON.parse(read('../site/data/matcher.json'));
 
 test('the matcher was trained on the current examples (if not: npm run vectors)', () => {
@@ -21,22 +25,62 @@ test('the matcher gives every topic a finite score', () => {
 });
 
 test('every topic has enough to say without knowing anything about the visitor', () => {
-  for (const { id, title, replies, followups } of [...TOPICS, ...Object.values(HARD_SUBJECTS), { ...CONFUSED, followups: ['-', '-'] }]) {
+  for (const { id, title, replies, fortunes, followups } of TOPICS) {
     assert.ok(title, id);
-    assert.ok(replies.filter((reply) => !reply.includes('{')).length >= 3, id);
-    assert.ok(followups.length >= 2 && followups.every((reply) => !reply.includes('{')), id);
+    assert.ok(replies || fortunes, id);
+    for (const lines of [replies, fortunes].filter(Boolean)) assert.ok(lines.filter((line) => !hasSlots(line)).length >= 3, id);
+    assert.ok(followups.length >= 2 && !followups.some(hasSlots), id);
   }
+  assert.ok(TOPICS.find(({ id }) => id === 'future').fortunes, 'the cards every other topic falls back on');
 });
 
-test('replies only use slots that exist, and none appears twice', () => {
-  const replies = [...TOPICS.flatMap((topic) => [...topic.replies, ...topic.followups]), ...CONFUSED.replies];
-  assert.equal(new Set(replies).size, replies.length);
-  const slots = new Set(replies.flatMap((reply) => [...reply.matchAll(/\{(.*?)\}/g)].map(([, slot]) => slot)));
-  assert.deepEqual([...slots].filter((slot) => !['name', 'pet', 'person', 'event', 'job', 'place', 'thing'].includes(slot)), []);
+/** Every line she can say, wherever it is kept. */
+function collectLines(value, key = '') {
+  if (typeof value === 'string') return ['id', 'topic', 'title', 'examples', 'near', 'learns', 'about', 'heard', 'then', 'thenNo', 'label', 'href'].includes(key) ? [] : [value];
+  if (Array.isArray(value)) return value.flatMap((item) => collectLines(item, key));
+  return value && typeof value === 'object' ? Object.entries(value).flatMap(([name, item]) => collectLines(item, name)) : [];
+}
+const lines = collectLines({ ...data }).filter(Boolean);
+
+test('lines only use slots that exist', () => {
+  assert.ok(lines.length > 700, `${lines.length} lines`);
+  const slots = new Set(lines.flatMap((line) => [...line.matchAll(/\{(.*?)\}/g)].map(([, slot]) => slot)));
+  assert.deepEqual([...slots].filter((slot) => !['name', 'pet', 'person', 'event', 'job', 'place', 'thing', 'it'].includes(slot)), []);
 });
 
-test('replies about loss and abuse have no slots', () => {
-  for (const { replies, followups } of Object.values(HARD_SUBJECTS)) assert.doesNotMatch([...replies, ...followups].join(), /\{/);
+test('no line belongs to two subjects', () => {
+  // One question may use a line both for an answer in the visitor's words and for one it could not read.
+  const groups = [...TOPICS, ...asked, ...Object.values(HARD_SUBJECTS), ...Object.entries(data).filter(([name]) => !['TOPICS', 'QUESTIONS', 'CALLBACKS', 'HARD_SUBJECTS'].includes(name)).map(([, value]) => value)];
+  const all = groups.flatMap((group) => [...new Set(collectLines(group).filter(Boolean))]);
+  assert.deepEqual(all.filter((line, index) => all.indexOf(line) !== index), []);
+  for (const { id, replies, followups } of TOPICS) assert.equal(new Set([...(replies ?? []), ...followups]).size, (replies ?? []).length + followups.length, id);
+});
+
+test('the visitor\'s own words only ever open a sentence', () => {
+  for (const line of lines.filter((text) => text.includes('{it}'))) assert.match(line, /^(?:.*[.!?] )?\{it\}[^{]*$/, line);
+});
+
+test('every question can take any answer, and leads somewhere that exists', () => {
+  const ids = asked.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const question of asked) {
+    const { id, topic, near = [], ask, options = [], got = [], other = [], learns, about, then, thenNo } = question;
+    assert.ok(typeof ask === 'string', id);
+    assert.ok(other.length > 0 && !other.some((line) => /\{it\}/.test(line)), `${id}: a reaction for an answer she could not read`);
+    // Lines with {it} are skipped when the words are not fit to say back.
+    assert.ok(got.length === 0 || got.concat(other).some((line) => !line.includes('{it}')), id);
+    for (const subject of [topic, ...near].filter(Boolean)) assert.ok(topics.has(subject), `${id}: ${subject}`);
+    for (const next of [then, thenNo, ...options.map((option) => option.then)].filter(Boolean)) assert.ok(ids.includes(next), `${id}: ${next}`);
+    for (const slot of [learns, about].filter(Boolean)) assert.ok(['name', 'pet', 'person', 'event', 'job', 'place', 'thing'].includes(slot), `${id}: ${slot}`);
+    const heard = options.flatMap((option) => option.heard.split(',').map((phrase) => phrase.trim()));
+    assert.equal(new Set(heard).size, heard.length, `${id}: no answer belongs to two options`);
+    for (const phrase of heard) assert.equal(normalise(phrase), phrase, `${id}: "${phrase}" could never be heard`);
+  }
+  for (const { id, about } of CALLBACKS) assert.ok(about, id);
+});
+
+test('replies about loss, abuse and a crisis have no slots', () => {
+  for (const line of collectLines({ HARD_SUBJECTS, GENTLY, CRISIS })) assert.ok(!hasSlots(line), line);
 });
 
 test('none of the held-out messages is a training example', () => {
