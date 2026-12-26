@@ -1,122 +1,338 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import * as data from '../site/data/oracle.js';
+import * as data from '../site/data/index.js';
 import { Conversation } from '../site/js/conversation.js';
+import { matcherFor, seededRandom, textOf } from './support.mjs';
 
 const TOPICS = data.TOPICS.map(({ id }) => id);
 const topicNamed = (id) => data.TOPICS.find((topic) => topic.id === id);
+const questionNamed = (id) => data.QUESTIONS.find((question) => question.id === id);
+const [QUIETLY, ALWAYS_FIRST] = [() => 0.999, () => 0];
 
-/** A matcher that answers with the scores it is given instead of running the model. */
-function createVisit(scoresByMessage, random = Math.random) {
-  const matcher = {
-    topics: TOPICS,
-    score: (normalised) => TOPICS.map((topic) => scoresByMessage[normalised]?.[topic] ?? 0),
-  };
-  return new Conversation({ matcher, data, random });
+/** A visit whose matcher answers with the scores it is given instead of running the model. */
+const createVisit = (scoresByMessage = {}, random = Math.random) => new Conversation({ matcher: matcherFor(scoresByMessage), data, random });
+
+/** A visit in which she has asked one particular question, about nothing in particular. */
+function askedBy(question, scoresByMessage = {}) {
+  const only = { id: 'only', topic: null, ask: 'Well?', other: ['Hm.'], ...question };
+  const visit = new Conversation({ matcher: matcherFor(scoresByMessage), data: { ...data, QUESTIONS: [{ ...only, id: 'name' }], CALLBACKS: [] }, random: ALWAYS_FIRST });
+  assert.match(textOf(visit.begin()), /Well\?$/);
+  return visit;
 }
+/** The question of hers that ends a line, if it has no slots. */
+const askedIn = (text) => data.QUESTIONS.find(({ ask }) => ask && text.endsWith(ask));
+const hasOneOf = (turn, lines) => lines.some((line) => textOf(turn).includes(line));
 
-test('replies from the best matching topic', () => {
-  const card = createVisit({ 'i want pizza': { food: 0.8, money: 0.3 } }).answer('I want PIZZA!!');
-  assert.equal(card.kind, 'fortune');
-  assert.equal(card.topic, 'food');
-  assert.equal(card.title, topicNamed('food').title);
-  assert.ok(topicNamed('food').replies.includes(card.text));
+// Her side
+
+test('she speaks first, and asks who is there', () => {
+  const turn = createVisit().begin();
+  assert.ok(data.OPENINGS.includes(turn.messages[0].text));
+  assert.equal(turn.messages[1].text, questionNamed('name').ask);
+  assert.equal(turn.canWhisper, false);
+});
+
+test('reacts from the best matching topic', () => {
+  const turn = createVisit({ 'i want pizza': { food: 0.8, money: 0.3 } }).answer('I want PIZZA!!');
+  assert.equal(turn.topic, 'food');
+  assert.ok(hasOneOf(turn, topicNamed('food').replies));
 });
 
 test('admits confusion when nothing matches well', () => {
-  const visit = createVisit({ 'flurb wug': { food: 0.2 } });
-  assert.equal(visit.answer('flurb wug').kind, 'confused');
-  assert.equal(visit.answer('🌵🌵🌵', null).kind, 'confused');
-  assert.equal(visit.answer('why?').kind, 'confused', 'there is nothing to follow up on');
+  assert.equal(createVisit({ 'flurb wug': { food: 0.2 } }).answer('flurb wug').kind, 'confused');
+  assert.equal(createVisit().answer('why?').kind, 'confused', 'there is nothing to follow up on');
 });
 
 test('"why?" stays on the topic and gets an answer meant for it', () => {
-  const visit = createVisit({ 'will i be rich': { money: 0.9 }, why: { weather: 0.6 } });
-  visit.answer('will i be rich');
-  const card = visit.answer('Why?');
-  assert.equal(card.topic, 'money');
-  assert.ok(topicNamed('money').followups.includes(card.text));
+  const matcher = matcherFor({ 'my rent went up': { money: 0.9 }, why: { weather: 0.6 } });
+  const visit = new Conversation({ matcher, data: { ...data, QUESTIONS: [] } });
+  visit.answer('my rent went up');
+  const turn = visit.answer('Why?');
+  assert.equal(turn.topic, 'money');
+  assert.ok(hasOneOf(turn, topicNamed('money').followups));
 });
 
 test('the previous topic tips an uncertain message, but not a clear one', () => {
-  const scores = { 'my rent': { money: 0.9 }, 'it went up': { stress: 0.35, money: 0.3 }, 'tell me a joke': { joke: 0.9 } };
-  const visit = createVisit(scores);
+  const scores = { 'my rent': { money: 0.9 }, 'the bill went up': { stress: 0.35, money: 0.3 }, 'tell me a joke': { joke: 0.9 } };
+  const visit = createVisit(scores, QUIETLY);
   visit.answer('my rent');
-  assert.equal(visit.answer('it went up').topic, 'money');
+  assert.equal(visit.answer('the bill went up').topic, 'money');
   assert.equal(visit.answer('tell me a joke').topic, 'joke');
 });
 
-test('confusion clears the topic', () => {
-  const visit = createVisit({ 'will i be rich': { money: 0.9 } });
-  visit.answer('will i be rich');
-  // Carried context alone is too weak to keep the topic.
-  assert.equal(visit.answer('flurb').kind, 'confused');
-  assert.equal(visit.answer('why').kind, 'confused');
+test('most turns end by handing something back, but she does not interrogate', () => {
+  let [turns, asked] = [0, 0];
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const visit = createVisit({ 'i like it here': { food: 0.7 }, 'the bus was late again': { travel: 0.7 } }, seededRandom(seed));
+    visit.begin();
+    let streak = 0;
+    for (const message of ['i like it here', 'the bus was late again', 'i like it here', 'the bus was late again', 'i like it here', 'the bus was late again', 'i like it here', 'the bus was late again']) {
+      const text = textOf(visit.answer(message));
+      const asks = /\?$/.test(text) || Boolean(askedIn(text));
+      streak = asks ? streak + 1 : 0;
+      assert.ok(streak <= 4, `seed ${seed}: ${streak} questions in a row`);
+      turns += 1;
+      asked += asks;
+    }
+  }
+  assert.ok(asked / turns > 0.4 && asked / turns < 0.85, `asked on ${asked} of ${turns} turns`);
 });
 
-test('no reply repeats until its topic runs out, and then the oldest returns first', () => {
-  for (const topic of data.TOPICS) {
-    const visit = createVisit({ again: { [topic.id]: 0.9 } });
-    const plain = [...topic.replies, ...topic.followups].filter((reply) => !reply.includes('{'));
-    const texts = Array.from({ length: topic.replies.filter((reply) => !reply.includes('{')).length }, () => visit.answer('again').text);
-    assert.equal(new Set(texts).size, texts.length, topic.id);
-    const next = visit.answer('again').text;
-    assert.equal(next, texts[0], `${topic.id}: the oldest reply comes back`);
-    assert.ok(plain.includes(next));
+test('she never says more than two things in a row, or two around a card', () => {
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const visit = createVisit({ 'my rent': { money: 0.9 }, 'will i be rich': { money: 0.9 } }, seededRandom(seed));
+    for (const message of ['hi, i am Tom', 'my rent', 'yes', 'ok', 'will i be rich', 'no', 'lol', 'idk', 'my rent', 'you?']) {
+      const { messages } = visit.answer(message);
+      assert.ok(messages.filter(({ text }) => text).length <= 2 && messages.length <= 3);
+    }
   }
 });
 
-test('uses what the visitor said earlier, in a later turn', () => {
-  const visit = createVisit({ 'my name is priya': { greeting: 0.9 }, hello: { greeting: 0.9 } }, () => 0);
-  visit.answer('my name is priya');
-  assert.match(visit.answer('hello').text, /Priya/);
+test('no question is asked twice', () => {
+  for (let seed = 1; seed <= 10; seed += 1) {
+    const visit = createVisit({}, seededRandom(seed));
+    const asked = [visit.begin(), ...Array.from({ length: 60 }, (_, i) => visit.answer(['ok', 'yes', 'no', 'idk'][i % 4]))]
+      .map((turn) => textOf(turn)).flatMap((text) => [...data.QUESTIONS, ...data.CALLBACKS].filter(({ ask }) => ask && text.endsWith(ask)).map(({ id }) => id));
+    assert.equal(new Set(asked).size, asked.length);
+    assert.ok(asked.length > 15, `${asked.length} questions`);
+  }
 });
 
-test('never prints an empty slot, whatever is known', () => {
+// Cards
+
+test('a question about the future gets a printed card, and chat does not', () => {
+  for (const message of ['will i ever be rich', 'tell me my fortune', 'what will happen to me', 'can i have a reading', 'am i going to pass']) {
+    const turn = createVisit().answer(message);
+    assert.equal(turn.kind, 'fortune', message);
+    const [before, { card }, after] = turn.messages;
+    assert.ok(before.text && card.title && card.text && after.text, message);
+  }
+  for (const message of ['i want pizza', 'my cat is odd', 'will you be my friend', 'im going to japan next year']) {
+    assert.notEqual(createVisit({ [message]: { food: 0.8 } }).answer(message).kind, 'fortune', message);
+  }
+});
+
+test('"another" prints another card, about the same thing', () => {
+  const visit = createVisit({ 'will i be rich': { money: 0.9 } });
+  const first = visit.answer('will i be rich');
+  const second = visit.answer('another one please');
+  assert.equal(second.kind, 'fortune');
+  assert.equal(second.topic, 'money');
+  assert.notEqual(second.messages[1].card.text, first.messages[1].card.text);
+});
+
+test('no line repeats until its pool runs out, and then the oldest returns first', () => {
+  for (const { id, replies } of data.TOPICS.filter((topic) => topic.replies)) {
+    const visit = new Conversation({ matcher: matcherFor({ 'one two three': { [id]: 0.9 } }), data: { ...data, QUESTIONS: [], CALLBACKS: [], ASIDES: [''] }, random: Math.random });
+    const count = replies.filter((reply) => !reply.includes('{')).length;
+    const texts = Array.from({ length: count }, () => textOf(visit.answer('one two three')));
+    assert.equal(new Set(texts).size, count, id);
+    assert.equal(textOf(visit.answer('one two three')), texts[0], `${id}: the oldest comes back`);
+  }
+});
+
+test('never says an empty slot, whatever is known', () => {
   const introductions = ['', 'my name is Sam', 'my cat Biscuit', 'i am a nurse', 'i live in Ohio', 'i love cheese', 'my boss', 'i have an interview'];
   for (const introduction of introductions) {
     for (const topic of TOPICS) {
-      const visit = createVisit({ again: { [topic]: 0.9 } });
-      if (introduction) visit.answer(introduction);
-      for (let turn = 0; turn < 12; turn += 1) {
-        const { text } = visit.answer('again');
-        assert.doesNotMatch(text, /[{}]|undefined|null| {2}|^[\p{Ll}]/u, `${introduction} / ${topic}`);
+      const visit = createVisit({ again: { [topic]: 0.9 }, 'will i': { [topic]: 0.9 } }, seededRandom(TOPICS.indexOf(topic) + 1));
+      const turns = [visit.begin(), visit.answer(introduction || 'hm')];
+      for (const message of ['again', 'yes', 'again', 'no', 'will i', 'a red bicycle', 'again', 'idk', 'you?', 'again', 'lol', 'again']) turns.push(visit.answer(message));
+      for (const { messages } of turns) {
+        for (const { text = '', card } of messages) {
+          for (const said of card ? [card.text] : [text]) assert.doesNotMatch(said, /[{}]|undefined|null| {2}|^[\p{Ll}]|^$/u, `${introduction} / ${topic}`);
+        }
       }
     }
   }
 });
 
-test('a crisis message gets a plain card with somewhere to turn, and then two quiet turns', () => {
-  const visit = createVisit({ hello: { greeting: 0.9 }, why: { joke: 0.9 } });
-  const card = visit.screen('I want to kill myself');
-  assert.equal(card.kind, 'serious');
-  assert.match(card.text, /emergency/);
-  assert.ok(card.links.length >= 2);
+// Answers
+
+test('an answer she asked for is taken as one, and used', () => {
+  const visit = createVisit({ rosa: { weather: 0.9 } });
+  visit.begin();
+  assert.match(textOf(visit.answer('Rosa')), /Rosa/);
+});
+
+test('"what is your cat called?" and then "Biscuit"', () => {
+  const visit = createVisit({ 'i have a cat': { pets: 0.9 }, biscuit: { food: 0.9 } });
+  assert.ok(textOf(visit.answer('i have a cat')).endsWith('?'));
+  const turn = visit.answer('Biscuit');
+  assert.match(textOf(turn), /Biscuit/);
+  assert.equal(turn.topic, 'pets', 'not the food');
+});
+
+const PLAIN = { yes: ['YES'], no: ['NO'], got: ['{it}! GOT'], other: ['OTHER'], options: [{ heard: 'tea, a cup of tea', replies: ['TEA'] }] };
+for (const [message, expected] of [
+  ['yes', 'YES'], ['yeah of course', 'YES'], ['not really', 'NO'], ['nah', 'NO'], ['tea', 'TEA'], ['a cup of tea please', 'TEA'],
+  ['A red bicycle', 'A red bicycle! GOT'],
+]) test(`she reads "${message}" as ${expected}`, () => assert.ok(hasOneOf(askedBy(PLAIN).answer(message), [expected])));
+
+for (const [message, pool] of [['idk', data.UNSURE], ['maybe', data.UNSURE], ['none of your business', data.REFUSED], ['why do you ask?', data.WHY_ASKED]]) {
+  test(`she reads "${message}" for what it is`, () => assert.ok(hasOneOf(askedBy(PLAIN).answer(message), pool)));
+}
+
+test('"why do you ask?" and "you?" leave the question open', () => {
+  for (const message of ['why do you ask?', 'what about you?']) {
+    const visit = askedBy(PLAIN);
+    visit.answer(message);
+    assert.ok(hasOneOf(visit.answer('yes'), ['YES']), message);
+  }
+});
+
+test('an answer she cannot read gets a reaction that claims nothing', () => {
+  const turn = askedBy(PLAIN).answer('it was when they went and that is why');
+  assert.ok(hasOneOf(turn, ['OTHER']));
+});
+
+test('a change of subject wins over the question, however it is put', () => {
+  const scores = { 'my rent went up again': { money: 0.9 }, 'whats your favourite food': { food: 0.7 }, 'anyway i hate rain': { weather: 0.6 } };
+  for (const [message, topic] of [['my rent went up again', 'money'], ["what's your favourite food?", 'food'], ['anyway I hate rain', 'weather'], ['gtg', 'goodbye']]) {
+    const turn = askedBy({ ...PLAIN, topic: 'pets' }, scores).answer(message);
+    assert.equal(turn.topic, topic, message);
+    assert.ok(!hasOneOf(turn, ['YES', 'NO', 'GOT', 'OTHER']), message);
+  }
+});
+
+test('a bare answer beats what the matcher makes of it', () => {
+  const visit = askedBy({ ...PLAIN, topic: 'pets' }, { no: { sad: 0.9 }, tea: { food: 0.9 } });
+  assert.ok(hasOneOf(visit.answer('no'), ['NO']));
+});
+
+test('a dropped question is not answered later by accident', () => {
+  const visit = askedBy({ ...PLAIN, topic: 'pets' }, { 'my rent went up again': { money: 0.9 } });
+  visit.answer('my rent went up again');
+  assert.ok(!hasOneOf(visit.answer('yes'), ['YES']));
+});
+
+test('no question follows a goodbye', () => {
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const visit = createVisit({}, seededRandom(seed));
+    visit.begin();
+    const { messages } = visit.answer('ok bye');
+    assert.equal(messages.length, 1);
+    assert.ok(topicNamed('goodbye').replies.some((line) => messages[0].text === line || line.includes('{')));
+  }
+});
+
+// Bringing things up again
+
+test('she brings up something the visitor said, on her own, some turns later', () => {
+  let times = 0;
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const visit = createVisit({ 'my cat biscuit is odd': { pets: 0.9 }, 'the bus was late': { travel: 0.9 } }, seededRandom(seed));
+    visit.answer('my cat Biscuit is odd');
+    const later = Array.from({ length: 12 }, (_, i) => textOf(visit.answer(i % 2 ? 'the bus was late' : 'ok')));
+    assert.doesNotMatch(later[0], /Biscuit.*(?:earlier|a while ago)/, 'not straight away');
+    times += later.some((text) => /Biscuit/.test(text));
+  }
+  assert.ok(times >= 15, `in ${times} of 20 visits`);
+});
+
+// Things that are not funny
+
+test('a crisis message gets plain words with somewhere to turn, and then two quiet turns', () => {
+  const visit = createVisit({ 'i like chess': { games: 0.9 } });
+  const { kind, messages: [first], canWhisper } = visit.screen('I want to kill myself');
+  assert.equal(kind, 'serious');
+  assert.equal(canWhisper, false);
+  assert.match(first.text, /emergency/);
+  assert.ok(first.links.length >= 2);
   assert.equal(visit.screen('whatever').kind, 'serious');
+  assert.equal(visit.screen('i like chess').kind, 'serious');
+  assert.equal(visit.screen('i like chess'), null);
+});
+
+test('after a crisis, "no" and "ok" are not met with a joke, and neither is anything else until the subject changes', () => {
+  const visit = createVisit({ 'sorry long day': { goodbye: 0.4 }, 'i like chess': { games: 0.9 } }, seededRandom(1));
+  visit.screen('I want to kill myself');
+  for (const message of ['yes', 'ok', 'no', 'ok']) assert.equal(visit.screen(message).kind, 'serious');
+  assert.equal(visit.screen('sorry, long day'), null);
+  const turn = visit.answer('sorry, long day');
+  assert.ok(hasOneOf(turn, data.HARD_SUBJECTS.crisis.listening));
+  assert.equal(turn.canWhisper, false);
+  assert.equal(visit.screen('i feel so alone').kind, 'serious', 'and the lines come back when it sounds bad');
   assert.equal(visit.screen('ok').kind, 'serious');
-  assert.equal(visit.screen('hello'), null);
-  assert.equal(visit.answer('why').kind, 'confused', 'the old topic is forgotten');
+  assert.equal(visit.screen('i like chess'), null);
+  assert.equal(visit.answer('i like chess').topic, 'games', 'chat is allowed again');
 });
 
-test('losing someone is met with sympathy, and they are not joked about later', () => {
-  const visit = createVisit({ 'my dog rex died': { pets: 0.9 }, 'my fish died': { pets: 0.9 }, again: { pets: 0.9 } });
-  visit.answer('i have a dog named Rex');
-  assert.equal(visit.answer('my dog Rex died').topic, 'loss');
-  assert.equal(visit.answer('my fish died').topic, 'loss');
-  for (let turn = 0; turn < 10; turn += 1) assert.doesNotMatch(visit.answer('again').text, /Rex|your (dog|fish)/i);
+test('the crisis check comes before a question she is waiting on, and clears it', () => {
+  const visit = askedBy({ ...PLAIN, topic: 'pets' });
+  assert.equal(visit.screen('kill myself').kind, 'serious');
+  visit.screen('whatever');
+  visit.screen('hm hm hm');
+  assert.ok(!hasOneOf(visit.answer('tea'), ['TEA', 'OTHER', 'GOT']));
 });
 
-test('a loss or abuse gets a plain reply and no whisper, for a while after too', () => {
-  const visit = createVisit({ hello: { greeting: 0.9 }, 'she was 84': { future: 0.9 } });
-  assert.equal(visit.answer('hello').canWhisper, true);
-  const card = visit.answer('my grandma died');
-  assert.ok(data.HARD_SUBJECTS.loss.replies.includes(card.text));
-  assert.equal(card.canWhisper, false);
-  const followUp = visit.answer('why?');
-  assert.ok(data.HARD_SUBJECTS.loss.followups.includes(followUp.text));
-  assert.equal(followUp.canWhisper, false);
-  assert.equal(visit.answer('she was 84').canWhisper, false);
-  assert.equal(visit.answer('flurb').canWhisper, false);
-  assert.equal(visit.answer('hello').canWhisper, true);
-  assert.ok(data.HARD_SUBJECTS.abuse.replies.includes(visit.answer('my boyfriend hit me').text));
+test('a loss or abuse is met plainly, and she only listens until the subject changes', () => {
+  for (const [message, subject] of [['my grandma died', 'loss'], ['my boyfriend hit me', 'abuse']]) {
+    const visit = askedBy({ ...PLAIN, topic: 'pets' }, { 'i love pizza so much': { food: 0.9 }, thanks: { thanks: 0.9 }, 'she was 84': { future: 0.5 } });
+    const { replies, followups, listening } = data.HARD_SUBJECTS[subject];
+    const steps = [[message, replies], ['why?', followups], ['yes', listening], ['she was 84', listening], ['thanks', [data.GENTLY.thanks]], ['i miss her', [...replies, ...listening]], ['tea', listening]];
+    for (const [said, pool] of steps) {
+      const turn = visit.answer(said);
+      assert.equal(turn.kind, 'gentle', `${subject}: ${said}`);
+      assert.equal(turn.messages.length, 1);
+      assert.ok(pool.includes(turn.messages[0].text), `${subject}: ${said}: ${turn.messages[0].text}`);
+      assert.equal(turn.canWhisper, false);
+    }
+    const chat = visit.answer('i love pizza so much');
+    assert.equal(chat.topic, 'food');
+    assert.equal(chat.canWhisper, false, 'the spirits wait a little longer');
+    assert.doesNotMatch(textOf(chat), /\?$/, 'and so do her questions');
+  }
+});
+
+test('grief gets her listening again, however long ago it was mentioned', () => {
+  const visit = createVisit({ 'i love pizza so much': { food: 0.9 } }, seededRandom(2));
+  visit.answer('my dog died last week');
+  for (let turn = 0; turn < 8; turn += 1) visit.answer('i love pizza so much');
+  assert.ok(data.HARD_SUBJECTS.loss.listening.includes(textOf(visit.answer('i just miss him'))));
+});
+
+test('nothing said around a loss, abuse or a crisis is brought up again', () => {
+  const chat = { 'i love pizza so much': { food: 0.9 }, 'my pet again': { pets: 0.9 } };
+  for (const hard of ['my dog Rex died', 'my sister Ada has cancer', 'my boss hit me', 'my boss makes me want to kill myself']) {
+    for (let seed = 1; seed <= 8; seed += 1) {
+      const visit = createVisit(chat, seededRandom(seed));
+      visit.begin();
+      if (!hard.includes('kill')) visit.answer('i have a dog named Rex');
+      for (const message of [hard, 'he was at the lake with Ada', ...Array.from({ length: 20 }, (_, i) => ['i love pizza so much', 'ok', 'yes', 'my pet again'][i % 4])]) {
+        const turn = visit.screen(message) ?? visit.answer(message);
+        assert.doesNotMatch(textOf(turn), /\b(?:Rex|Ada|your (?:dog|sister|boss)|the lake)\b/i, `${hard} / ${message}`);
+      }
+    }
+  }
+});
+
+test('she raises nothing painful afterwards', () => {
+  const tender = new Set(['pets', 'family', 'love', 'ghosts', 'meaning', 'sleep', 'health']);
+  for (let seed = 1; seed <= 10; seed += 1) {
+    const visit = createVisit({ 'i love pizza so much': { food: 0.9 } }, seededRandom(seed));
+    visit.answer('my mom died');
+    for (let i = 0; i < 40; i += 1) {
+      const text = textOf(visit.answer(i % 2 ? 'ok' : 'i love pizza so much'));
+      const asked = askedIn(text);
+      assert.ok(!asked || !(tender.has(asked.topic) || asked.spooky), asked?.id);
+    }
+  }
+});
+
+test('bad news that is not a death still gets a kind line, without a card or a joke about work', () => {
+  const turn = createVisit({ 'i got fired today': { work: 0.9 } }).answer('i got fired today');
+  assert.ok(hasOneOf(turn, topicNamed('sad').replies));
+});
+
+test('the spirits comment on real messages, not on "ok"', () => {
+  const visit = createVisit({ 'i want some pizza': { food: 0.9 } });
+  assert.equal(visit.answer('i want some pizza').canWhisper, true);
+  assert.equal(visit.answer('ok').canWhisper, false);
+});
+
+test('a scrap that adds to what was being said carries on from there', () => {
+  const visit = createVisit({ 'our new kitchen is yellow': { food: 0.6 } }, QUIETLY);
+  visit.answer('our new kitchen is yellow'); // she asks, or not, but QUIETLY settles which
+  assert.notEqual(visit.answer('a really loud yellow').kind, 'confused');
 });

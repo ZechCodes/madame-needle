@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
-import * as data from '../site/data/oracle.js';
+import * as data from '../site/data/index.js';
 import { Conversation } from '../site/js/conversation.js';
 import { normalise } from '../site/js/matcher.js';
 import { VISIT, scoreByKeyword, seededRandom } from './support.mjs';
@@ -13,10 +13,13 @@ const PINNED = new URL('./fixtures/pinned-visit.json', import.meta.url);
 
 function play(seed) {
   const visit = new Conversation({ matcher: scoreByKeyword, data, random: seededRandom(seed) });
-  return VISIT.map((message) => {
-    const card = visit.screen(message) ?? visit.answer(message, normalise(message) ? [] : null);
-    return { message, ...card, links: card.links?.length };
+  const pin = (message, { kind, topic, messages, canWhisper }) => ({
+    message, kind, topic, canWhisper, said: messages.map(({ text, card, links }) => (card ? `[${card.title}] ${card.text}` : links ? `${text} (${links.length} lines)` : text)),
   });
+  return [
+    pin(null, visit.begin()),
+    ...VISIT.map((message) => pin(message, visit.screen(message) ?? visit.answer(message, normalise(message) ? [] : null))),
+  ];
 }
 
 test('a whole visit goes exactly as it did before', () => {

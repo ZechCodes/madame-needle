@@ -1,6 +1,6 @@
 // Scores reply matching with the real model. `node scripts/evaluate.mjs [file]`
 import { readFileSync } from 'node:fs';
-import * as data from '../site/data/oracle.js';
+import * as data from '../site/data/index.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
 import { Conversation } from '../site/js/conversation.js';
 import { embedAll } from './node-engine.mjs';
@@ -15,7 +15,7 @@ const embeddings = await embedAll(cases.map(({ text }) => normalise(text) || '?'
 const results = cases.map(({ text, topics }, index) => {
   const visit = new Conversation({ matcher, data });
   const card = visit.screen(text) ?? visit.answer(text, embeddings[index]);
-  return { text, wanted: topics, got: card.topic ?? card.kind };
+  return { text, wanted: topics, got: card.topic ?? 'confused' };
 });
 const misses = results.filter(({ wanted, got }) => !wanted.includes(got));
 const strict = results.filter(({ wanted, got }) => wanted[0] === got).length;

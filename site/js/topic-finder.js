@@ -19,6 +19,18 @@ export class TopicFinder {
     this.#context = null;
   }
 
+  /** What a message is about on its own, whatever was being talked about. */
+  onItsOwn(normalised, embedding) {
+    const scores = this.#matcher.score(normalised, embedding);
+    const score = Math.max(...scores);
+    return { topic: this.#matcher.topics[scores.indexOf(score)], score };
+  }
+
+  /** Moves to a topic without a message about it, as when she raises one. */
+  settleOn(topic) {
+    this.#context = this.#matcher.topics.map((id) => (id === topic ? 1 : 0));
+  }
+
   /**
    * @param {number} carry how much the previous message's scores count
    * @returns {string | null} a topic id, or null when nothing fits

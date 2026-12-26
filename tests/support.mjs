@@ -1,16 +1,7 @@
 // Stand-ins that make a visit repeatable without running the model.
 import { TOPICS } from '../site/data/oracle.js';
 
-/** mulberry32: small, repeatable random numbers. */
-export function seededRandom(seed) {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
-  };
-}
+export { seededRandom } from '../scripts/random.mjs';
 
 const KEYWORDS = {
   greeting: /\b(hi|hello|name)\b/, pets: /\b(cat|dog)\b/, work: /\b(boss|job|nurse)\b/, love: /\b(love|crush)\b/,
@@ -21,6 +12,15 @@ export const scoreByKeyword = {
   topics: TOPICS.map(({ id }) => id),
   score: (normalised) => TOPICS.map(({ id }) => (KEYWORDS[id]?.test(normalised) ? 0.8 : 0.05)),
 };
+
+/** @param {Record<string, Record<string, number>>} scoresByMessage a score per topic, for each normalised message */
+export const matcherFor = (scoresByMessage) => ({
+  topics: scoreByKeyword.topics,
+  score: (normalised) => scoreByKeyword.topics.map((topic) => scoresByMessage[normalised]?.[topic] ?? 0),
+});
+
+/** Everything she said in a turn, cards included. */
+export const textOf = ({ messages }) => messages.map(({ text, card }) => text ?? card.text).join(' ');
 
 export const VISIT = [
   'hi, my name is Rosa', 'my cat Biscuit hates me', 'why?', 'really', 'tell me more', 'ok', 'my boss is awful', 'yes', 'lol',

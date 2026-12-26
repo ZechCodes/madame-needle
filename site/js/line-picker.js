@@ -9,16 +9,19 @@ export class LinePicker {
   #uses = 0;
   #lastUsed = new Map();
 
-  /** @param {(template: string) => string | null} fill completes a line, or refuses it */
+  /** @param {(template: string, extra: object) => string | null} fill completes a line, or refuses it */
   constructor(fill, random) {
     this.#fill = fill;
     this.#random = random;
   }
 
-  /** Takes an unused line from the first pool that has one, or else the line used longest ago. */
-  pick(...pools) {
+  /**
+   * Takes an unused line from the first pool that has one, or else the line used longest ago.
+   * @param {object} extra slots for this line only
+   */
+  pick(extra, ...pools) {
     const usable = pools.map((pool) => pool
-      .map((template) => ({ template, text: this.#fill(template) }))
+      .map((template) => ({ template, text: this.#fill(template, extra) }))
       .filter(({ text }) => text !== null));
     const fresh = usable.map((pool) => pool.filter(({ template }) => !this.#lastUsed.has(template)))
       .find((pool) => pool.length > 0);
