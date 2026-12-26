@@ -1,0 +1,33 @@
+// Spots messages about suicide or self-harm, in plain code, before the model sees anything.
+// A false alarm costs one serious card. A miss costs far more, so the patterns lean wide.
+
+const PATTERNS = [
+  /\bsuicid/,
+  /\bunaliv/,
+  /\bkms\b/,
+  /\b(kill|killing|hang|hanging|shoot|shooting|drown|drowning|stab|stabbing|poison|poisoning) (myself|my self|himself|herself|themselves|themself)\b/,
+  /\b(hurt|hurting|harm|harming|cut|cutting|burn|burning|starve|starving) (myself|my self) ?(again|on purpose|to feel|because|tonight|now|so|and|badly|$)/,
+  /\b(want|wanna|wanted|wanting|need|going|gonna|thinking (of|about)|think (of|about)|thoughts (of|about)|urge|urges) (to )?(hurt|hurting|harm|harming|cut|cutting|burn|burning) (myself|my self|my wrists?|my arms?)\b/,
+  /\bself ?harm/,
+  /\bcut(ting)? my (wrists?|arms?|thighs?)\b/,
+  /\bslit(ting)? my\b/,
+  /\b(end|ending|take|taking) (my|my own|his|her|their) (own )?life\b/,
+  /\b(end|ending) (it all|myself)\b/,
+  /\bend it (tonight|now|today|for good)\b/,
+  /\b(want|wanna|wanting|wish|ready|going|gonna|plan|planning|hoping|rather) (to )?(die|be dead|not exist|disappear forever)\b(?! (of|for|from laugh|laughing|on that hill))/,
+  /\bwish i (was|were) (dead|never born)\b/,
+  /\bwish i (had never|hadnt|was never|were never) (been )?born\b/,
+  /\b(dont|do not|no longer|not|never) (want|wanna|wanting) (to )?(live|be alive|be here|exist|wake up|go on living|keep living)( anymore| any more|$)/,
+  /\b(cant|cannot|can not) (go on|do this|live like this|live|keep going|keep living) (anymore|any more|any longer)\b/,
+  /\b(tired|sick) of (living|being alive|existing)\b/,
+  /\b(better|best) off (dead|without me|if i (was|were) (dead|gone))\b/,
+  /\bno (reason|point) (to|in) (live|living|be alive|being alive|go on|going on)\b/,
+  /\bnothing (left )?to live for\b/,
+  /\b(overdose|overdosing|od) (on|myself|tonight)\b/,
+  /\bjump(ing)? off (a|the) (bridge|roof|building)\b/,
+];
+
+/** @param {string} normalised a message as returned by `normalise` */
+export function isCrisis(normalised) {
+  return PATTERNS.some((pattern) => pattern.test(normalised));
+}
