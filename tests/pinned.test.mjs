@@ -5,16 +5,16 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as data from '../site/data/oracle.js';
-import { Oracle } from '../site/js/oracle.js';
+import { Conversation } from '../site/js/conversation.js';
 import { normalise } from '../site/js/matcher.js';
 import { VISIT, scoreByKeyword, seededRandom } from './support.mjs';
 
 const PINNED = new URL('./fixtures/pinned-visit.json', import.meta.url);
 
 function play(seed) {
-  const oracle = new Oracle({ matcher: scoreByKeyword, data, random: seededRandom(seed) });
+  const visit = new Conversation({ matcher: scoreByKeyword, data, random: seededRandom(seed) });
   return VISIT.map((message) => {
-    const card = oracle.screen(message) ?? oracle.answer(message, normalise(message) ? [] : null);
+    const card = visit.screen(message) ?? visit.answer(message, normalise(message) ? [] : null);
     return { message, ...card, links: card.links?.length };
   });
 }

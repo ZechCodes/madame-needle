@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import * as data from '../site/data/oracle.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
-import { Oracle } from '../site/js/oracle.js';
+import { Conversation } from '../site/js/conversation.js';
 import { embedAll } from './node-engine.mjs';
 import { MATCHER_PATH } from './train.mjs';
 
@@ -13,8 +13,8 @@ const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
 const embeddings = await embedAll(cases.map(({ text }) => normalise(text) || '?'));
 
 const results = cases.map(({ text, topics }, index) => {
-  const oracle = new Oracle({ matcher, data });
-  const card = oracle.screen(text) ?? oracle.answer(text, embeddings[index]);
+  const visit = new Conversation({ matcher, data });
+  const card = visit.screen(text) ?? visit.answer(text, embeddings[index]);
   return { text, wanted: topics, got: card.topic ?? card.kind };
 });
 const misses = results.filter(({ wanted, got }) => !wanted.includes(got));

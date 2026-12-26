@@ -1,8 +1,8 @@
-// Connects the visitor, the oracle, the model and the cabinet.
+// Connects the visitor, the visit, the model and the cabinet.
 import * as data from '../data/oracle.js';
 import { addWhisper, createCard, createLinks } from './cards.js';
 import { Matcher, normalise } from './matcher.js';
-import { Oracle } from './oracle.js';
+import { Conversation } from './conversation.js';
 import { Sound } from './sound.js';
 import { Spirits } from './spirits.js';
 import { Stage } from './stage.js';
@@ -40,7 +40,7 @@ const stage = new Stage($('cabinet'));
 const sound = new Sound();
 const spirits = new Spirits();
 let matcher;
-let oracle;
+let visit;
 let isChoosing = false;
 let pokes = 0;
 
@@ -98,7 +98,7 @@ async function plugIn({ moveFocus }) {
     if (moveFocus) page.plug.focus();
     return;
   }
-  oracle ??= new Oracle({ matcher, data });
+  visit ??= new Conversation({ matcher, data });
   stage.warm(1);
   stage.setMood('awake');
   page.sign.hidden = true;
@@ -130,7 +130,7 @@ function printCard(card, question) {
 
 async function ask(message) {
   // Nothing about a crisis message goes to the model, not even for a whisper.
-  const seriousCard = oracle.screen(message);
+  const seriousCard = visit.screen(message);
   stage.hush();
   if (seriousCard) {
     stage.setMood('serious');
@@ -142,7 +142,7 @@ async function ask(message) {
   stage.setMood('thinking');
   sound.coin();
   const normalised = normalise(message);
-  const card = oracle.answer(message, normalised ? await spirits.embed(normalised) : null);
+  const card = visit.answer(message, normalised ? await spirits.embed(normalised) : null);
   const item = printCard(card, message);
   stage.twitch();
   stage.setMood('speaking', { then: 'awake', after: 2600 });
@@ -190,7 +190,7 @@ page.plug.addEventListener('click', () => plugIn({ moveFocus: true }));
 
 page.restart.addEventListener('click', () => {
   if (isChoosing) return;
-  oracle = new Oracle({ matcher, data });
+  visit = new Conversation({ matcher, data });
   page.cards.replaceChildren();
   page.trayEmpty.hidden = false;
   stage.hush();
