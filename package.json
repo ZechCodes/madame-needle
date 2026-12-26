@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "A haunted arcade fortune teller who is also a cactus. Runs entirely in the browser.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"

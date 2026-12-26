@@ -74,3 +74,7 @@ On a site that already allows `'self'`, the additions are `'wasm-unsafe-eval'` f
 
 - [Needle 3](https://huggingface.co/Cactus-Compute/needle3) and the [Cactus engine](https://huggingface.co/Cactus-Compute/cactus) 4.2.2 by Cactus Compute, Apache License 2.0. The engine is included unmodified in `site/vendor/cactus` with its licence. The weights are downloaded from a pinned revision and checked against a SHA-256 checksum. Both are pinned in `site/js/model-files.js`.
 - [Rye](https://github.com/googlefonts/rye) by Sorkin Type and IM Fell DW Pica by Igino Marini, SIL Open Font License 1.1, in `site/fonts`.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The model, engine and fonts keep their own licences, listed above.
