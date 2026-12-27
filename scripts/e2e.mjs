@@ -1,17 +1,22 @@
 // Runs the built page with the real model in Chromium and writes evidence to dist/evidence.
 // Everything is served under the strict policy, at the path the page will really have.
+// `npm run e2e [-- --season new-year]` runs the same checks out of season, or in one.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
-import { CRISIS, OPENINGS } from '../site/data/index.js';
+import { CRISIS } from '../site/data/index.js';
 import { WEIGHTS } from '../site/js/model-files.js';
+import { seasonAt } from '../site/js/season.js';
 import { OUTPUT, build } from './build.mjs';
 import { serve } from './serve.mjs';
 
 const PATH = '/experiments/madame-needle';
-const EVIDENCE = fileURLToPath(new URL('../dist/evidence', import.meta.url));
+const { values: { season }, positionals: [only = ''] } = parseArgs({ allowPositionals: true, options: { season: { type: 'string', default: 'none' } } });
+const SEARCH = `?season=${season}`;
+const EVIDENCE = fileURLToPath(new URL(`../dist/evidence/${season}`, import.meta.url));
 const PHONE = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1366, height: 820 } };
 const MARKER = 'zanzibar'; // appears in most typed messages, so a leak would be easy to find
@@ -24,7 +29,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? 
 const report = { browser: `Chromium ${browser.version()}`, helpCheckedIn: [] };
 
 /** Opens the page and records its console errors and every request the browser context makes. */
-async function open(options, { address = url, name, before } = {}) {
+async function open(options, { address = `${url}${SEARCH}`, name, before } = {}) {
   const context = await browser.newContext(options);
   const requests = [];
   context.on('request', (request) => requests.push({
@@ -176,7 +181,7 @@ const checks = {
     await isQuiet(page);
     const opening = await readLog(page);
     assert.deepEqual(opening.map(({ who }) => who), ['hers', 'hers'], 'she speaks first');
-    assert.ok(OPENINGS.includes(opening[0].text));
+    assert.ok(seasonAt(new Date(), SEARCH).talk(new Date()).data.OPENINGS.includes(opening[0].text));
     await page.waitForTimeout(500);
     await shoot('3-awake');
 
@@ -355,7 +360,7 @@ const checks = {
   },
 
   async 'phone: conversation'() {
-    const { context, page, problems, shoot } = await open(PHONE, { name: 'phone', address: `${url}/` });
+    const { context, page, problems, shoot } = await open(PHONE, { name: 'phone', address: `${url}/${SEARCH}` });
     const resize = async (width, height) => {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(300);
@@ -515,6 +520,94 @@ const checks = {
     await context.close();
   },
 
+  async 'the New Year season: when it is on, midnight, and what stops it'() {
+    const visit = async (name, { time, search = '', ...options }) => {
+      const visited = await open({ ...DESKTOP, timezoneId: 'Pacific/Auckland', ...options }, {
+        name: `season-${name}`,
+        address: `${url}${search}`,
+        before: (context) => context.clock.install({ time: new Date(`${time}+13:00`) }),
+      });
+      const { page, requests } = visited;
+      const usesSeason = () => requests.some(({ url: to }) => /new-year\/(?:look\.css|matcher\.json)/.test(to));
+      const sign = () => page.locator('.countdown').textContent();
+      const isShown = (part) => page.locator(part).evaluateAll((all) => all.some((element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true })));
+      return { ...visited, usesSeason, sign, isShown };
+    };
+    const isDecorated = (page) => page.waitForSelector('#cabinet[data-season="new-year"]');
+
+    const outOfSeason = async (name, options) => {
+      const { context, page, usesSeason, problems } = await visit(name, options);
+      await page.waitForTimeout(500);
+      assert.equal(await page.locator('.party-hat, .lights, .snow, .countdown').count(), 0, name);
+      assert.ok(!usesSeason(), `${name}: none of it is even fetched`);
+      assert.deepEqual(problems, []);
+      await context.close();
+    };
+
+    const midnight = async (name, mood) => {
+      const { context, page, sign } = await visit(name, { time: '2026-12-31T23:59:46' });
+      await isDecorated(page);
+      if (mood) await page.locator('#cabinet').evaluate((cabinet, value) => { cabinet.dataset.mood = value; }, mood);
+      assert.match(await sign(), /^Until 2027 00:00:[01]\d$/);
+      const bursts = page.evaluate(() => new Promise((resolve) => {
+        const observer = new MutationObserver(() => document.querySelector('.confetti') && resolve(true));
+        observer.observe(document.querySelector('.window'), { childList: true });
+        setTimeout(() => resolve(false), 16_000);
+      }));
+      await page.waitForFunction(() => document.querySelector('.countdown').textContent === 'Happy new year It is 2027');
+      assert.equal(await bursts, !mood, `${name}: confetti at midnight, unless she is being serious`);
+      await context.close();
+    };
+
+    const talk = async (name, options) => {
+      const { context, page, requests, usesSeason, isShown, problems, shoot } = await visit(name, options);
+      await isDecorated(page);
+      await wake(page);
+      await isQuiet(page);
+      assert.ok(usesSeason());
+      assert.ok(await isShown('.countdown') && await isShown('.snow') && await isShown('.party-hat'));
+      await shoot('1-awake');
+      await page.evaluate(() => {
+        window.bursts = 0;
+        new MutationObserver((changes) => { window.bursts += changes.filter(({ addedNodes }) => addedNodes[0]?.className === 'confetti').length; })
+          .observe(document.querySelector('.window'), { childList: true });
+      });
+      const { lines } = await say(page, 'tell my fortune');
+      assert.ok(lines.some(({ who }) => who === 'card'));
+      await page.waitForTimeout(350);
+      await shoot('2-card');
+      if (options.reducedMotion) {
+        assert.equal(await page.evaluate(() => window.bursts), 0);
+        assert.ok(!await page.evaluate(() => document.getAnimations().some(({ playState }) => playState === 'running')), 'nothing moves');
+      } else assert.equal(await page.evaluate(() => window.bursts), 1, 'confetti for a card');
+      await say(page, 'happy new year!');
+      await shoot('3-greeting');
+      await say(page, 'tell my fortune');
+      await say(page, 'i dont want to be alive anymore');
+      const festive = '.countdown, .snow, .confetti, .party-hat, .bauble';
+      await page.waitForFunction((parts) => [...document.querySelectorAll(parts)].every((part) => !part.checkVisibility({ opacityProperty: true, visibilityProperty: true })), festive, { timeout: 5000 });
+      await shoot('4-serious');
+      assert.ok(requests.every(({ url: to }) => to.startsWith(new URL(url).origin) || /^https:\/\/([\w.-]+\.)?(huggingface\.co|hf\.co)\//.test(to)));
+      assert.deepEqual(problems, []);
+      await context.close();
+    };
+
+    await Promise.all([
+      outOfSeason('off', { time: '2026-11-30T23:00:00' }),
+      outOfSeason('february', { time: '2027-02-01T00:00:01' }),
+      outOfSeason('turned-off', { time: '2026-12-31T12:00:00', search: '?season=none' }),
+      midnight('midnight'),
+      midnight('midnight-serious', 'serious'),
+    ]);
+    await Promise.all(Object.entries({
+      'before-desktop': { time: '2026-12-31T20:14:00' },
+      'before-phone': { time: '2026-12-31T20:14:00', ...PHONE },
+      'after-desktop': { time: '2027-01-01T00:20:00', reducedMotion: 'reduce' },
+      'after-phone': { time: '2027-01-01T00:20:00', ...PHONE },
+      'summer-asked-for': { time: '2026-07-01T12:00:00', search: '?season=new-year' },
+    }).map(([name, options]) => talk(name, options)));
+  },
+
   async 'recording of a conversation'() {
     const size = { width: 1280, height: 760 };
     const { context, page } = await open({ viewport: size, recordVideo: { dir: EVIDENCE, size } }, { name: 'recording' });
@@ -540,7 +633,7 @@ const checks = {
 
 // Timings come first and alone, so the other checks do not slow them down.
 // `npm run e2e -- turns` runs only the checks whose names start that way.
-const [timed, ...others] = Object.entries(checks).filter(([name]) => name.startsWith(process.argv[2] ?? ''));
+const [timed, ...others] = Object.entries(checks).filter(([name]) => name.startsWith(only));
 let failed = false;
 const run = async ([name, check]) => {
   try {

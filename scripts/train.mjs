@@ -1,12 +1,12 @@
-// Fits data/matcher.json to the example messages in data/ (ridge regression on Needle's embeddings).
+// Fits each matcher.json to the example messages in data/ and in its season (ridge regression on Needle's embeddings).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GOODBYE, MENTIONS, MOVES, SCRAPS, TRIVIA } from '../site/data/moves.js';
-import { TOPICS } from '../site/data/oracle.js';
-import { CALLBACKS, TREE } from '../site/data/tree.js';
+import * as everyday from '../site/data/index.js';
 import { normalise } from '../site/js/matcher.js';
 import { WEIGHTS } from '../site/js/model-files.js';
+import { SEASONS, dress } from '../site/js/season.js';
 import { seededRandom } from './random.mjs';
 
 export const MATCHER_PATH = fileURLToPath(new URL('../site/data/matcher.json', import.meta.url));
@@ -20,7 +20,14 @@ const NODE_FIT = { regularisation: 3, ownWeight: 5, hasConstant: false };
 const SUBJECT_FIT = { regularisation: 0.3, ownWeight: 1, hasConstant: true };
 const MENTION_FIT = { regularisation: 1, ownWeight: 1, hasConstant: true };
 // Goodbyes and what only sounds like one count for more than the thousands of messages nothing like it.
-const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 4, hasConstant: true };
+const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 5, hasConstant: true };
+// A season adds hundreds more of those, so goodbyes need more weight for her to hear as many as before.
+const SEASON_GOODBYE_FIT = { ...GOODBYE_FIT, ownWeight: 6 };
+/** One for every day, and one for each season, which knows her everyday questions as well. */
+export const MATCHERS = [
+  { id: 'none', path: MATCHER_PATH, data: everyday, goodbyeFit: GOODBYE_FIT },
+  ...SEASONS.map(({ id, matcher, everything }) => ({ id, path: fileURLToPath(matcher), data: { ...dress(everything).plainData, GOODBYE: everything.GOODBYE }, goodbyeFit: SEASON_GOODBYE_FIT })),
+];
 // Ways of not answering that every node listens for. Good news is left to the subjects.
 const EVERYWHERE = ['unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'recall', 'bad_news'];
 // Subjects that the moves above already cover.
@@ -31,10 +38,15 @@ const split = (text) => text.split('|').map((example) => normalise(example) || '
 /**
  * Everything the matcher learns from: for each scorer, a list of [label, message] pairs.
  * A label with a `~` is a move (see moves.js) or a subject away from the question, not a branch.
+ * @param {object} [data] what she can say, if that is more than she says every day. Its GOODBYE has
+ *   more examples of leaving and staying, like the one in moves.js
  */
-export function lessons() {
+export function lessons({ TOPICS, TREE, CALLBACKS, GOODBYE: more } = everyday) {
   const moves = Object.fromEntries(Object.entries(MOVES).map(([move, text]) => [move, split(text)]));
-  const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.map((text) => normalise(text) || '?')]));
+  // "Merry christmas" is a greeting, unless the season has more to say to it.
+  const owner = new Map(TOPICS.flatMap(({ id, examples }) => examples.map((text) => [text, id])));
+  const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.filter((text) => owner.get(text) === id).map((text) => normalise(text) || '?')]));
+  const asks = TOPICS.flatMap(({ id, asks = '' }) => split(asks).filter(() => asks).map((message) => [id, message]));
   const label = (name, messages) => messages.map((message) => [name, message]);
   const nodes = Object.fromEntries([...TREE, ...CALLBACKS].map(({ id, topic, near = [], branches }) => {
     const own = branches.flatMap((branch) => label(branch.id, branch.hears.startsWith('+') ? [] : split(branch.hears)));
@@ -43,6 +55,7 @@ export function lessons() {
     const others = [
       ...['yes', 'no'].flatMap((move) => label(isBranch(move) ? move : `~${move}`, moves[move])),
       ...EVERYWHERE.flatMap((move) => label(`~${move}`, moves[move])),
+      ...label('~fortune', asks.map(([, message]) => message)),
       ...Object.entries(topics).filter(([other]) => other !== topic && !near.includes(other) && !COVERED.has(other))
         .flatMap(([, messages]) => label('~away', messages)),
     ];
@@ -51,19 +64,21 @@ export function lessons() {
   const subjects = [
     ...Object.entries(topics).flatMap(([id, messages]) => label(id, messages)),
     ...Object.entries(moves).flatMap(([move, messages]) => label(`~${move}`, messages)),
+    ...asks.map(([id, message]) => [`~fortune:${id}`, message]),
     ...label('~trivia', split(TRIVIA)),
     ...label('~scrap', split(SCRAPS)),
   ];
   const mentions = Object.entries(MENTIONS).flatMap(([fact, text]) => label(fact, split(text)));
-  return { nodes, subjects, mentions, goodbyes: farewells({ nodes, subjects, mentions }) };
+  return { nodes, subjects, mentions, goodbyes: farewells({ nodes, subjects, mentions }, more) };
 }
 
 /** Leaving, against everything else she has been taught, since nobody who says any of that is leaving. */
-function farewells({ nodes, subjects, mentions }) {
+function farewells({ nodes, subjects, mentions }, more = { leaving: '', staying: '' }) {
+  const examples = (name) => [GOODBYE[name], more[name]].filter(Boolean).flatMap(split);
   const isBye = ([label]) => label === '~bye' || label === 'goodbye';
-  const leaving = new Set([...split(GOODBYE.leaving), ...subjects.filter(isBye).map(([, message]) => message)]);
+  const leaving = new Set([...examples('leaving'), ...subjects.filter(isBye).map(([, message]) => message)]);
   const answers = Object.values(nodes).flat().filter(([label]) => !label.startsWith('~'));
-  const lookalikes = new Set(split(GOODBYE.staying));
+  const lookalikes = new Set(examples('staying'));
   const rest = new Set([...answers, ...subjects, ...mentions].map(([, message]) => message).filter((message) => !leaving.has(message) && !lookalikes.has(message)));
   const label = (name, messages) => [...messages].map((message) => [name, message]);
   return [...label('leaving', leaving), ...label('lookalike', lookalikes), ...label('~staying', rest)];
@@ -87,7 +102,7 @@ export const messagesIn = ({ nodes, subjects, mentions, goodbyes }) =>
   [...new Set([...Object.values(nodes).flat(), ...subjects, ...mentions, ...goodbyes].map(([, message]) => message))];
 
 /** @param {Map<string, Float32Array>} embeddings one for each message in the lessons */
-export function train(all, embeddings) {
+export function train(all, embeddings, goodbyeFit = GOODBYE_FIT) {
   const messages = messagesIn(all);
   const size = embeddings.get(messages[0]).length;
   const mean = new Float32Array(size);
@@ -103,7 +118,7 @@ export function train(all, embeddings) {
     axes: axes.map(encodeRow),
     subjects: fitted(all.subjects, SUBJECT_FIT),
     mentions: fitted(all.mentions, MENTION_FIT),
-    goodbyes: fitted(all.goodbyes, GOODBYE_FIT),
+    goodbyes: fitted(all.goodbyes, goodbyeFit),
     nodes: Object.fromEntries(Object.entries(all.nodes).map(([id, pairs]) => [id, fitted(pairs, NODE_FIT)])),
   };
 }
@@ -215,8 +230,10 @@ export async function embedMessages(messages) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const all = lessons();
-  const messages = messagesIn(all);
-  writeFileSync(MATCHER_PATH, `${JSON.stringify(train(all, await embedMessages(messages)))}\n`);
-  console.log(`Trained on ${messages.length} example messages for ${Object.keys(all.nodes).length} questions.`);
+  for (const { id, path, data, goodbyeFit } of MATCHERS) {
+    const all = lessons(data);
+    const messages = messagesIn(all);
+    writeFileSync(path, `${JSON.stringify(train(all, await embedMessages(messages), goodbyeFit))}\n`);
+    console.log(`${id}: trained on ${messages.length} example messages for ${Object.keys(all.nodes).length} questions.`);
+  }
 }

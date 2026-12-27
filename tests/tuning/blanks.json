@@ -123,5 +123,20 @@
   {"blank":"smell","text":"the sea","want":["sea"]},
   {"blank":"garment","text":"my grandpas old watch","want":["watch"]},
   {"blank":"garment","text":"these green socks","want":["socks"]},
-  {"blank":"cause","text":"thinking about money","want":["money"]}
+  {"blank":"cause","text":"thinking about money","want":["money"]},
+  {"blank":"name","text":"merry christmas","want":["-"]},
+  {"blank":"name","text":"merry xmas","want":["-"]},
+  {"blank":"name","text":"happy new year","want":["-"]},
+  {"blank":"name","text":"happy holidays","want":["-"]},
+  {"blank":"name","text":"happy hanukkah","want":["-"]},
+  {"blank":"name","text":"season's greetings","want":["-"]},
+  {"blank":"name","text":"im merry","want":["merry"]},
+  {"blank":"name","text":"holly","want":["holly"]},
+  {"blank":"name","text":"noel","want":["noel"]},
+  {"blank":"name","text":"happy new year, im carol","want":["carol"]},
+  {"blank":"name","text":"merry christmas, its merry","want":["merry"]},
+  {"blank":"name","text":"im april","want":["april"]},
+  {"blank":"name","text":"may","want":["may"]},
+  {"blank":"place","text":"getting laid off in march","want":["-"]},
+  {"blank":"place","text":"moving to lisbon in may","want":["lisbon"]}
 ]

@@ -40,10 +40,10 @@ export const needleHears = (heard, nodes = NODES) => ({
 });
 
 /** A visit in which Needle hears what the test says, and fills the blanks with what it says. */
-export function createVisit(heard = {}, { random = Math.random, changes = {} } = {}) {
+export function createVisit(heard = {}, { random = Math.random, changes = {}, plainData } = {}) {
   const all = { ...data, ...changes };
   const nodes = new Map([...all.TREE, ...all.CALLBACKS].map((node) => [node.id, node]));
-  const visit = new Conversation({ matcher: needleHears(heard, nodes), data: all, random });
+  const visit = new Conversation({ matcher: needleHears(heard, nodes), data: all, plainData, random });
   return {
     begin: () => visit.begin(),
     screen: (message) => visit.screen(message),

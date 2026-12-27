@@ -62,14 +62,14 @@ These are messages nobody tuned on, written without seeing her examples. `npm ru
 
 | What Needle decides | Messages | Right | Wrong | Unsure |
 | --- | --- | --- | --- | --- |
-| Which branch your answer takes | 245 | 53% | 27% | 20% |
-| What a new subject is | 103 | 58% | 13% | 29% |
-| Whether you mentioned a pet, a job, a place and so on | 148 | 71% | 19% | 10% |
+| Which branch your answer takes | 245 | 52% | 29% | 19% |
+| What a new subject is | 103 | 57% | 14% | 29% |
+| Whether you mentioned a pet, a job, a place and so on | 148 | 72% | 18% | 10% |
 | The word for the blank, once the branch is right | 82 | 88% | 4% | 9% |
 
-So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 81% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
+So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 80% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
 
-A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 146 new messages, she saw off 1 of 88 people who were staying, and missed 27 of the 58 who were leaving.
+A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 145 new messages, she saw off none of the 87 people who were staying, and missed 27 of the 58 who were leaving. That was her second try: the first missed 29, so goodbyes were given more weight, tuned on other messages.
 
 Known miss: a very short name after "hi im", as in "hi im jo", is not picked up, so she asks for it again. "im jo" works.
 
@@ -85,8 +85,16 @@ npm run chat -- visitor.txt 7    # says each line of the file to her; the number
 After changing any example replies, teach her again:
 
 ```sh
-npm run vectors      # rewrites site/data/matcher.json, about a minute
+npm run vectors      # rewrites matcher.json, about two minutes
 ```
+
+## Seasons
+
+From 1 December to 31 January, by the visitor's own clock, it is New Year's Eve in the arcade and nobody has taken down the Christmas decorations. The cabinet gets lights, tinsel, snow, a party hat and a sign counting down to midnight, and she gets extra lines, questions, subjects and cards. The rest of the year the page downloads none of it.
+
+A season is one folder, such as `site/seasons/new-year`, and `site/js/season.js` lists them and decides which is on. To see one out of season, add `?season=new-year` to the address, or `?season=none` to turn it off.
+
+Each season has a trained file of its own, because she has more questions to tell apart. `npm run vectors` rewrites them all. To hear a season, give `npm run chat` a date: `TODAY=2026-12-31 npm run chat -- visitor.txt 7`.
 
 ## Tests
 
@@ -96,7 +104,9 @@ npm run eval -- tuning      # the real model on messages used for tuning
 npm run eval -- heldout     # the real model on messages kept apart
 npm run eval -- heldout --only goodbyes   # one file of a set
 npm run replies -- tests/heldout/visits.json out.json   # her replies to new messages, for people to judge
-npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence
+npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence/none
+npm run e2e -- --season new-year                      # the same with a season on
+npm run eval -- heldout/new-year --season new-year    # and its own messages
 ```
 
 `tests/heldout` is for measuring only. Do not add examples because of what it misses, or it stops meaning anything. Tune on `tests/tuning`. `npm run e2e` uses `/usr/bin/chromium`, or whatever `CHROMIUM` points to, and needs `ffmpeg` for the recording.

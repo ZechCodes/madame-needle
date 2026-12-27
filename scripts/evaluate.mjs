@@ -1,4 +1,6 @@
 // Scores Needle's decisions with the real model. `npm run eval -- [tuning|heldout] [--misses] [--only goodbyes]`
+// With `--season new-year` it scores what she uses in that season, on the same messages, and
+// `heldout/new-year` has the messages about the season itself.
 //
 // `tuning` holds the messages the cutoffs, examples and tool wording were tried on. `heldout` was
 // written by somebody who had not seen them, and is only for measuring.
@@ -6,21 +8,20 @@ import { existsSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { CALLBACKS, TREE } from '../site/data/index.js';
 import { fillBlank } from '../site/js/blanks.js';
 import { isCrisis } from '../site/js/crisis.js';
 import { hardSubject } from '../site/js/hard-subjects.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
 import { isHalfGoodbye, readAnswer, readMention, readSubject } from '../site/js/reader.js';
 import { createNodeEngine } from './node-engine.mjs';
-import { MATCHER_PATH, embedMessages, findExamples } from './train.mjs';
+import { MATCHERS, embedMessages, findExamples, lessons } from './train.mjs';
 
 /** Runs the blanks in a few threads, since each takes a second or two. */
-async function fillAll(cases) {
+async function fillAll(cases, blanks) {
   const threads = Math.min(8, Math.max(1, availableParallelism() >> 1), cases.length);
   const parts = await Promise.all(Array.from({ length: threads }, (_, offset) => new Promise((resolve, reject) => {
     const share = cases.filter((_, index) => index % threads === offset);
-    const worker = new Worker(fileURLToPath(import.meta.url), { workerData: { fill: share } });
+    const worker = new Worker(fileURLToPath(import.meta.url), { workerData: { fill: share, blanks } });
     worker.once('message', resolve);
     worker.once('error', reject);
   })));
@@ -31,11 +32,15 @@ async function main() {
   const args = process.argv.slice(2);
   // One file of a set, so that the others stay unseen.
   const only = args.includes('--only') ? args.splice(args.indexOf('--only'), 2)[1] : null;
+  const season = args.includes('--season') ? args.splice(args.indexOf('--season'), 2)[1] : 'none';
+  const chosen = MATCHERS.find(({ id }) => id === season);
+  if (!chosen) throw new Error(`There is no season called ${season}.`);
+  const { CALLBACKS, TREE, BLANKS } = chosen.data;
   const set = args.find((arg) => !arg.startsWith('-'));
   // No default: the held-out set is only fair while nobody has tuned on it.
-  if (!['tuning', 'heldout'].includes(set)) throw new Error('Say which set to score: tuning or heldout.');
+  if (!/^(?:tuning|heldout)(?:\/[\w-]+)?$/.test(set)) throw new Error('Say which set to score: tuning or heldout.');
   const showMisses = args.includes('--misses');
-  const isExample = findExamples();
+  const isExample = findExamples(lessons(chosen.data));
   const seen = {};
   const byCode = { crisis: 0, 'loss or abuse': 0, 'no words': 0 };
   let total = 0;
@@ -53,7 +58,7 @@ async function main() {
       return !why;
     });
   };
-  const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
+  const matcher = new Matcher(JSON.parse(readFileSync(chosen.path, 'utf8')));
   const nodes = new Map([...TREE, ...CALLBACKS].map((node) => [node.id, node]));
   const files = { replies: read('replies'), subjects: read('subjects'), messages: read('messages'), mentions: read('mentions'), goodbyes: read('goodbyes') };
   if (Object.keys(seen).length > 0) console.log(`Left out, as they are among her examples: ${Object.entries(seen).map(([name, count]) => `${count} ${name}`).join(', ')}.`);
@@ -133,7 +138,7 @@ async function main() {
     ...branches.filter(({ value, fills, outcome }) => value && fills && outcome === 'right').map(({ text, value, fills }) => ({ blank: fills, text, want: [value] })),
     ...mentions.filter(({ facts, got, outcome }) => facts && outcome === 'right' && got !== 'none').map(({ text, facts, got }) => ({ blank: got, text, want: FACT_NAMES[got].map((name) => facts[name]).filter(Boolean) })),
   ];
-  const filled = cases.length > 0 ? await fillAll(cases) : [];
+  const filled = cases.length > 0 ? await fillAll(cases, BLANKS) : [];
   report('Blank, given the right tool', filled);
   if (filled.length > 0) {
     const times = filled.map(({ ms }) => ms).sort((a, b) => a - b);
@@ -148,7 +153,7 @@ if (isMainThread) {
   const results = [];
   for (const { blank, text, want } of workerData.fill) {
     const start = performance.now();
-    const { value, tries } = await fillBlank(blank, text, async (message, tool) => engine.fill(message, tool));
+    const { value, tries } = await fillBlank(blank, text, async (message, tool) => engine.fill(message, tool), workerData.blanks);
     const ms = Math.round(performance.now() - start);
     const isNone = want.length === 1 && want[0] === '-';
     const agrees = (wanted) => normalise(value).includes(normalise(String(wanted))) || normalise(String(wanted)).includes(normalise(value));
