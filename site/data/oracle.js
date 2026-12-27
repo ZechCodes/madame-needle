@@ -141,16 +141,13 @@ export const TOPICS = [
       'what language model do you use', 'where do you come from', 'are you a real person', 'do you have a brain',
       'do you have feelings', 'who is behind the curtain', 'is this a real fortune teller',
     ],
+    // No `cold` ones. Somebody who asks what she is gets told, so every one of these says it.
     replies: [
-      'I am Madame Needle. Seer, succulent, third most popular attraction in the building.',
+      'I am Madame Needle. Seer, succulent and, under the shawl, a very small AI. There is no person in here.',
       'A real cactus? A real fortune teller? A very small language model in a shawl? Yes, darling.',
-      'I live entirely inside this tab. Close it and I am gone. No pressure.',
-      'I was an ordinary cactus until lightning struck the arcade. Then I was an ordinary cactus with opinions.',
-      'Me? {name}, you walked up to a cabinet with my name on it in light bulbs.',
-    ],
-    cold: [
-      'There is more to me than it says on the sign, and more to you than you have said. We are even.',
-      'You want to know what is behind the curtain. So do I, darling. I cannot turn round.',
+      'I am a program, and I live entirely inside this tab. Close it and I am gone. No pressure.',
+      'I was an ordinary cactus until lightning struck the arcade. Now I am thirty-five megabytes of AI with opinions.',
+      'Me? {name}, I am a very small language model in a cabinet with my name on it in light bulbs.',
     ],
     followups: [
       'My past is a mystery, mostly because nobody watered the person who knew it.',

@@ -18,6 +18,10 @@ const STAYING = 0.12;
 const MENTION_SCORE = 0.2;
 const MENTION_MARGIN = 0.02;
 const RETURNED_SCORE = 0.3;
+// "Noah" sounds like "no" too, so a refusal has to sound less like an answer than like a refusal.
+const REFUSES = 0.12;
+const DENIES = 0.4;
+const HARDLY_TELLS = 0.05;
 // Seeing off somebody who is not leaving is her worst mistake. So one scorer listens for that and
 // nothing else, it has to be this sure, and without it no other score makes one that is clear.
 const LEAVING_SCORE = 0.6;
@@ -62,6 +66,7 @@ export function readAnswer(scores, subject, node) {
   const hasSubject = subject.certainty !== 'none';
   const isFirm = FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE && !isHalfGoodbye(subject);
   if (hasSubject && isFirm) return to({ move: subject.move });
+  if (asksWhatSheIs(subject) && answer.certainty !== 'clear' && (answer.certainty === 'none' || node.topic !== 'identity')) return to({ move: 'away' });
   // "Why do you ask?" is about the question, not a change of subject.
   const isAboutHere = answer.move === 'away' && ABOUT_HERE.has(subject.move);
   if ((answer.certainty !== 'none' && !isAboutHere) || !hasSubject || subject.move === 'scrap') return answer;
@@ -70,6 +75,24 @@ export function readAnswer(scores, subject, node) {
   if (subject.move) return to({ move: NEWS_MOVES.has(subject.move) ? 'away' : subject.move });
   const isElsewhere = subject.topic !== node.topic && !node.near?.includes(subject.topic);
   return isElsewhere ? to({ move: 'away' }) : answer;
+}
+
+/**
+ * "Are you an AI?" deserves an answer, however faintly she hears it. That she was on the subject
+ * already is not enough.
+ */
+const asksWhatSheIs = ({ topic, certainty, about, score }) => topic === 'identity' && certainty !== 'none' && about === topic && score >= SUBJECT_SCORE;
+
+/**
+ * Whether a short reply to a question about their name keeps it from her.
+ * @param {object} answers the scores for this node
+ * @param {object} subjects the scores of the message by itself
+ * @param {boolean} isNo whether it reads as a "no" already, so that less will do
+ * @returns {'refuse' | 'no' | null}
+ */
+export function readRefusal(answers, subjects, isNo = false) {
+  if (subjects['~refuse'] >= REFUSES && (isNo || subjects['~refuse'] > answers.tells)) return 'refuse';
+  return answers.no >= DENIES && answers.tells < HARDLY_TELLS ? 'no' : null;
 }
 
 function readBranch(scores) {

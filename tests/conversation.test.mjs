@@ -281,7 +281,7 @@ test('unsure whether something is a name, she lets the tool settle it', () => {
 });
 
 test('she does not call somebody nameless unless they clearly said so', () => {
-  const visit = createVisit({ 'im wq': { answer: 'no', subject: 'stress' }, nah: { answer: 'no', subject: '~no' } }, { random: ALWAYS_FIRST });
+  const visit = createVisit({ 'im wq': { answer: { no: 0.6, tells: 0.2 }, subject: 'stress' }, nah: { answer: 'no', subject: '~no' } }, { random: ALWAYS_FIRST });
   visit.begin();
   assert.ok(textOf(visit.say('im wq')).includes(nodeNamed('name').again));
   assert.match(textOf(visit.say('nah')), /No name/);
@@ -548,10 +548,44 @@ test('a name that sounds like something else is still taken, when the tool finds
     visit.begin();
     return { wants: visit.read(message).wants, said: textOf(visit.say(message)) };
   };
-  assert.match(say('noah', { at: { name: 'no' }, subject: '~no', fill: 'Noah' }).said, /Noah/);
+  assert.match(say('noah', { answer: { no: 0.69, tells: 0.12 }, subject: { '~no': 0.52, '~refuse': 0.09 }, fill: 'Noah' }).said, /Noah/);
   assert.match(say('skye', { answer: '~away', subject: { weather: 0.25 }, fill: 'Skye' }).said, /Skye/);
   assert.match(say('no', { at: { name: 'no' }, subject: '~no' }).said, /customer/);
   assert.equal(say('hello', { answer: '~away', subject: 'greeting' }).wants, null, 'a clear greeting is one');
+});
+
+test('"rather not say" is not a name, though the tool finds one in it', () => {
+  const say = (message, heard) => {
+    const visit = createVisit({ [message]: heard }, { random: ALWAYS_FIRST });
+    visit.begin();
+    return { wants: visit.read(message).wants, said: textOf(visit.say(message)) };
+  };
+  // About what Needle makes of them.
+  const kept = say('rather not say', { answer: { no: 0.26, tells: 0.08, '~refuse': 0.11 }, subject: { '~refuse': 0.27, '~no': 0.22 }, fill: 'Rather' });
+  assert.equal(kept.wants, null);
+  assert.ok(hasOneOf({ messages: [{ text: kept.said }] }, data.REFUSED));
+  const never = say('no way', { answer: { no: 0.73, tells: -0.13 }, subject: { '~no': 0.54, '~refuse': -0.01 }, fill: 'No Way' });
+  assert.equal(never.wants, null);
+  assert.match(never.said, /No name/);
+  assert.match(say('noel', { answer: { no: 0.64, tells: 0.06 }, subject: { '~no': 0.45, '~refuse': 0.07 }, fill: 'Noel' }).said, /Noel/);
+  assert.match(say('its noah', { answer: { '~away': 0.5, tells: 0.37, no: 0.35 }, subject: { weather: 0.25, '~refuse': 0.22 }, fill: 'Noah' }).said, /Noah/);
+});
+
+test('asked what she is, she says so, however faintly she heard it', () => {
+  const { replies } = topicNamed('identity');
+  assert.ok(replies.every((line) => /language model|\bAI\b|program/.test(line)));
+  const faint = { subject: { identity: 0.28, meaning: 0.24 } };
+  const cases = [
+    ['listening', { ...faint, answer: { no: 0.05 } }], ['reason', { ...faint, answer: { bored: 0.2, curious: 0.1 } }],
+    ['reason', { subject: 'identity', answer: { you: 0.1 } }],
+  ];
+  for (const [id, heard] of cases) {
+    for (let seed = 1; seed <= 8; seed += 1) {
+      const visit = askedBy({ ...nodeNamed(id), id: 'name', topic: null, ask: 'Well?' }, { 'are you ai': heard }, { random: seededRandom(seed) });
+      const said = textOf(visit.say('are you ai'));
+      assert.ok(replies.some((line) => said.includes(line)), `${id}: ${said}`);
+    }
+  }
 });
 
 test('whatever Needle makes of a message, she has something to say, with no blank left open', () => {

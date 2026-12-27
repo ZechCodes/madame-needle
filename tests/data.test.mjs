@@ -62,8 +62,8 @@ test('no line belongs to two subjects', () => {
 });
 
 test('a line for a message she is unsure of claims nothing, and hints at nothing bad', () => {
-  // On a sore subject she is never vague. Asking for a card or leaving is not a subject to be vague about.
-  assert.deepEqual(TOPICS.filter(({ cold }) => !cold).map(({ id }) => id).toSorted(), ['angry', 'future', 'goodbye', 'health', 'sad', 'stress']);
+  // On a sore subject she is never vague. Asking for a card, leaving or asking what she is are not to be vague about.
+  assert.deepEqual(TOPICS.filter(({ cold }) => !cold).map(({ id }) => id).toSorted(), ['angry', 'future', 'goodbye', 'health', 'identity', 'sad', 'stress']);
   const vague = [...data.COLD, ...data.HALF_GOODBYE, ...data.DETAIL, ...TOPICS.flatMap(({ cold = [] }) => cold)];
   assert.ok(vague.every((line) => !hasSlots(line.replace('{it}', ''))));
   assert.deepEqual(vague.filter((line) => /\b(ill|sick|dead|death|die|dying|dies|grave|betray\w*|cheat\w*|lying|danger\w*|harm|warn\w*|afraid|curse\w*|blood|doom)\b/i.test(line)), []);

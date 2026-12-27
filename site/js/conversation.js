@@ -11,7 +11,7 @@ import { normalise } from './matcher.js';
 import { Memory, hasSlots } from './memory.js';
 import { HEAVY_TOPICS, Prompter } from './prompter.js';
 import { isBrief, isFollowUp, isQuestion, mentionsThem, stillHurts } from './quiet.js';
-import { isHalfGoodbye, readAnswer, readChange, readMention, readSubject } from './reader.js';
+import { isHalfGoodbye, readAnswer, readChange, readMention, readRefusal, readSubject } from './reader.js';
 
 // After a crisis message, this many turns stay out of character, and up to this many more while the
 // visitor only says things like "ok" and "no".
@@ -124,7 +124,10 @@ export class Conversation {
     // A message made only of pictures has nothing for Needle to read.
     const scores = normalised ? this.#matcher.score(embedding, node?.id ?? null) : null;
     const subject = scores ? readSubject(scores.subjects, this.#topic, scores.leaving) : NO_SUBJECT;
-    const answer = scores && node && readAnswer(scores.answer, subject, node);
+    const heard = scores && node && readAnswer(scores.answer, subject, node);
+    const refusal = heard ? this.#refusalOfName(node, heard, scores) : null;
+    const isUnclear = heard?.certainty !== 'clear' && (subject.certainty === 'none' || ['no', 'refuse'].includes(subject.move));
+    const answer = refusal === 'refuse' && isUnclear ? { ...heard, branch: null, move: 'refuse', certainty: 'clear' } : heard;
     const reading = {
       message,
       words: normalised ? normalised.split(' ').length : 0,
@@ -137,7 +140,13 @@ export class Conversation {
     reading.hard = this.#weigh(reading);
     if (reading.hard?.isPlain || !normalised) return { ...reading, by: 'code' };
     if (this.#silentTurns > 0) return reading;
-    return { ...reading, wants: this.#blankIn(reading, readMention(scores.mentions)) };
+    return { ...reading, wants: refusal ? null : this.#blankIn(reading, readMention(scores.mentions)) };
+  }
+
+  /** "Rather not say" is no name, whatever the tool makes of it. */
+  #refusalOfName(node, answer, scores) {
+    const isTold = answer.branch === 'tells' && answer.certainty !== 'none';
+    return node.learns === 'name' && !isTold ? readRefusal(scores.answer, scores.subjects, answer.branch === 'no') : null;
   }
 
   #blankIn({ node, answer, subject, words }, mention) {

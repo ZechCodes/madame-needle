@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isHalfGoodbye, readAnswer, readChange, readMention, readSubject } from '../site/js/reader.js';
+import { isHalfGoodbye, readAnswer, readChange, readMention, readRefusal, readSubject } from '../site/js/reader.js';
 
 const NODE = { topic: 'pets', near: ['family'], branches: [{ id: 'yes' }, { id: 'dog' }, { id: 'tells' }] };
 const NO_IDEA = { topic: null, move: null, certainty: 'none', strength: 0 };
@@ -19,6 +19,29 @@ test('an unclear answer that is clear by itself is taken as that', () => {
   assert.equal(answer({}, { ...NO_IDEA, topic: 'money', certainty: 'clear', strength: 0.7 }), '~away');
   assert.equal(answer({}, { ...NO_IDEA, move: 'nod', certainty: 'clear', strength: 0.7 }), '~nod');
   assert.equal(answer({}, { ...NO_IDEA, topic: 'family', certainty: 'clear', strength: 0.7 }), 'unsure', 'but not when it may be an answer after all');
+});
+test('asking what she is beats an answer she is not sure of, but not a clear one', () => {
+  const asks = { ...NO_IDEA, topic: 'identity', certainty: 'weak', strength: 0.28, about: 'identity', score: 0.28 };
+  const at = (node, scores, subject = asks) => {
+    const { branch, move, certainty } = readAnswer({ yes: 0, dog: 0, tells: 0, '~you': 0, '~away': 0, ...scores }, subject, { ...NODE, ...node });
+    return `${branch ?? `~${move}`} ${certainty}`;
+  };
+  const near = { near: ['identity'] };
+  assert.equal(at(near, {}), '~away weak');
+  assert.equal(at(near, { yes: 0.3, dog: 0.2 }), '~away weak');
+  assert.equal(at(near, { yes: 0.9 }), 'yes clear');
+  assert.equal(at(near, { '~you': 0.1 }, { ...asks, certainty: 'clear' }), '~away clear');
+  assert.equal(at(near, { yes: 0.3, dog: 0.2 }, { ...asks, about: 'pets', score: 0.2 }), 'yes weak', 'nor because they were on the subject already');
+  assert.equal(at({ topic: 'identity' }, { yes: 0.3, dog: 0.2 }), 'yes weak', 'nor when that is what she asked about');
+});
+test('a refusal to give a name sounds more like one than like an answer', () => {
+  const refusal = (no, tells, refuse, isNo) => readRefusal({ no, tells }, { '~refuse': refuse }, isNo);
+  assert.equal(refusal(0.26, 0.08, 0.27), 'refuse', 'rather not say');
+  assert.equal(refusal(0.73, -0.13, -0.01), 'no', 'no way');
+  assert.equal(refusal(0.49, 0.37, 0.17, true), 'refuse', 'nah pass');
+  assert.equal(refusal(0.69, 0.12, 0.09, true), null, 'Noah');
+  assert.equal(refusal(-0.02, 0.06, 0.01), null, 'Skye');
+  assert.equal(refusal(0.35, 0.37, 0.22), null, 'its Noah');
 });
 test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', certainty: 'clear', strength: 0.6 }), '~bye'));
 test('nothing but the scorer for leaving makes a goodbye', () => {
