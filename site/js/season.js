@@ -5,10 +5,12 @@
 //   isOn       whether it is on at a time, by the visitor's own clock
 //   matcher    the file of trained scores that knows its questions too
 //   talk       what it adds to what she says at a time (see `dress`)
+//   everything all it could ever add, which is what its matcher is trained on
 //   decorate   puts up its decorations, and returns `{ celebrate }`, to be called when a card prints
 import * as everyday from '../data/index.js';
+import { newYear } from '../seasons/new-year/index.js';
 
-const SEASONS = [];
+export const SEASONS = [newYear];
 
 const NO_SEASON = {
   id: 'none',

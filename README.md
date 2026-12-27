@@ -85,8 +85,16 @@ npm run chat -- visitor.txt 7    # says each line of the file to her; the number
 After changing any example replies, teach her again:
 
 ```sh
-npm run vectors      # rewrites site/data/matcher.json, about a minute
+npm run vectors      # rewrites matcher.json, about two minutes
 ```
+
+## Seasons
+
+From 1 December to 31 January, by the visitor's own clock, it is New Year's Eve in the arcade and nobody has taken down the Christmas decorations. The cabinet gets lights, tinsel, snow, a party hat and a sign counting down to midnight, and she gets extra lines, questions, subjects and cards. The rest of the year the page downloads none of it.
+
+A season is one folder, such as `site/seasons/new-year`, and `site/js/season.js` lists them and decides which is on. To see one out of season, add `?season=new-year` to the address, or `?season=none` to turn it off.
+
+Each season has a trained file of its own, because she has more questions to tell apart. `npm run vectors` rewrites them all. To hear a season, give `npm run chat` a date: `TODAY=2026-12-31 npm run chat -- visitor.txt 7`.
 
 ## Tests
 
@@ -96,7 +104,9 @@ npm run eval -- tuning      # the real model on messages used for tuning
 npm run eval -- heldout     # the real model on messages kept apart
 npm run eval -- heldout --only goodbyes   # one file of a set
 npm run replies -- tests/heldout/visits.json out.json   # her replies to new messages, for people to judge
-npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence
+npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence/none
+npm run e2e -- --season new-year                      # the same with a season on
+npm run eval -- heldout/new-year --season new-year    # and its own messages
 ```
 
 `tests/heldout` is for measuring only. Do not add examples because of what it misses, or it stops meaning anything. Tune on `tests/tuning`. `npm run e2e` uses `/usr/bin/chromium`, or whatever `CHROMIUM` points to, and needs `ffmpeg` for the recording.

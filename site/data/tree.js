@@ -15,7 +15,7 @@
 //               fills   the blank to fill from the answer: the name of a tool in blanks.js
 //               says    what she says to it. A line with {it} or a fact is skipped if that is missing.
 //               then    the node it leads to
-//               card    prints a fortune
+//               card    prints a fortune: `true`, or the topic whose cards to print
 //   other     for an answer she is not sure of. These touch on the question, and have to sound like
 //             an answer whichever branch was meant.
 //   mine      her own answer, for "what about you?"
@@ -27,6 +27,7 @@
 //             the first few turns, or for later than a given turn.
 //   offer     "ok" and "go on" count as a yes
 //   spooky    about ghosts, so not for somebody who has mentioned a death
+//   festive   belongs to a season (see seasons/), so not for them either
 //
 // Everyone can also say yes, no, "I don't know", "why?", "you?" or change the subject at any node.
 // Those shared examples are in moves.js, and what she says to them in small-talk.js.

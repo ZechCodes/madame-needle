@@ -45,7 +45,7 @@ const RELATION = /^(?:ex|boss|manager|supervisor|coworker|colleague|teacher|prof
 const WORKER = /(?:er|or|ist|ian|eer|ant|man|woman|nurse|chef|cook|vet|pilot|student|artist|clerk|nanny|coach|judge|guard|priest|poet|smith|wright)$/i;
 
 /** @returns {string | null} the value as it reads in the middle of a sentence, or null if it will not do */
-export function check(id, given, message, argument = BLANKS[id].tool[2], fact = BLANKS[id].fact) {
+export function check(id, given, message, argument = BLANKS[id].tool[2], fact = BLANKS[id]?.fact) {
   if (!given || /[<>{}\[\]\\/@#*_=|~^]|https?:/.test(message)) return null;
   const isShouted = message.length > 8 && message === message.toUpperCase();
   const typed = (value) => {

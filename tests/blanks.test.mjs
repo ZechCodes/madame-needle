@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BLANKS } from '../site/data/blanks.js';
 import { check, fillBlank } from '../site/js/blanks.js';
+import { SEASONS, seasonAt } from '../site/js/season.js';
 
 /** What becomes of a value Needle gave for a message. */
 const checked = (id, message, value, kind) => check(id, { [BLANKS[id].tool[2]]: value, ...(kind && { kind }) }, message);
@@ -61,4 +62,14 @@ test('asks with one narrow tool, and once more with another when the first answe
 
 test('gives up after that', async () => {
   for (const answer of [null, {}, { name: 'Sam' }]) assert.equal((await fillBlank('name', 'who knows', async () => answer)).value, null);
+});
+
+test('the blanks of every season can be filled too', async () => {
+  for (const season of SEASONS) {
+    for (const [id, { tool: [, , argument] }] of Object.entries(season.everything.BLANKS)) {
+      const { BLANKS } = seasonAt(new Date(), `?season=${season.id}`).talk(new Date()).data;
+      const { value } = await fillBlank(id, 'a garden gnome', async () => ({ [argument]: 'garden gnome' }), BLANKS);
+      assert.equal(value, 'garden gnome', id);
+    }
+  }
 });
