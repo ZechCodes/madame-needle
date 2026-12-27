@@ -315,6 +315,8 @@ test("a name that is somebody else's goes to whoever they were talking about", (
   };
   assert.equal(wants('pets'), 'petName');
   assert.equal(wants('love'), 'person');
+  const visit = createVisit({ 'his name is biscuit': { subject: { '~recall': 0.2 }, mention: 'theirName' } });
+  assert.ok(visit.read('his name is Biscuit').wants);
 });
 
 test('asked what she remembers, she says what they told her, and never a blank', () => {

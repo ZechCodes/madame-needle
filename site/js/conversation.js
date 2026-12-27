@@ -142,7 +142,9 @@ export class Conversation {
     // Not sure it is an answer: whether the tool finds one in it will tell.
     if (node && !answer.isSure && this.#couldTell(node, answer)) return this.#told(node).fills;
     const isFree = !answer?.isSure || answer.move === 'away';
-    const canTell = isFree && words >= WORDS_IN_A_MENTION && (!subject.move || ['scrap', 'good_news'].includes(subject.move));
+    // "His name is Biscuit" sounds a little like "what is his name?".
+    const isStatement = !subject.move || ['scrap', 'good_news'].includes(subject.move) || (subject.move === 'recall' && !subject.isSure);
+    const canTell = isFree && words >= WORDS_IN_A_MENTION && isStatement;
     const isOffLimits = this.#prompter.isTender && ['pet', 'person', 'theirName'].includes(mention);
     if (!canTell || isOffLimits) return null;
     if (mention === 'theirName') return [this.#topic, subject.topic].includes('pets') ? 'petName' : 'person';

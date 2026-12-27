@@ -34,6 +34,7 @@ const REFUSED = [
   ['a greeting for a name', 'name', 'hi', 'hi'],
   ['a clause', 'thing', 'i love it when it rains', 'when it rains'],
   ['something to do for an event', 'event', 'i have to give a speech', 'give a speech'],
+  ['the day for the event', 'event', 'im going on a date on friday', 'friday'],
   ['markup', 'thing', 'i love <img src=x onerror=alert(1)>', 'img'],
   ['a slot', 'name', '{name}', 'name'],
   ['nothing worth repeating', 'thing', 'i like stuff', 'stuff'],
