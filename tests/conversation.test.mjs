@@ -281,6 +281,16 @@ test('pictures alone have nothing for Needle to read', () => {
   assert.ok(hasOneOf(visit.say('🎉🎉'), data.PICTURE));
 });
 
+test("a name that is somebody else's goes to whoever they were talking about", () => {
+  const wants = (subject) => {
+    const visit = createVisit({ 'about it': { answer: '~away', subject }, 'his name is biscuit': { answer: '~away', subject, mention: 'theirName' } }, { random: seededRandom(3) });
+    visit.say('about it');
+    return visit.read('his name is Biscuit').wants;
+  };
+  assert.equal(wants('pets'), 'petName');
+  assert.equal(wants('love'), 'person');
+});
+
 // Bringing things up again
 
 test('she brings up something the visitor said, on her own, some turns later', () => {

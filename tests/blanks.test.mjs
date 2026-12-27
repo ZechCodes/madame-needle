@@ -18,6 +18,7 @@ const KEPT = [
   ['person', 'Karen from work', 'Karen', 'Karen'],
   ['event', 'i have a job interview tomorrow', 'job interview', 'your job interview'],
   ['job', 'im a nurse', 'nurse', 'a nurse'],
+  ['job', 'im writing a compiler', 'a compiler', 'compiler'],
   ['job', "I'm an engineer", 'engineer', 'an engineer'],
   ['place', 'We are moving to New Zealand soon', 'New Zealand', 'New Zealand'],
   ['thing', 'i love my old bike', 'my old bike', 'your old bike'],

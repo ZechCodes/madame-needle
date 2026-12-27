@@ -143,8 +143,10 @@ export class Conversation {
     if (node?.learns && !answer.isSure) return this.#told(node).fills;
     const isFree = !answer?.isSure || answer.move === 'away';
     const canTell = isFree && words >= WORDS_IN_A_MENTION && (!subject.move || ['scrap', 'good_news'].includes(subject.move));
-    const isOffLimits = this.#prompter.isTender && ['pet', 'person'].includes(mention);
-    return canTell && !isOffLimits ? mention : null;
+    const isOffLimits = this.#prompter.isTender && ['pet', 'person', 'theirName'].includes(mention);
+    if (!canTell || isOffLimits) return null;
+    if (mention === 'theirName') return [this.#topic, subject.topic].includes('pets') ? 'petName' : 'person';
+    return mention;
   }
 
   /**

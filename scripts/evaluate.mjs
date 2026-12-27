@@ -29,7 +29,9 @@ async function fillAll(cases) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const set = args.find((arg) => !arg.startsWith('-')) ?? 'heldout';
+  const set = args.find((arg) => !arg.startsWith('-'));
+  // No default: the held-out set is only fair while nobody has tuned on it.
+  if (!['tuning', 'heldout'].includes(set)) throw new Error('Say which set to score: tuning or heldout.');
   const showMisses = args.includes('--misses');
   const isExample = findExamples();
   const seen = {};
@@ -97,7 +99,8 @@ async function main() {
   const FACT_NAMES = { name: ['name'], job: ['job'], place: ['place'], event: ['event'], thing: ['thing'], pet: ['pet_name', 'pet_kind'], person: ['person_name', 'person_relation'] };
   const wantedFacts = (facts) => Object.entries(FACT_NAMES).filter(([, names]) => names.some((name) => facts[name])).map(([id]) => id);
   const mentions = [...files.mentions, ...files.messages.map(({ text, facts }) => ({ text, facts, want: wantedFacts(facts) }))].map(({ text, want, facts }) => {
-    const got = readMention(score(text).mentions) ?? 'none';
+    const heard = readMention(score(text).mentions) ?? 'none';
+    const got = heard === 'theirName' ? (want.includes('pet') ? 'pet' : 'person') : heard;
     const wanted = want.length > 0 ? want : ['none'];
     return { text, facts, want: wanted, got, outcome: wanted.includes(got) ? 'right' : got === 'none' ? 'unsure' : 'wrong' };
   });

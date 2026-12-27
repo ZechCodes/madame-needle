@@ -9,7 +9,7 @@ const TOPICS = data.TOPICS.map(({ id }) => id);
 const MOVES = ['yes', 'no', 'unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'good_news', 'bad_news', 'trivia', 'scrap'].map((move) => `~${move}`);
 /** Heard in any message, but as a reply to a question they are something else to talk about. */
 const NOT_ANSWERS = ['~good_news', '~trivia', '~scrap'];
-const FACTS = ['name', 'pet', 'person', 'job', 'event', 'place', 'thing', 'none'];
+const FACTS = ['name', 'theirName', 'pet', 'person', 'job', 'event', 'place', 'thing', 'none'];
 const NODES = new Map([...data.TREE, ...data.CALLBACKS].map((node) => [node.id, node]));
 
 /** A full set of scores with all of them at zero, but for one label or a few. */

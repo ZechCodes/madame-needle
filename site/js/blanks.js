@@ -117,7 +117,10 @@ function place(value) {
 
 function job(words, message) {
   const bare = words.replace(/^(?:an?|the|your) /i, '').toLowerCase();
-  const isTitle = WORKER.test(bare) || new RegExp(`\\b(?:im|am|as|be) an? ${normalise(bare)}\\b`).test(normalise(message));
+  const said = normalise(message);
+  const is = (before) => new RegExp(`\\b${before}an? ${normalise(bare)}\\b`).test(said);
+  // Somebody "writing a compiler" is not a compiler.
+  const isTitle = is('(?:im|am|as|be|being|was) ') || (WORKER.test(bare) && !is(''));
   return isTitle ? `${/^[aeiou]/.test(bare) ? 'an' : 'a'} ${bare}` : bare;
 }
 
