@@ -380,6 +380,7 @@ export const TOPICS = [
     id: 'love',
     title: 'The Lovers',
     examples: [
+      'does she love me', 'does he like me',
       'we split up a while ago', 'my crush is so cute',
       'me and my boyfriend split up', 'i went on a date', 'we broke up', 'i think i like someone',
       'i have a crush on someone', 'my girlfriend broke up with me', 'should i ask him out', 'does she like me', 'i have a date tonight',
@@ -523,6 +524,7 @@ export const TOPICS = [
     id: 'work',
     title: 'The Clipboard',
     examples: [
+      'my boss said sorry', 'my boss was nice to me for once',
       'i think they are going to let me go', 'work is a mess',
       'i think they are going to fire me', 'they are cutting jobs at my office', 'might lose my job', 'im late for my shift',
       'my boss is annoying', 'i hate my job', 'i have a deadline tomorrow', 'stuck in meetings all day', 'i got fired', 'i have a job interview',

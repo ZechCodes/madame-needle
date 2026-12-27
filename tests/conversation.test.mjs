@@ -281,6 +281,32 @@ test('pictures alone have nothing for Needle to read', () => {
   assert.ok(hasOneOf(visit.say('🎉🎉'), data.PICTURE));
 });
 
+test('an unclear answer still counts if the tool finds the blank in it', () => {
+  const unclear = { answer: { tells: 0.05, '~away': 0.04 } };
+  const visit = createVisit({ leo: { at: { name: 'tells' }, fill: 'Leo' }, bored: { answer: 'bored' }, 'i ate a sandwich': { ...unclear, fill: 'a sandwich' } }, { random: ALWAYS_FIRST });
+  visit.begin();
+  visit.say('Leo');
+  visit.say('bored');
+  const reading = visit.read('i ate a sandwich');
+  assert.equal(reading.node.id, 'week-best');
+  assert.equal(reading.answer.isSure, false);
+  assert.equal(reading.wants, 'highlight');
+  assert.match(textOf(visit.say('i ate a sandwich')), /a sandwich/i);
+});
+
+test('she does not ask about work that somebody has just described', () => {
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const visit = createVisit({ 'i work in a call centre': { answer: '~away', subject: 'work', mention: 'job', fill: 'call centre' } }, { random: seededRandom(seed) });
+    assert.doesNotMatch(textOf(visit.say('i work in a call centre')), /have you do all day/);
+  }
+});
+
+test('asking why she asks is not a change of subject', () => {
+  const visit = createVisit({ 'why do you ask': { answer: '~away', subject: '~why' } });
+  visit.begin();
+  assert.ok(data.WHY_ASKED.includes(textOf(visit.say('why do you ask'))));
+});
+
 test("a name that is somebody else's goes to whoever they were talking about", () => {
   const wants = (subject) => {
     const visit = createVisit({ 'about it': { answer: '~away', subject }, 'his name is biscuit': { answer: '~away', subject, mention: 'theirName' } }, { random: seededRandom(3) });

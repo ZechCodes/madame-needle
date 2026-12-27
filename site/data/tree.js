@@ -1546,7 +1546,7 @@ export const TREE = [
       },
       {
         id: 'tells',
-        hears: 'yesterday | last sunday | on holiday in june | right now | this morning, in bed | every day | last weekend | im doing it now, talking to you | about a month ago | on the train | last christmas',
+        hears: 'yesterday | last sunday | saturday, i just lay about | i did nothing all weekend, it was great | on holiday in june | right now | this morning, in bed | every day | last weekend | im doing it now, talking to you | about a month ago | on the train | last christmas',
         says: ['Hm. Do it again soon. I have done nothing for fifty years and look at my skin.'],
       },
     ],
@@ -1844,7 +1844,7 @@ export const TREE = [
       },
       {
         id: 'tells', fills: 'highlight', then: 'told-anyone',
-        hears: 'i saw a fox | i finished my book | i got a haircut | dinner with friends | my daughter took her first steps | payday | i slept for ten hours | i found twenty dollars | i made really good bread | a nice email from my boss | i talked to a cactus | the snow | my new shoes arrived | i got a new job | sunday morning in bed',
+        hears: 'i had an amazing burger | i ate some really good soup | somebody said sorry to me | my manager said something nice | my boss actually thanked me | i saw a fox | i finished my book | i got a haircut | dinner with friends | my daughter took her first steps | payday | i slept for ten hours | i found twenty dollars | i made really good bread | a nice email from my boss | i talked to a cactus | the snow | my new shoes arrived | i got a new job | sunday morning in bed',
         says: [
           '{it}. That is a good one. I am keeping it on the shelf by the ball.',
           'That is a good one. You would not believe what some people bring me.',

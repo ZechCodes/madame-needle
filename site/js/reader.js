@@ -19,6 +19,8 @@ const FIRM_SCORE = 0.3;
 const FIRM_MOVES = new Set(['bye', 'fortune', 'another']);
 // As a reply to her question, these are something else to talk about.
 const NEWS_MOVES = new Set(['trivia', 'good_news']);
+/** These answer whatever was asked, so they never lead away from it. */
+const ABOUT_HERE = new Set(['why', 'you', 'refuse', 'unsure']);
 const POLAR = new Set(['yes', 'no']);
 /** A subject of its own as well as a move: asking for the future is asking for a card. */
 const SAME_AS = { future: 'fortune', goodbye: 'bye' };
@@ -40,7 +42,9 @@ export function readAnswer(scores, subject, node) {
   const answer = readBranch(scores);
   const to = (choice) => ({ branch: null, move: null, isSure: true, isReturned: false, ...choice });
   if (FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE) return to({ move: subject.move });
-  if (answer.isSure || !subject.isSure || subject.move === 'scrap') return answer;
+  // "Why do you ask?" is about the question, not a change of subject.
+  const isAboutHere = answer.move === 'away' && ABOUT_HERE.has(subject.move);
+  if ((answer.isSure && !isAboutHere) || !subject.isSure || subject.move === 'scrap') return answer;
   // Not clear as an answer, but clear enough by itself.
   if (node.branches.some(({ id }) => id === subject.move)) return to({ branch: subject.move });
   if (subject.move) return to({ move: NEWS_MOVES.has(subject.move) ? 'away' : subject.move });

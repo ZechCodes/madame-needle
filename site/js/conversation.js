@@ -140,7 +140,7 @@ export class Conversation {
     if (this.#mayBeName(node, answer, subject, words)) return this.#told(node).fills;
     if (answer?.isSure && answer.branch) return this.#branch(node, answer.branch).fills ?? null;
     // Not sure it is an answer: whether the tool finds one in it will tell.
-    if (node?.learns && !answer.isSure) return this.#told(node).fills;
+    if (node && !answer.isSure && this.#couldTell(node, answer)) return this.#told(node).fills;
     const isFree = !answer?.isSure || answer.move === 'away';
     const canTell = isFree && words >= WORDS_IN_A_MENTION && (!subject.move || ['scrap', 'good_news'].includes(subject.move));
     const isOffLimits = this.#prompter.isTender && ['pet', 'person', 'theirName'].includes(mention);
@@ -155,6 +155,11 @@ export class Conversation {
    */
   #mayBeName(node, answer, subject, words) {
     return node?.learns === 'name' && words <= WORDS_IN_A_NAME && (answer.branch === 'no' || subject.strength < FAINT);
+  }
+
+  /** Whether an unclear answer would still be welcome, if there is something in it for the blank. */
+  #couldTell(node, answer) {
+    return Boolean(node.learns) || (answer.branch !== null && answer.branch === this.#told(node)?.id);
   }
 
   /** The branch for an answer in the visitor's own words. */
@@ -244,7 +249,7 @@ export class Conversation {
   #answerAtNode(situation, wasLost) {
     const { node, answer, subject, words, value, learned } = situation;
     if (!node || words === 0) return null;
-    if (value && node.learns && situation.wants === this.#told(node).fills) return this.#take(this.#told(node), situation);
+    if (value && (node.learns || !answer.isSure) && situation.wants === this.#told(node)?.fills) return this.#take(this.#told(node), situation);
     // No answer, but it told her something.
     if (!answer.isSure && learned.length > 0) return this.#leaveNode(situation);
     if (!answer.isSure) return this.#admitLost(situation, wasLost);
@@ -441,8 +446,10 @@ export class Conversation {
   /** @returns {string[]} the fact this taught her, if it is news */
   #learn(blank, value) {
     const { fact } = this.#data.BLANKS[blank];
-    // "You are sales" is not worth remembering.
-    if (!fact || (fact === 'job' && !isTitle(value)) || !this.#memory.note(fact, value)) return [];
+    // "You are sales" is not worth remembering, but she need not ask about it either.
+    const isUseless = fact === 'job' && !isTitle(value);
+    if (isUseless) this.#prompter.learned(fact);
+    if (!fact || isUseless || !this.#memory.note(fact, value)) return [];
     this.#prompter.learned(fact);
     return [fact];
   }
