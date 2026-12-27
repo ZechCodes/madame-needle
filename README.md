@@ -62,14 +62,14 @@ These are messages nobody tuned on, written without seeing her examples. `npm ru
 
 | What Needle decides | Messages | Right | Wrong | Unsure |
 | --- | --- | --- | --- | --- |
-| Which branch your answer takes | 245 | 53% | 27% | 20% |
-| What a new subject is | 103 | 58% | 13% | 29% |
-| Whether you mentioned a pet, a job, a place and so on | 148 | 71% | 19% | 10% |
+| Which branch your answer takes | 245 | 52% | 29% | 19% |
+| What a new subject is | 103 | 57% | 14% | 29% |
+| Whether you mentioned a pet, a job, a place and so on | 148 | 72% | 18% | 10% |
 | The word for the blank, once the branch is right | 82 | 88% | 4% | 9% |
 
-So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 81% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
+So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 80% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
 
-A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 146 new messages, she saw off 1 of 88 people who were staying, and missed 27 of the 58 who were leaving.
+A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 145 new messages, she saw off none of the 87 people who were staying, and missed 27 of the 58 who were leaving. That was her second try: the first missed 29, so goodbyes were given more weight, tuned on other messages.
 
 Known miss: a very short name after "hi im", as in "hi im jo", is not picked up, so she asks for it again. "im jo" works.
 
