@@ -1,0 +1,9 @@
+[
+  {"node":"resolution-last","text":"gave up by feb","want":["short"]},
+  {"node":"resolution-last","text":"packed it in after a fortnight","want":["short"]},
+  {"node":"resolution-last","text":"quit by easter","want":["short"]},
+  {"node":"resolution-last","text":"i caved on day three","want":["short"]},
+  {"node":"year-worst","text":"getting laid off in march","want":["tells"]},
+  {"node":"year-best","text":"a week in crete in may","want":["tells"]},
+  {"node":"resolution","text":"get to bed before midnight","want":["tells"]}
+]

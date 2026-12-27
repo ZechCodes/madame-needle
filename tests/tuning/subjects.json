@@ -102,5 +102,14 @@
   {"text":"qwertyuiop","topics":["confused"]},
   {"text":"purple stapler tuesday","topics":["confused"]},
   {"text":"????","topics":["confused"]},
-  {"text":"isosceles triangle","topics":["confused"]}
+  {"text":"isosceles triangle","topics":["confused"]},
+  {"text":"tell me my fortune then, go on, make it a good one","topics":["future"]},
+  {"text":"alright, do me a fortune. nothing about love please","topics":["future"]},
+  {"text":"do me a fortune","topics":["future"]},
+  {"text":"ok then, lets have a fortune, and dont hold back","topics":["future"]},
+  {"text":"right, fortune time, off you go","topics":["future"]},
+  {"text":"go on, give me a good fortune","topics":["future"]},
+  {"text":"merry christmas darling","topics":["greeting","christmas"]},
+  {"text":"happy new year to you too","topics":["greeting","newyear"]},
+  {"text":"happy hanukkah needle","topics":["greeting","christmas"]}
 ]

@@ -29,6 +29,19 @@ for (const [id, message, value, expected, kind] of KEPT) {
   test(`keeps ${id} "${value}" as "${expected}"`, () => assert.equal(checked(id, message, value, kind), expected));
 }
 
+// As it is today, right or wrong.
+const TODAY = [
+  ['name', 'merry christmas', 'merry', 'Merry'],
+  ['name', 'happy new year', 'happy new year', 'Happy New Year'],
+  ['name', 'im merry', 'im merry', 'Merry'],
+  ['name', 'holly', 'holly', 'Holly'],
+  ['name', 'im april', 'april', 'April'],
+  ['place', 'getting laid off in march', 'march', 'March'],
+];
+for (const [id, message, value, expected] of TODAY) {
+  test(`today, ${id} "${value}" in "${message}" gives "${expected}"`, () => assert.equal(checked(id, message, value), expected));
+}
+
 const REFUSED = [
   ['a value the visitor did not type', 'name', 'i am new here', 'Sam'],
   ['part of a word', 'thing', 'i love carpets', 'car'],

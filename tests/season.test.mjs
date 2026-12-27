@@ -89,3 +89,20 @@ test('the sign counts down to midnight, and says something else after it', () =>
     assert.notEqual(signAt(new Date(+now + changesIn)).value, value, String(now));
   }
 });
+
+// The scores Needle gives these. The tool finds a name in them.
+const WISHES = {
+  'merry christmas': { answer: { tells: 0.21, '~away': 0.26, mood: 0.03 }, subject: { christmas: 0.85, code: 0.17 }, fill: 'Merry' },
+  'happy new year': { answer: { mood: 0.21, '~away': 0.28 }, subject: { newyear: 0.67, christmas: 0.08 } },
+};
+
+test('today, a season\'s greeting is a name, or a mood', () => {
+  const { data, plainData } = seasonAt(new Date(2026, 11, 31)).talk(new Date(2026, 11, 31));
+  const say = (message) => {
+    const visit = createVisit(WISHES, { random: seededRandom(3), changes: data, plainData });
+    visit.begin();
+    return textOf(visit.say(message));
+  };
+  assert.match(say('merry christmas'), /Merry/);
+  assert.ok(!say('happy new year').endsWith(data.TREE.find(({ id }) => id === 'name').again));
+});

@@ -157,5 +157,15 @@
   {"node":"secret-skill","text":"im so stressed about my exam","want":["away"]},
   {"node":"love-first","text":"my dog is barking","want":["away"]},
   {"node":"pet-bed","text":"how old are you","want":["away"]},
-  {"node":"saver","text":"tell me my fortune","want":["fortune"]}
+  {"node":"saver","text":"tell me my fortune","want":["fortune"]},
+  {"node":"name","text":"merry christmas","want":["away"]},
+  {"node":"name","text":"merry xmas everyone","want":["away"]},
+  {"node":"name","text":"happy new year","want":["away"]},
+  {"node":"name","text":"happy holidays","want":["away"]},
+  {"node":"name","text":"happy hanukkah","want":["away"]},
+  {"node":"name","text":"season's greetings","want":["away"]},
+  {"node":"name","text":"im merry","want":["tells"]},
+  {"node":"name","text":"merry christmas, im merry","want":["tells"]},
+  {"node":"name","text":"its holly","want":["tells"]},
+  {"node":"name","text":"noel here","want":["tells"]}
 ]

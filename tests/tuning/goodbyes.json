@@ -123,5 +123,16 @@
   {"node":"cat-dog","text":"dog, and you?","leaving":false},
   {"node":"cat-dog","text":"had a cat but we gave her away","leaving":false},
   {"node":"reason","text":"good thanks, you?","leaving":false},
-  {"node":"love-first","text":"first time actually","leaving":false}
+  {"node":"love-first","text":"first time actually","leaving":false},
+  {"node":null,"text":"tell me my fortune then, go on, make it a good one","leaving":false},
+  {"node":"reason","text":"tell me my fortune then, go on, make it a good one","leaving":false},
+  {"node":null,"text":"alright, do me a fortune. nothing about love please","leaving":false},
+  {"node":null,"text":"ok then, lets have a fortune, and dont hold back","leaving":false},
+  {"node":null,"text":"right, fortune time, off you go","leaving":false},
+  {"node":null,"text":"well go on then, read it to me, i can take it","leaving":false},
+  {"node":null,"text":"gave up by feb","leaving":false},
+  {"node":null,"text":"packed it in after a fortnight","leaving":false},
+  {"node":null,"text":"quit by easter","leaving":false},
+  {"node":null,"text":"i stopped going in march","leaving":false},
+  {"node":null,"text":"was over by the weekend","leaving":false}
 ]

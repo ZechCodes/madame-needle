@@ -1,0 +1,13 @@
+[
+  {"node":null,"text":"ok see you next year","leaving":true},
+  {"node":null,"text":"well, see you in january","leaving":true},
+  {"node":null,"text":"right, until next year then","leaving":true},
+  {"node":null,"text":"cheers, see ya next year","leaving":true},
+  {"node":"resolution","text":"ok see you next year","leaving":true},
+  {"node":"resolution-last","text":"gave up by feb","leaving":false},
+  {"node":"resolution-last","text":"packed it in after a fortnight","leaving":false},
+  {"node":"resolution-last","text":"quit by easter","leaving":false},
+  {"node":"resolution-last","text":"dead by the second of january","leaving":false},
+  {"node":null,"text":"next year will be better","leaving":false},
+  {"node":null,"text":"im seeing my cousin next year","leaving":false}
+]
