@@ -1,52 +1,168 @@
-// Fits data/matcher.json to the examples in data/oracle.js (kernel ridge regression).
+// Fits data/matcher.json to the example messages in data/ (ridge regression on Needle's embeddings).
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { GOODBYE, MENTIONS, MOVES, SCRAPS, TRIVIA } from '../site/data/moves.js';
 import { TOPICS } from '../site/data/oracle.js';
+import { CALLBACKS, TREE } from '../site/data/tree.js';
+import { normalise } from '../site/js/matcher.js';
 import { WEIGHTS } from '../site/js/model-files.js';
-import { centre, normalise, scaleToUnit, wordFeatures } from '../site/js/matcher.js';
+import { seededRandom } from './random.mjs';
 
-const REGULARISATION = 0.3;
 export const MATCHER_PATH = fileURLToPath(new URL('../site/data/matcher.json', import.meta.url));
+const EMBEDDINGS_PATH = fileURLToPath(new URL('../.cache/embeddings.json', import.meta.url));
 
-/** Identifies the examples and weights a matcher was trained on, so tests can spot a stale one. */
-export function fingerprint(topics) {
-  const input = JSON.stringify([WEIGHTS.sha256, topics.map(({ id, examples }) => [id, examples])]);
-  return createHash('sha256').update(input).digest('hex');
+// The embeddings vary in far fewer than 3072 directions. This many keep all the accuracy.
+const AXES = 256;
+// A node has few examples of its own and hundreds of messages about something else, so those must not
+// win by sheer number: its own count for more, and there is no constant to tilt the scores.
+const NODE_FIT = { regularisation: 3, ownWeight: 5, hasConstant: false };
+const SUBJECT_FIT = { regularisation: 0.3, ownWeight: 1, hasConstant: true };
+const MENTION_FIT = { regularisation: 1, ownWeight: 1, hasConstant: true };
+// Goodbyes and what only sounds like one count for more than the thousands of messages nothing like it.
+const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 4, hasConstant: true };
+// Ways of not answering that every node listens for. Good news is left to the subjects.
+const EVERYWHERE = ['unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'recall', 'bad_news'];
+// Subjects that the moves above already cover.
+const COVERED = new Set(['goodbye', 'future']);
+
+const split = (text) => text.split('|').map((example) => normalise(example) || '?');
+
+/**
+ * Everything the matcher learns from: for each scorer, a list of [label, message] pairs.
+ * A label with a `~` is a move (see moves.js) or a subject away from the question, not a branch.
+ */
+export function lessons() {
+  const moves = Object.fromEntries(Object.entries(MOVES).map(([move, text]) => [move, split(text)]));
+  const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.map((text) => normalise(text) || '?')]));
+  const label = (name, messages) => messages.map((message) => [name, message]);
+  const nodes = Object.fromEntries([...TREE, ...CALLBACKS].map(({ id, topic, near = [], branches }) => {
+    const own = branches.flatMap((branch) => label(branch.id, branch.hears.startsWith('+') ? [] : split(branch.hears)));
+    const taken = new Set(own.map(([, message]) => message));
+    const isBranch = (move) => branches.some((branch) => branch.id === move);
+    const others = [
+      ...['yes', 'no'].flatMap((move) => label(isBranch(move) ? move : `~${move}`, moves[move])),
+      ...EVERYWHERE.flatMap((move) => label(`~${move}`, moves[move])),
+      ...Object.entries(topics).filter(([other]) => other !== topic && !near.includes(other) && !COVERED.has(other))
+        .flatMap(([, messages]) => label('~away', messages)),
+    ];
+    return [id, [...own, ...others.filter(([name, message]) => !name.startsWith('~') || !taken.has(message))]];
+  }));
+  const subjects = [
+    ...Object.entries(topics).flatMap(([id, messages]) => label(id, messages)),
+    ...Object.entries(moves).flatMap(([move, messages]) => label(`~${move}`, messages)),
+    ...label('~trivia', split(TRIVIA)),
+    ...label('~scrap', split(SCRAPS)),
+  ];
+  const mentions = Object.entries(MENTIONS).flatMap(([fact, text]) => label(fact, split(text)));
+  return { nodes, subjects, mentions, goodbyes: farewells({ nodes, subjects, mentions }) };
 }
 
-export function train(topics, examples, embeddings) {
-  const mean = embeddings[0].map((_, i) => embeddings.reduce((sum, vector) => sum + vector[i], 0) / embeddings.length);
-  const meanings = embeddings.map((vector) => centre(vector, mean));
+/** Leaving, against everything else she has been taught, since nobody who says any of that is leaving. */
+function farewells({ nodes, subjects, mentions }) {
+  const isBye = ([label]) => label === '~bye' || label === 'goodbye';
+  const leaving = new Set([...split(GOODBYE.leaving), ...subjects.filter(isBye).map(([, message]) => message)]);
+  const answers = Object.values(nodes).flat().filter(([label]) => !label.startsWith('~'));
+  const lookalikes = new Set(split(GOODBYE.staying));
+  const rest = new Set([...answers, ...subjects, ...mentions].map(([, message]) => message).filter((message) => !leaving.has(message) && !lookalikes.has(message)));
+  const label = (name, messages) => [...messages].map((message) => [name, message]);
+  return [...label('leaving', leaving), ...label('lookalike', lookalikes), ...label('~staying', rest)];
+}
 
-  const features = examples.map(({ text }) => wordFeatures(text));
-  const counts = new Map();
-  for (const set of features) for (const feature of set) counts.set(feature, (counts.get(feature) ?? 0) + 1);
-  const vocabulary = [...counts].map(([feature, count]) => [feature, Math.log(examples.length / count)]);
-  const words = features.map((set) =>
-    scaleToUnit(vocabulary.map(([feature, rarity]) => (set.has(feature) ? rarity : 0))));
+/** Identifies the examples and weights a matcher was trained on, so tests can spot a stale one. */
+export function fingerprint(all = lessons()) {
+  return createHash('sha256').update(JSON.stringify([WEIGHTS.sha256, all])).digest('hex');
+}
 
-  const kernel = examples.map((_, a) => examples.map((_, b) =>
-    dot(meanings[a], meanings[b]) + dot(words[a], words[b]) + (a === b ? REGULARISATION : 0)));
-  const targets = examples.map(({ topic }) => topics.map(({ id }) => (id === topic ? 1 : 0)));
-  const solution = solve(kernel, targets);
+/** @returns {(text: string, node?: string, isBye?: boolean) => boolean} whether she has seen a message word for word, which makes it no test */
+export function findExamples({ nodes, subjects, mentions, goodbyes } = lessons()) {
+  const taught = (pairs) => new Set(pairs.map(([, message]) => message));
+  const free = taught([...subjects, ...mentions]);
+  const atNode = Object.fromEntries(Object.entries(nodes).map(([id, pairs]) => [id, taught(pairs)]));
+  const taughtBye = taught(goodbyes);
+  return (text, node, isBye = false) => (isBye ? taughtBye : node ? atNode[node] : free).has(normalise(text) || '?');
+}
 
-  const rows = (vectors) => topics.map((_, topic) => {
-    const row = new Float64Array(vectors[0].length);
-    vectors.forEach((vector, example) => {
-      const weight = solution[example][topic];
-      for (let i = 0; i < row.length; i += 1) row[i] += weight * vector[i];
-    });
-    return encodeRow(row);
-  });
+export const messagesIn = ({ nodes, subjects, mentions, goodbyes }) =>
+  [...new Set([...Object.values(nodes).flat(), ...subjects, ...mentions, ...goodbyes].map(([, message]) => message))];
+
+/** @param {Map<string, Float32Array>} embeddings one for each message in the lessons */
+export function train(all, embeddings) {
+  const messages = messagesIn(all);
+  const size = embeddings.get(messages[0]).length;
+  const mean = new Float32Array(size);
+  for (const message of messages) embeddings.get(message).forEach((value, i) => { mean[i] += value / messages.length; });
+  const centred = messages.map((message) => toUnit(Float64Array.from(embeddings.get(message), (value, i) => value - mean[i])));
+  const axes = principalAxes(centred, Math.min(AXES, messages.length - 1));
+  const points = new Map(messages.map((message, index) =>
+    [message, Float64Array.of(...toUnit(Float64Array.from(axes, (axis) => dot(axis, centred[index]))), 1)]));
+  const fitted = (pairs, options) => fit(pairs.map(([label, message]) => ({ label, point: points.get(message) })), options);
   return {
-    fingerprint: fingerprint(topics),
-    topics: topics.map(({ id }) => id),
+    fingerprint: fingerprint(all),
     mean: Buffer.from(mean.buffer).toString('base64'),
-    meaning: rows(meanings),
-    vocabulary: vocabulary.map(([feature, rarity]) => [feature, Number(rarity.toFixed(4))]),
-    words: rows(words),
+    axes: axes.map(encodeRow),
+    subjects: fitted(all.subjects, SUBJECT_FIT),
+    mentions: fitted(all.mentions, MENTION_FIT),
+    goodbyes: fitted(all.goodbyes, GOODBYE_FIT),
+    nodes: Object.fromEntries(Object.entries(all.nodes).map(([id, pairs]) => [id, fitted(pairs, NODE_FIT)])),
   };
+}
+
+function fit(examples, { regularisation, ownWeight, hasConstant }) {
+  const labels = [...new Set(examples.map(({ label }) => label))];
+  const size = examples[0].point.length;
+  const matrix = Array.from({ length: size }, () => new Float64Array(size));
+  const targets = Array.from({ length: size }, () => new Float64Array(labels.length));
+  for (const { label, point } of examples) {
+    const weight = label.startsWith('~') ? 1 : ownWeight;
+    const column = labels.indexOf(label);
+    for (let i = 0; i < size; i += 1) {
+      const value = weight * point[i];
+      targets[i][column] += value;
+      for (let j = 0; j <= i; j += 1) matrix[i][j] += value * point[j];
+    }
+  }
+  // The last input is a constant, which should not be held back.
+  for (let i = 0; i < size; i += 1) matrix[i][i] += i < size - 1 ? regularisation : hasConstant ? 1e-3 : 1e9;
+  const solution = solve(matrix, targets);
+  return { labels, rows: labels.map((_, column) => encodeRow(Float64Array.from(solution, (row) => row[column]))) };
+}
+
+/** The directions in which the vectors vary most, by subspace iteration. */
+function principalAxes(vectors, count) {
+  const random = seededRandom(3);
+  const size = vectors[0].length;
+  let axes = Array.from({ length: Math.min(count + 32, vectors.length) }, () => Float64Array.from({ length: size }, () => random() - 0.5));
+  for (let round = 0; round < 3; round += 1) {
+    const next = axes.map(() => new Float64Array(size));
+    for (const vector of vectors) {
+      axes.forEach((axis, index) => {
+        const amount = dot(axis, vector);
+        const sum = next[index];
+        for (let i = 0; i < size; i += 1) sum[i] += amount * vector[i];
+      });
+    }
+    // Strongest first, so that the extra ones at the end can be dropped.
+    axes = orthonormal(next.sort((a, b) => dot(b, b) - dot(a, a)));
+  }
+  return axes.slice(0, count);
+}
+
+function orthonormal(vectors) {
+  const done = [];
+  for (const vector of vectors) {
+    for (const axis of done) {
+      const amount = dot(axis, vector);
+      for (let i = 0; i < vector.length; i += 1) vector[i] -= amount * axis[i];
+    }
+    done.push(toUnit(vector));
+  }
+  return done;
+}
+
+function toUnit(vector) {
+  const length = Math.sqrt(dot(vector, vector)) || 1;
+  return vector.map((value) => value / length);
 }
 
 function dot(a, b) {
@@ -85,10 +201,22 @@ export function solve(matrix, targets) {
   return result;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+/** Embeds the messages, keeping the results so that a changed example costs only itself. */
+export async function embedMessages(messages) {
   const { embedAll } = await import('./node-engine.mjs');
-  const examples = TOPICS.flatMap(({ id, examples: texts }) => texts.map((text) => ({ topic: id, text: normalise(text) })));
-  const embeddings = await embedAll(examples.map(({ text }) => text));
-  writeFileSync(MATCHER_PATH, `${JSON.stringify(train(TOPICS, examples, embeddings))}\n`);
-  console.log(`Trained on ${examples.length} examples across ${TOPICS.length} topics.`);
+  const kept = existsSync(EMBEDDINGS_PATH) ? JSON.parse(readFileSync(EMBEDDINGS_PATH, 'utf8')) : {};
+  const known = kept.weights === WEIGHTS.sha256 ? kept.vectors : {};
+  const missing = messages.filter((message) => !known[message]);
+  if (missing.length > 0) {
+    (await embedAll(missing)).forEach((vector, index) => { known[missing[index]] = Buffer.from(vector.buffer).toString('base64'); });
+    writeFileSync(EMBEDDINGS_PATH, JSON.stringify({ weights: WEIGHTS.sha256, vectors: known }));
+  }
+  return new Map(messages.map((message) => [message, new Float32Array(Uint8Array.from(Buffer.from(known[message], 'base64')).buffer)]));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const all = lessons();
+  const messages = messagesIn(all);
+  writeFileSync(MATCHER_PATH, `${JSON.stringify(train(all, await embedMessages(messages)))}\n`);
+  console.log(`Trained on ${messages.length} example messages for ${Object.keys(all.nodes).length} questions.`);
 }

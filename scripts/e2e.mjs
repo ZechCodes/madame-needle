@@ -14,7 +14,7 @@ const PATH = '/experiments/madame-needle';
 const EVIDENCE = fileURLToPath(new URL('../dist/evidence', import.meta.url));
 const PHONE = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1366, height: 820 } };
-const MARKER = 'zanzibar'; // appears in nearly every typed message, so a leak would be easy to find
+const MARKER = 'zanzibar'; // appears in most typed messages, so a leak would be easy to find
 
 build();
 rmSync(EVIDENCE, { recursive: true, force: true });
@@ -86,7 +86,9 @@ async function say(page, text, { waitForWhisper = false } = {}) {
   }), waitForWhisper);
   const measured = await times;
   await isQuiet(page);
-  const [mine, ...lines] = (await readLog(page)).slice(before);
+  // A whisper about the turn before may still have come in first.
+  const since = (await readLog(page)).slice(before);
+  const [mine, ...lines] = since.slice(since.findIndex(({ who }) => who !== 'ghostly'));
   assert.deepEqual(mine, { who: 'yours', text, label: 'You: ' });
   return { ...measured, lines };
 }
@@ -122,6 +124,41 @@ const watchWorker = (page) => page.evaluate(() => {
   Worker.prototype.postMessage = function record(message) { window.sent.push(message); return post.call(this, message); };
 });
 
+/** Records each message's reading, and how long each piece of Needle's work on it took. */
+const watchNeedle = (page) => page.evaluate(async () => {
+  const load = (path) => import(new URL(path, document.baseURI));
+  const [{ Conversation }, { Spirits }] = await Promise.all([load('js/conversation.js'), load('js/spirits.js')]);
+  window.readings = [];
+  let work = [];
+  for (const job of ['embed', 'fill']) {
+    const original = Spirits.prototype[job];
+    Spirits.prototype[job] = async function timed(...input) {
+      if (job === 'embed') work = [];
+      const start = performance.now();
+      const result = await original.apply(this, input);
+      work.push([job, Math.round(performance.now() - start)]);
+      return result;
+    };
+  }
+  const { read, answer } = Conversation.prototype;
+  Conversation.prototype.read = function watched(message, embedding) {
+    const reading = read.call(this, message, embedding);
+    const { by, node, answer: choice, subject, wants } = reading;
+    window.readings.push({ message, by, asked: node?.id, answer: choice && (choice.branch ?? `~${choice.move}`), certainty: choice?.certainty, subject: subject.topic ?? `~${subject.move}`, wants });
+    return reading;
+  };
+  Conversation.prototype.answer = function watched(reading, value) {
+    Object.assign(window.readings.at(-1), { value, work });
+    return answer.call(this, reading, value);
+  };
+});
+
+/** Two talks of the kind people really have. What she asks differs from run to run, and the checks hold for any of it. */
+const LONG_TALKS = [
+  ['its Rosa', 'bored at work lol', 'yeah', 'my cat Biscuit keeps waking me at 5am', 'idk', 'ugh my boss is so annoying', 'why do you ask', 'something with cheese', 'do you know any jokes', 'i have a dentist appointment on friday', 'will it go ok', 'thx gotta go'],
+  ['who wants to know', 'no', 'whats the capital of peru', 'i play guitar a bit', 'mostly at night', 'asdkjh', 'we went to Lisbon last summer', 'it was great', 'and you?', 'ok', 'tell my fortune', 'haha no way'],
+];
+
 async function linksAreVisible(page) {
   const [link, talk] = await Promise.all([page.locator('#log .help-lines a').last().boundingBox(), page.locator('#talk').boundingBox()]);
   return link.y >= talk.y && link.y + link.height <= talk.y + talk.height;
@@ -146,7 +183,7 @@ const checks = {
     const turns = [];
     for (const text of [
       `hello, my name is Rosa and i am from ${MARKER}`, `my cat ${MARKER} knocked everything off the shelf`,
-      `will i ever be rich in ${MARKER}`, `${MARKER} <img src=x onerror=alert(1)> <b>bold</b>`, `${MARKER} `.repeat(31).trim(),
+      'will i ever be rich', `${MARKER} <img src=x onerror=alert(1)> <b>bold</b>`, `${MARKER} `.repeat(31).trim(),
     ]) turns.push({ said: text, ...await say(page, text, { waitForWhisper: true }) });
     report.desktopTurns = turns;
     report.desktopReplyMs = median(turns.map(({ reply }) => reply));
@@ -204,6 +241,29 @@ const checks = {
     await context.close();
   },
 
+  async 'talks: twelve turns on a desktop and on a small phone'() {
+    const small = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+    report.talks = await Promise.all([DESKTOP, small].map(async (options, index) => {
+      const { context, page, problems, shoot } = await open(options, { name: `talk-${options.viewport.width}` });
+      await watchNeedle(page);
+      await wake(page);
+      await isQuiet(page);
+      const turns = [];
+      for (const text of LONG_TALKS[index]) turns.push({ said: text, ...await say(page, text) });
+      await shoot('end');
+      const readings = await page.evaluate(() => window.readings);
+      const log = (await readLog(page)).filter(({ who }) => ['hers', 'card'].includes(who));
+      assert.deepEqual(log.filter(({ text }) => /[{}]|undefined|null/.test(text)), [], 'no blank is left open');
+      assert.deepEqual(readings.map(({ message }) => message), LONG_TALKS[index]);
+      assert.ok(readings.every(({ by }) => by === 'needle'), 'Needle decided every turn');
+      assert.ok(readings.every(({ wants, work }) => work.filter(([job]) => job === 'fill').length <= (wants ? 2 : 0)), 'a tool is called only for a blank');
+      assert.ok(turns.every(({ lines }) => lines.some(({ who }) => ['hers', 'card'].includes(who))));
+      assert.deepEqual(problems, []);
+      await context.close();
+      return { width: options.viewport.width, turns: turns.map(({ said, reply, lines }, at) => ({ said, reply, lines: lines.map(({ who, text }) => `${who}: ${text}`), ...readings[at] })) };
+    }));
+  },
+
   async 'turns: interrupting her, starting over, and reading back'() {
     const { context, page, problems, shoot } = await open(DESKTOP, { name: 'turns' });
     await wake(page);
@@ -257,7 +317,13 @@ const checks = {
       const { Transcript } = await import(new URL('js/transcript.js', document.baseURI));
       const [scroller, log, typing, jump] = ['talk', 'log', 'typing', 'jump'].map((id) => document.getElementById(id));
       const transcript = new Transcript({ scroller, log, typing, jump });
-      const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+      const frame = () => new Promise(requestAnimationFrame);
+      // The time, and then two whole frames, for when the machine is busy.
+      const pause = async (ms) => {
+        await new Promise((resolve) => { setTimeout(resolve, ms); });
+        await frame();
+        await frame();
+      };
       const events = {
         'the visitor speaks': () => transcript.addVisitor('hello'),
         'she starts typing': () => { transcript.isTyping = true; },

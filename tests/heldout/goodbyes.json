@@ -1,0 +1,802 @@
+[
+ {
+  "node": "name",
+  "text": "nah not giving my name to a cactus lol, bye",
+  "leaving": true
+ },
+ {
+  "node": "reason",
+  "text": "just passing through, my bus is here. see ya",
+  "leaving": true
+ },
+ {
+  "node": "how-are-you",
+  "text": "good but i have to run, take care!",
+  "leaving": true
+ },
+ {
+  "node": "day-good",
+  "text": "I'd love to tell you but my lunch break is over. Goodbye!",
+  "leaving": true
+ },
+ {
+  "node": "day-bad",
+  "text": "not really. im gonna head off now",
+  "leaving": true
+ },
+ {
+  "node": "believe",
+  "text": "Not really, but this was fun. Have a lovely evening, Madame Needle.",
+  "leaving": true
+ },
+ {
+  "node": "expected",
+  "text": "yes honestly. anyway gotta go",
+  "leaving": true
+ },
+ {
+  "node": "plants",
+  "text": "two ferns, and they need watering so I'd better be off. Bye bye",
+  "leaving": true
+ },
+ {
+  "node": "heckler",
+  "text": "its you. im out",
+  "leaving": true
+ },
+ {
+  "node": "your-joke",
+  "text": "no jokes left in me, i'm heading home. night!",
+  "leaving": true
+ },
+ {
+  "node": "what-happened",
+  "text": "long story and my train's pulling in. cheerio",
+  "leaving": true
+ },
+ {
+  "node": "biggest",
+  "text": "work, and I have to get back to it now. thanks for the chat",
+  "leaving": true
+ },
+ {
+  "node": "can-wait",
+  "text": "no it wouldn't, so I'll go to bed. Goodnight Needle",
+  "leaving": true
+ },
+ {
+  "node": "curse",
+  "text": "no curses today thanks. I'm going to go now",
+  "leaving": true
+ },
+ {
+  "node": "last-ate",
+  "text": "toast. ok dinner's ready for real now so gtg",
+  "leaving": true
+ },
+ {
+  "node": "sweet-salty",
+  "text": "salty. right thats me done, laters",
+  "leaving": true
+ },
+ {
+  "node": "sun-rain",
+  "text": "Rain. And it's stopped, so I'm going to make a dash for it. Farewell!",
+  "leaving": true
+ },
+ {
+  "node": "where",
+  "text": "manchester. got to shoot, my mates are waiting",
+  "leaving": true
+ },
+ {
+  "node": "do-they-know",
+  "text": "no and i'm not talking about this anymore, bye",
+  "leaving": true
+ },
+ {
+  "node": "they-said",
+  "text": "they're calling me right now actually, have to go!!",
+  "leaving": true
+ },
+ {
+  "node": "one-step",
+  "text": "I could email him. I'll go do that now, thank you, goodbye",
+  "leaving": true
+ },
+ {
+  "node": "gut",
+  "text": "it says im starving. off to get food, cya",
+  "leaving": true
+ },
+ {
+  "node": "rich-first",
+  "text": "a boat. okay closing the tab now, it's been a pleasure",
+  "leaving": true
+ },
+ {
+  "node": "pet-bed",
+  "text": "the cat, and she's yelling at me to come up. nighty night",
+  "leaving": true
+ },
+ {
+  "node": "job",
+  "text": "spreadsheets, and my boss just walked in. bye!!",
+  "leaving": true
+ },
+ {
+  "node": "villain",
+  "text": "the one who's just called me into a meeting. gotta dash",
+  "leaving": true
+ },
+ {
+  "node": "subject",
+  "text": "chemistry. exam starts in 10 mins so im off, wish me luck",
+  "leaving": true
+ },
+ {
+  "node": "cram",
+  "text": "night before lol which is tonight so i need to stop talking to you and study. byeee",
+  "leaving": true
+ },
+ {
+  "node": "listening",
+  "text": "mostly podcasts. Anyway, I'll leave you to it. Take care of yourself",
+  "leaving": true
+ },
+ {
+  "node": "rewatch",
+  "text": "Shrek. My ride's outside so I'm leaving, tell the mouse I said bye",
+  "leaving": true
+ },
+ {
+  "node": "playing",
+  "text": "nothing atm. brb never lol peace out",
+  "leaving": true
+ },
+ {
+  "node": "dream",
+  "text": "cant remember. going to go have another one now, gnight",
+  "leaving": true
+ },
+ {
+  "node": "owl",
+  "text": "morning person, which is why im off to bed. sleep well cactus",
+  "leaving": true
+ },
+ {
+  "node": "up-late",
+  "text": "you do! enough, I'm logging off",
+  "leaving": true
+ },
+ {
+  "node": "water",
+  "text": "No, and my kettle just boiled. I'm going to go, thanks for everything",
+  "leaving": true
+ },
+ {
+  "node": "anywhere",
+  "text": "home. which is where i'm going now. ciao",
+  "leaving": true
+ },
+ {
+  "node": "gary",
+  "text": "no thanks, no time for gary. ive got to pick up the kids, bye",
+  "leaving": true
+ },
+ {
+  "node": "lightning",
+  "text": "Maybe next time. I really must be going.",
+  "leaving": true
+ },
+ {
+  "node": "offer-card",
+  "text": "no need, i'm done here. thanks tho",
+  "leaving": true
+ },
+ {
+  "node": "clipboard",
+  "text": "probably. good luck with that, im off",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "bye",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "ok im done, see u",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "Thank you Madame Needle, this was delightful. Goodbye.",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "gtg",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "right, I'm off",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "gonna bounce, later spiky",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "well this has been fun but I need to get some sleep. Good night!",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "goodby madam neddle",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "My phone's on 1% so this is it from me. Bye!",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "thats enough fortune telling for one day. closing this now",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "ttyl",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "I have a meeting in two minutes, so I must leave you here. All the best.",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "adios amiga",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "this is boring im leaving",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "Thanks for the card. I'll be on my way now",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "k bye",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "I'll come back tomorrow and tell you how it went. Until then!",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "mum says i have to get off the computer now",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "So long, Needle, and thanks for the laughs",
+  "leaving": true
+ },
+ {
+  "node": null,
+  "text": "lovely talking to you, im heading out now x",
+  "leaving": true
+ },
+ {
+  "node": "name",
+  "text": "Priya",
+  "leaving": false
+ },
+ {
+  "node": "name",
+  "text": "I'm Tom, nice to meet you",
+  "leaving": false
+ },
+ {
+  "node": "name",
+  "text": "what do they call YOU",
+  "leaving": false
+ },
+ {
+  "node": "name-later",
+  "text": "oh sorry! it's Beth",
+  "leaving": false
+ },
+ {
+  "node": "reason",
+  "text": "my friend sent me the link",
+  "leaving": false
+ },
+ {
+  "node": "reason",
+  "text": "bored at work tbh",
+  "leaving": false
+ },
+ {
+  "node": "reason",
+  "text": "first time here, just having a look around",
+  "leaving": false
+ },
+ {
+  "node": "how-are-you",
+  "text": "good thanks, and you?",
+  "leaving": false
+ },
+ {
+  "node": "how-are-you",
+  "text": "a tuesday for sure",
+  "leaving": false
+ },
+ {
+  "node": "how-are-you",
+  "text": "not bad, bit tired. yourself?",
+  "leaving": false
+ },
+ {
+  "node": "day-good",
+  "text": "i finally got the job offer!",
+  "leaving": false
+ },
+ {
+  "node": "day-bad",
+  "text": "missed my train and then it rained",
+  "leaving": false
+ },
+ {
+  "node": "believe",
+  "text": "a little bit, yeah",
+  "leaving": false
+ },
+ {
+  "node": "believe",
+  "text": "no offence but not at all",
+  "leaving": false
+ },
+ {
+  "node": "expected",
+  "text": "I was expecting a robot, honestly",
+  "leaving": false
+ },
+ {
+  "node": "plants",
+  "text": "one very old spider plant",
+  "leaving": false
+ },
+ {
+  "node": "plant-name",
+  "text": "yes, Gerald",
+  "leaving": false
+ },
+ {
+  "node": "heckler",
+  "text": "sorry, long day. it's not you",
+  "leaving": false
+ },
+ {
+  "node": "flatterer",
+  "text": "haha only to you",
+  "leaving": false
+ },
+ {
+  "node": "knock",
+  "text": "who's there?",
+  "leaving": false
+ },
+ {
+  "node": "your-joke",
+  "text": "why did the chicken cross the road",
+  "leaving": false
+ },
+ {
+  "node": "what-happened",
+  "text": "my landlord put the rent up again",
+  "leaving": false
+ },
+ {
+  "node": "somebody-to-tell",
+  "text": "my sister, she's a good listener",
+  "leaving": false
+ },
+ {
+  "node": "biggest",
+  "text": "I'm moving house in three weeks",
+  "leaving": false
+ },
+ {
+  "node": "event-fear",
+  "text": "the bit where I have to speak in front of everyone",
+  "leaving": false
+ },
+ {
+  "node": "can-wait",
+  "text": "probably not, its due at 9am",
+  "leaving": false
+ },
+ {
+  "node": "who-did-it",
+  "text": "Kevin",
+  "leaving": false
+ },
+ {
+  "node": "last-ate",
+  "text": "a cheese sandwich about an hour ago",
+  "leaving": false
+ },
+ {
+  "node": "who-cooked",
+  "text": "me, unfortunately",
+  "leaving": false
+ },
+ {
+  "node": "sweet-salty",
+  "text": "salty every time",
+  "leaving": false
+ },
+ {
+  "node": "sun-rain",
+  "text": "rain, as long as i'm indoors",
+  "leaving": false
+ },
+ {
+  "node": "where",
+  "text": "glasgow, where else",
+  "leaving": false
+ },
+ {
+  "node": "particular",
+  "text": "there's a guy at my gym",
+  "leaving": false
+ },
+ {
+  "node": "what-stops",
+  "text": "I'm shy and he's always got headphones in",
+  "leaving": false
+ },
+ {
+  "node": "love-first",
+  "text": "their laugh",
+  "leaving": false
+ },
+ {
+  "node": "hoping",
+  "text": "that it'd say yes, obviously",
+  "leaving": false
+ },
+ {
+  "node": "want-to-know",
+  "text": "hmm no, that would spoil it",
+  "leaving": false
+ },
+ {
+  "node": "whose-advice",
+  "text": "my mum, no question",
+  "leaving": false
+ },
+ {
+  "node": "rich-first",
+  "text": "a private island with a slide",
+  "leaving": false
+ },
+ {
+  "node": "saver",
+  "text": "spender, badly",
+  "leaving": false
+ },
+ {
+  "node": "pet-name",
+  "text": "Biscuit",
+  "leaving": false
+ },
+ {
+  "node": "pet-crime",
+  "text": "ate a whole birthday cake, candles too",
+  "leaving": false
+ },
+ {
+  "node": "job",
+  "text": "I'm a nurse, mostly nights",
+  "leaving": false
+ },
+ {
+  "node": "like-work",
+  "text": "blink",
+  "leaving": false
+ },
+ {
+  "node": "language",
+  "text": "python",
+  "leaving": false
+ },
+ {
+  "node": "instrument",
+  "text": "i used to play the clarinet",
+  "leaving": false
+ },
+ {
+  "node": "watch-with",
+  "text": "my flatmate has seen it at least ten times by now",
+  "leaving": false
+ },
+ {
+  "node": "loser",
+  "text": "absolutely not, ive flipped a board",
+  "leaving": false
+ },
+ {
+  "node": "water",
+  "text": "two glasses, are you proud of me?",
+  "leaving": false
+ },
+ {
+  "node": "proper-rest",
+  "text": "sunday, I lay on the sofa for four hours",
+  "leaving": false
+ },
+ {
+  "node": "sea-mountains",
+  "text": "sea. no wait, mountains",
+  "leaving": false
+ },
+ {
+  "node": "travel-with",
+  "text": "my best friend, she brings snacks",
+  "leaving": false
+ },
+ {
+  "node": "family-size",
+  "text": "huge, i have 14 cousins",
+  "leaving": false
+ },
+ {
+  "node": "reasons",
+  "text": "Sometimes. Do you?",
+  "leaving": false
+ },
+ {
+  "node": "cat-dog",
+  "text": "dogs, sorry",
+  "leaving": false
+ },
+ {
+  "node": "offer-card",
+  "text": "yes please!",
+  "leaving": false
+ },
+ {
+  "node": "high-score",
+  "text": "ooh go on, who?",
+  "leaving": false
+ },
+ {
+  "node": "day-bad",
+  "text": "my boss left the company without saying goodbye to anyone",
+  "leaving": false
+ },
+ {
+  "node": "they-said",
+  "text": "she just said \"bye\" and hung up on me, can you believe it",
+  "leaving": false
+ },
+ {
+  "node": "up-late",
+  "text": "I can never get to sleep, my brain won't leave me alone",
+  "leaving": false
+ },
+ {
+  "node": "owl",
+  "text": "night person, I'm never in bed before 2",
+  "leaving": false
+ },
+ {
+  "node": "anywhere",
+  "text": "I'd leave for Lisbon and never come back",
+  "leaving": false
+ },
+ {
+  "node": "packing",
+  "text": "my toothbrush. i leave on thursday",
+  "leaving": false
+ },
+ {
+  "node": "rewatch",
+  "text": "The Long Goodbye, about nine times",
+  "leaving": false
+ },
+ {
+  "node": "sing",
+  "text": "yes, mostly Goodbye Yellow Brick Road in the shower",
+  "leaving": false
+ },
+ {
+  "node": "dream",
+  "text": "i was running for a bus and it kept leaving without me",
+  "leaving": false
+ },
+ {
+  "node": "dream-again",
+  "text": "yes, nearly every night this month",
+  "leaving": false
+ },
+ {
+  "node": "outside",
+  "text": "yes but im not going out in that, its pouring",
+  "leaving": false
+ },
+ {
+  "node": "gary",
+  "text": "go on then, tell me about Gary",
+  "leaving": false
+ },
+ {
+  "node": "lightning",
+  "text": "yes, i've got all night",
+  "leaving": false
+ },
+ {
+  "node": "villain-crime",
+  "text": "he leaves at 3 every day and we finish his work",
+  "leaving": false
+ },
+ {
+  "node": "week-best",
+  "text": "went to a gig with my brother on friday night",
+  "leaving": false
+ },
+ {
+  "node": "family-call",
+  "text": "they turn up and then they never leave",
+  "leaving": false
+ },
+ {
+  "node": "back-event-1",
+  "text": "not really, it's going to be a long night of revision tomorrow",
+  "leaving": false
+ },
+ {
+  "node": "back-name-1",
+  "text": "I'm fine standing, I'm not going anywhere",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "hello",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "hi there, how does this work?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "thank you, that's really kind",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "will i find love this year",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "lol you're funny",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "what time is it in there",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "i just finished work and i'm on the sofa",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "are you a real cactus?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "good and you",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "I've never tried one of these before",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "what's in my future then",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "ok",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "i slept really badly last night",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "cool, tell me more",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "we got back from Spain yesterday, it was gorgeous",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "should i quit my job",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "Good evening Madame Needle",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "when should I leave for the airport if my flight is at 6 tomorrow evening?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "how do i say goodbye to my coworkers on my last day next month?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "don't go quiet on me, I want another fortune",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "will my brother ever move out",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "does the arcade close at night?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "how does the story end, do i get the girl?",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "my friends have all gone home but i'm staying, ask me something",
+  "leaving": false
+ },
+ {
+  "node": null,
+  "text": "do people ever leave without saying goodbye to you?",
+  "leaving": false
+ }
+]
