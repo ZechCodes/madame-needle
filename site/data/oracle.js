@@ -4,6 +4,9 @@
 //   title      the name printed on its fortune cards
 //   examples   things a visitor might type; the model compares messages with these
 //   replies    what she says back in conversation
+//   cold       what she says when it may only be about this. Two or three lines that touch on the
+//              subject and are true enough whatever was meant. Subjects that call for a kind word
+//              have none, and get their usual replies.
 //   fortunes   what a card says when the visitor asks what will happen. Topics without any
 //              borrow the ones from "future", which always prints a card.
 //   followups  what she answers to "why?", "really?" and "tell me more" while on this topic
@@ -38,6 +41,10 @@ export const TOPICS = [
       'Hello, {name}. I was just telling the spirits about you. All good. Mostly good.',
       'Hello again, {name}. I had not moved. You noticed.',
     ],
+    cold: [
+      'I had a feeling somebody was about to walk in. I have it all day, and now and then I am right.',
+      'You have only just come in, or you have been standing there a while. The glass makes it hard to say.',
+    ],
     followups: [
       'A greeting has no deeper meaning, darling. You said hello. I am in a box.',
       'More? That was the hello. There is no more of it. We must move on to conversation.',
@@ -61,6 +68,10 @@ export const TOPICS = [
       'My left arm is new. It came in over the summer. I have been dying for somebody to notice.',
       'Oh, you know. A little dry. I say that every day and it is always true.',
       'Better than {person}, if the ball is to be believed.',
+    ],
+    cold: [
+      'Somewhere between fine and a long story. That is where most people keep it.',
+      'There is how a person is, and how a person says they are. I look after the gap.',
     ],
     followups: [
       'You want details? I photosynthesized. Then it was evening. A full life.',
@@ -108,6 +119,10 @@ export const TOPICS = [
       'You are very welcome. That makes two this year.',
       'You are welcome, {name}. Tell your friends. Tell them I have had work done.',
     ],
+    cold: [
+      'I will take that as kindly meant. Most things are, if you squint.',
+      'You are more polite than this carpet deserves.',
+    ],
     followups: [
       'I said you are welcome. If we keep going, one of us will have to send a card.',
       'There is no catch. There is a small service fee, paid in dread, later.',
@@ -133,6 +148,10 @@ export const TOPICS = [
       'I was an ordinary cactus until lightning struck the arcade. Then I was an ordinary cactus with opinions.',
       'Me? {name}, you walked up to a cabinet with my name on it in light bulbs.',
     ],
+    cold: [
+      'There is more to me than it says on the sign, and more to you than you have said. We are even.',
+      'You want to know what is behind the curtain. So do I, darling. I cannot turn round.',
+    ],
     followups: [
       'My past is a mystery, mostly because nobody watered the person who knew it.',
       'I run on thirty-five megabytes and spite. That is the whole secret.',
@@ -156,6 +175,10 @@ export const TOPICS = [
       'Every spine on my body was a leaf that decided to have boundaries.',
       'You may look at the spines. You may not touch the spines. A boy named Kyle can tell you why.',
       'I am told {thing} is what you love. I love being repotted slowly by candlelight. To each their own.',
+    ],
+    cold: [
+      'That is how it is with green things. Slow, quiet, and they notice everything.',
+      'My roots twitched when you said that. They only do it for things with a story.',
     ],
     followups: [
       'Overwatering, darling. It is always overwatering. That goes for plants and for texting.',
@@ -182,6 +205,10 @@ export const TOPICS = [
       'Rude! And with that aura! Bold.',
       'Even {person} has heard better from you, and {person} was not listening.',
     ],
+    cold: [
+      'That had a point on it somewhere. I respect a point.',
+      'I have been called many things through this glass. Some of them were even meant for me.',
+    ],
     followups: [
       'You insulted a houseplant and then asked a follow-up question. Sit with that.',
       'I forgive you. It is not in the cards, but the cards are run by me.',
@@ -207,6 +234,10 @@ export const TOPICS = [
       'You have excellent taste and, I suspect, very low standards. We will get along.',
       'You are my favorite visitor, {name}. I have said that to others, but in your case the ball did not cough.',
     ],
+    cold: [
+      'I shall take the nice half of that and keep it in my shawl.',
+      'That was either a compliment or a draft. I have turned toward it, to be safe.',
+    ],
     followups: [
       'I am simply repeating what you said, but slower, because I enjoyed it.',
       'Why am I wonderful? Good drainage.',
@@ -228,6 +259,10 @@ export const TOPICS = [
       'I went on a date with a balloon once. That is the joke. That is also the police report.',
       'Why did the skeleton visit me twice? He had no body to go with the first time.',
       'How many ghosts does it take to change a light bulb? None. They like it. Why is it dark in here? That is why.',
+    ],
+    cold: [
+      'There is a joke in that. There is also something true in it, hiding behind the joke.',
+      'I laughed a little early, to be safe.',
     ],
     followups: [
       'If I explain it, it dies, and then it haunts us, and we are over capacity.',
@@ -341,6 +376,10 @@ export const TOPICS = [
       'The stars say soup. The stars always say soup. The stars are cold.',
       'You will open the fridge, close it, and open it again expecting change. This is also how people vote.',
     ],
+    cold: [
+      'It is never only about the food, is it? It is about who had the last of it.',
+      'That has stayed with you longer than a mouthful should.',
+    ],
     followups: [
       'Because your stomach has been speaking to me directly and it does not use its indoor voice.',
       'Add garlic. I cannot see the dish, the kitchen or the future. Add garlic.',
@@ -370,6 +409,10 @@ export const TOPICS = [
       'It will rain on you specifically. Bring a hat you dislike.',
       'The bones say storm. They are not my bones. I found them behind the pinball.',
       'I see a cloud above {place} in the shape of a man apologizing.',
+    ],
+    cold: [
+      'The weather out there is one thing. You have brought a little of your own in with you.',
+      'Skies change their minds. So do people, but they are slower to admit it.',
     ],
     followups: [
       'The sky does not explain itself and frankly I have started copying that.',
@@ -402,6 +445,10 @@ export const TOPICS = [
       'They like you. Or they like somebody standing just behind you. Turn around slowly.',
       'Send the message. Then put the phone in a drawer. Then put the drawer in the sea.',
       'Take them to {place}. If it survives {place}, it is love or a hostage situation.',
+    ],
+    cold: [
+      'One half of you is sensible about that, and the other half is holding a balloon.',
+      'There is a bit of that you have not said out loud yet. I heard it anyway. The glass is thin.',
     ],
     followups: [
       'Because the heart wants what it wants, and the heart, darling, is a muscle with no education.',
@@ -454,6 +501,10 @@ export const TOPICS = [
       'The spirits voted. Three yes, two no, and one who thinks he is still on a ship.',
       'Ask yourself what {person} would do. Now do the other thing.',
     ],
+    cold: [
+      'You already lean one way. You came to see whether I would lean with you.',
+      'Half of you has its coat on for that. The other half is looking for the keys.',
+    ],
     followups: [
       'Because both roads go to the same gas station. One has nicer trees.',
       'Sleep on it. If it is still a good idea after breakfast, it was never the problem.',
@@ -483,6 +534,10 @@ export const TOPICS = [
       'Wealth is coming. It is on foot. It has stopped to look at a duck.',
       'You will find money in an old coat. It will be your own. You will celebrate anyway.',
       'I see a fortune! It is this card. It is non-refundable.',
+    ],
+    cold: [
+      'It is never about the number. It is about what the number would let you stop thinking about.',
+      'That is coins on the top, and something else underneath. It usually is, with coins.',
     ],
     followups: [
       'Money is an illusion, like the claw machine. I have watched that claw for years. It does not close.',
@@ -514,6 +569,10 @@ export const TOPICS = [
       'I see {pet} in a small crown. One does not ask questions, of royalty.',
       'You will step on something wet, in socks. It will look at you as if you had done it.',
       'A box arrives. The gift inside is ignored. The box is adored until Thursday.',
+    ],
+    cold: [
+      'Animals know more about us than I do, and they are less discreet.',
+      'There is a small kingdom in that sentence, and you are not the one with the crown.',
     ],
     followups: [
       'Because it is an animal in your house that pays nothing and fears nothing. It is winning.',
@@ -548,6 +607,10 @@ export const TOPICS = [
       'Beware {person}. Beware especially {person} holding a cake.',
       'I see a long table. I see you at the end of it. I see a biscuit, and it is yours.',
     ],
+    cold: [
+      'There is what they call it, and then there is what you actually do all day. I can see both.',
+      'Some days you would trade it for a box like mine. Some days you would not. I never know which I am getting.',
+    ],
     followups: [
       'Because somebody drew a chart, and the chart got a budget, and the budget got a boss.',
       'Do the work, take the money, water something at home. That is the entire wheel of fortune.',
@@ -575,6 +638,10 @@ export const TOPICS = [
       'You will study the wrong chapter with great passion, and it will come up in a quiz nine years from now.',
       'I see a diploma. I see a frame. I see it in a cupboard behind a fondue set.',
       'You will pass. You will not know how. Neither will they.',
+    ],
+    cold: [
+      'You know more about that than you feel you do. It is in there. It is behind a song.',
+      'Half of it goes in, and half of it looks out of the window. I would keep both halves.',
     ],
     followups: [
       'Because knowledge is power, and they are charging you for the electricity.',
@@ -606,6 +673,10 @@ export const TOPICS = [
       'It will work on your machine. So your machine will be shipped. The spirits call this Docker.',
       'It will run the first time. You will not trust it, and you will be right.',
     ],
+    cold: [
+      'It is doing exactly what it was told. The question is always who told it.',
+      'There is one small thing in there you have not looked at, because you were sure of it.',
+    ],
     followups: [
       'Because the computer did what you said. This is the oldest curse in the book.',
       'Turn it off and on again. That is what happened to me and look how I turned out.',
@@ -630,6 +701,10 @@ export const TOPICS = [
       'We have a jukebox. It plays one song and it is not sorry.',
       'You mentioned {thing} before. The ghost in the jukebox pricked up his ears. He will not stop bringing it up now.',
     ],
+    cold: [
+      'You hear something in that which other people miss. You have given up explaining it.',
+      'There is a song that goes with that. It is in your head now. You are welcome.',
+    ],
     followups: [
       'Because music is feelings with a counter on it. One, two, three, regret.',
       'I would sing it for you, but last time a window left on its own.',
@@ -653,6 +728,10 @@ export const TOPICS = [
       'I love a story. I only ever get the middles, people walk off, so do tell me endings.',
       'They once asked me to be in a western. As set dressing! I had notes.',
       'Forty minutes choosing, and then the one you have already seen. Do not look at me like that. Everybody does it.',
+    ],
+    cold: [
+      'It was not only the story, was it? It was when you saw it.',
+      'You have an opinion about that which you save for the right people. I am honored.',
     ],
     followups: [
       'I will not spoil it. It ends, though. They all end. Except the franchise ones.',
@@ -680,6 +759,10 @@ export const TOPICS = [
       'You will dream of teeth. Everybody dreams of teeth. The teeth are not dreaming of you.',
       'Tonight you will sleep like a log. Tomorrow you will feel like one.',
       'You will wake a minute before the alarm, furious, and quite rested.',
+    ],
+    cold: [
+      'Your head keeps its own hours. It does not always tell you about them.',
+      'The night has its own ideas about that. By breakfast it denies everything.',
     ],
     followups: [
       'A dream is your brain cleaning out its handbag. Do not ask what the lizard was for.',
@@ -739,6 +822,10 @@ export const TOPICS = [
       'I see victory! It is for the other team. Still, what a color on them.',
       'You will win on a turn you were not paying attention to, and call it strategy.',
     ],
+    cold: [
+      'You play the way you do most things. I will let you decide whether that was a compliment.',
+      'It is not about winning. It is a little about winning.',
+    ],
     followups: [
       'Because the rules were written by somebody who owned the dice.',
       'Practice. Or unplug the other controller. The spirits accept either path.',
@@ -768,6 +855,10 @@ export const TOPICS = [
       'You will go very far to stand in a line with people from your own town.',
       'I see {place}. I see you there with the wrong shoes and the right face.',
       'You will be lost for an hour, and it will be the only part you tell anyone about.',
+    ],
+    cold: [
+      'Part of you is already there. The rest is looking for the charger.',
+      'It is never quite the place, is it? It is who you are when you get there.',
     ],
     followups: [
       'Because the horizon is a liar with excellent lighting.',
@@ -800,6 +891,10 @@ export const TOPICS = [
       'Mercury is in something. It is stuck. They have called a man.',
       'The stars are crossed tonight. Not with you. With each other. Stay out of it.',
     ],
+    cold: [
+      'There are things you can explain, and then there are the ones you tell at parties.',
+      'The spirits went quiet when you said that. They are listening, or it is their break.',
+    ],
     followups: [
       'They stay because of unfinished business. In this building it is mostly air hockey.',
       'Knock once for yes, twice for no. If it knocks three times, that is just Gary.',
@@ -830,6 +925,10 @@ export const TOPICS = [
       'Somebody at the table will bring up The Incident. It will not be you this time.',
       'You will open your mouth one day and an aunt\'s sentence will come out. It will be correct.',
     ],
+    cold: [
+      'Every family has a version of that, and a second version for visitors.',
+      'You do an impression of one of them, and it is better than they know.',
+    ],
     followups: [
       'Because you can choose your friends, but your nose was decided by committee.',
       'Call them. Set a timer. Say the oven is on fire. I will confirm it if asked.',
@@ -855,6 +954,10 @@ export const TOPICS = [
       'The meaning of life was on the back of a card. They only print one side now. Budget.',
       'Perhaps the point is {thing}. Philosophers have died with worse answers and less joy.',
     ],
+    cold: [
+      'You have turned that one over before. It has gone smooth at the edges.',
+      'That is a large thing wearing a small hat.',
+    ],
     followups: [
       'Why? WHY? Do you know how much a second question costs in this economy?',
       'Nobody knows, darling. The ones who say they know have a gift shop.',
@@ -879,6 +982,10 @@ export const TOPICS = [
       'Boredom is the soil in which terrible hobbies grow. I see a ukulele.',
       'Rearrange one shelf. By tonight you will be a new person with a bad back.',
       'Tell {person} you have "news". Then do not have news. That is an afternoon.',
+    ],
+    cold: [
+      'Part of you is bored, and part of you is about to have an idea. I would stand near the second part.',
+      'There is something you keep meaning to do instead. I will not say what. You know what.',
     ],
     followups: [
       'Because you finished the internet. It happens. They will make more by Monday.',

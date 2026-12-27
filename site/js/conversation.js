@@ -11,7 +11,7 @@ import { normalise } from './matcher.js';
 import { Memory, hasSlots } from './memory.js';
 import { HEAVY_TOPICS, Prompter } from './prompter.js';
 import { isBrief, isFollowUp, isQuestion, mentionsThem, stillHurts } from './quiet.js';
-import { readAnswer, readChange, readMention, readSubject } from './reader.js';
+import { isHalfGoodbye, readAnswer, readChange, readMention, readSubject } from './reader.js';
 
 // After a crisis message, this many turns stay out of character, and up to this many more while the
 // visitor only says things like "ok" and "no".
@@ -24,6 +24,8 @@ const MOVED_ON = { saying: 0.4, asking: 0.3, thanking: 0.3 };
 // Shortly after a loss or abuse, these still count as talking about it.
 const CLOSE_TO_HOME = new Set(['sad', 'stress', 'angry', 'family', 'pets', 'love', 'health', 'ghosts', 'meaning', 'sleep', 'howareyou', 'greeting', 'thanks', 'goodbye', 'confused', 'compliment', 'insult']);
 const MOVES_ON = new Set(['fortune', 'trivia', 'good_news']);
+// She does these however faintly she hears them. A card, a kind word or a name is never far off.
+const ALWAYS_DONE = new Set(['fortune', 'another', 'recall', 'bad_news']);
 
 // What a fact is about, when she has nothing better to go on.
 const TOPIC_OF_FACT = { pet: 'pets', job: 'work', place: 'travel', event: 'stress', person: null, name: null, thing: null };
@@ -51,8 +53,10 @@ export class Conversation {
   #lastWasCard = false;
   /** She left the last word to the visitor, so a scrap of a message carries on from there. */
   #isListening = false;
-  /** She could not place the last message. Twice in a row would be tiresome. */
+  /** She has just asked them to say it again. Twice in a row would be tiresome. */
   #wasLost = false;
+  /** Her last line would have fitted anything. Twice in a row would be evasive. */
+  #wasVague = false;
   /** How many very short messages have come in a row. */
   #shortMessages = 0;
   #quietTurns = 0;
@@ -192,9 +196,13 @@ export class Conversation {
     const situation = { ...reading, isSilent, value, learned: value ? this.#learn(reading.wants, value) : [] };
     const wasListening = this.#isListening;
     const wasLost = this.#wasLost;
+    // No cold reading for somebody who has mentioned a loss, abuse or a crisis.
+    const canBeVague = !isSilent && !this.#prompter.isTender && !this.#wasVague;
     this.#isListening = false;
     this.#wasLost = false;
-    const turn = this.#answerAtNode(situation, wasLost) ?? this.#answerMessage({ ...situation, wasListening });
+    this.#wasVague = false;
+    const known = { ...situation, canBeVague };
+    const turn = this.#answerAtNode(known, wasLost) ?? this.#answerMessage({ ...known, wasListening });
     return { ...turn, canWhisper: turn.topic !== 'goodbye' && !isSilent && reading.words >= 3 };
   }
 
@@ -227,7 +235,7 @@ export class Conversation {
     this.#isPlain = hard.isPlain;
     if (!hard.isPlain) return null;
     this.#silentTurns -= 1;
-    const topic = subject.move === 'bye' && subject.certainty !== 'none' ? 'goodbye' : subject.topic;
+    const topic = subject.move === 'bye' && subject.certainty === 'clear' ? 'goodbye' : subject.topic;
     const gentle = subject.score >= MOVED_ON.thanking && !isFollowUp(message) && this.#data.GENTLY[topic];
     if (gentle) return this.#plainly(gentle);
     const { followups, listening, asked = followups } = this.#data.HARD_SUBJECTS[this.#hardSubject];
@@ -254,6 +262,7 @@ export class Conversation {
     if (value && (node.learns || answer.certainty === 'none') && situation.wants === this.#told(node)?.fills) return this.#take(this.#told(node), situation);
     // No answer, but it told her something.
     if (answer.certainty === 'none' && learned.length > 0) return this.#leaveNode(situation);
+    if (isHalfGoodbye(answer)) return this.#answerHalfGoodbye(situation);
     if (answer.certainty === 'none') return this.#admitLost(situation, wasLost);
     const isGreeting = (answer.move === 'away' || (words <= 2 && !value)) && subject.certainty !== 'none' && subject.topic === 'greeting';
     if (node.again && !this.#hasAskedAgain && (isGreeting || ['laugh', 'nod'].includes(answer.move))) {
@@ -263,6 +272,7 @@ export class Conversation {
     // It may have been a name after all, so she does not conclude that there is none.
     const isDoubtful = answer.branch === 'no' && situation.wants && !value && subject.move !== 'no';
     if (isDoubtful && node.again && !this.#hasAskedAgain) return this.#askAgain(node);
+    if (answer.certainty === 'weak' && this.#canHedge(situation)) return this.#hedge(situation);
     if (answer.branch) return this.#take(this.#branch(node, answer.branch), situation);
     return this.#answerMove(situation);
   }
@@ -276,12 +286,49 @@ export class Conversation {
     return this.#react({ node, pool: node.other });
   }
 
-  /** Needle could not choose. She asks once more, and after that lets it go. */
-  #admitLost({ node }, wasLost) {
-    if (wasLost || this.#hasAskedAgain) return this.#react({ node, pool: node.other });
-    this.#wasLost = true;
-    this.#hasAskedAgain = true;
-    return this.#reply(node.topic, [this.#pick(this.#data.ASK_AGAIN)]);
+  /**
+   * Needle could not choose. If the question was about a fact, she asks once more. Otherwise she
+   * says something that fits whatever it was, and the talk goes on.
+   */
+  #admitLost({ node, canBeVague }, wasLost) {
+    if (node.learns && !wasLost && !this.#hasAskedAgain) {
+      this.#wasLost = true;
+      this.#hasAskedAgain = true;
+      return this.#reply(node.topic, [this.#pick(this.#data.ASK_AGAIN)]);
+    }
+    // On a sore subject the question's own lines are the kinder ones.
+    if (!canBeVague || node.learns || HEAVY_TOPICS.has(node.topic)) return this.#react({ node, pool: node.other });
+    return this.#react({ node, text: this.#beVague(this.#data.COLD) });
+  }
+
+  /** Whether a weak answer gets a line that is true of any answer. Some are safe to act on. */
+  #canHedge({ node, answer, value, canBeVague }) {
+    const isSafe = answer.branch ? this.#branch(node, answer.branch).card || value : ALWAYS_DONE.has(answer.move) || (node.offer && ['yes', 'nod', 'more'].includes(answer.move));
+    return canBeVague && !isSafe;
+  }
+
+  /** She goes on to the next question only if every answer leads there. */
+  #hedge({ node, answer }) {
+    const next = new Set(node.branches.map(({ then }) => then).filter(Boolean));
+    const reaction = this.#beVague(node.other);
+    if (!answer.isReturned) return this.#react({ node, text: reaction, then: next.size === 1 ? [...next][0] : null });
+    this.#settleOn(node.topic);
+    this.#wait(null);
+    return this.#reply(node.topic, [reaction, this.#pick(node.mine ?? this.#data.MINE)]);
+  }
+
+  /** Cold reading: a line that sounds true whatever was meant. */
+  #beVague(pool, extra = {}) {
+    this.#wasVague = true;
+    return this.#pickWith(extra, pool);
+  }
+
+  /** They may be going, or not. She does not see them off, and does not hold them up with a question. */
+  #answerHalfGoodbye({ isSilent }) {
+    this.#wait(null);
+    this.#prompter.rest();
+    this.#isListening = true;
+    return this.#reply(this.#topic, [isSilent || this.#prompter.isTender ? this.#pick(this.#data.CONFUSED.statement) : this.#beVague(this.#data.HALF_GOODBYE)]);
   }
 
   #askAgain(node, greeting = '') {
@@ -309,13 +356,15 @@ export class Conversation {
   }
 
   /** Goes down a branch. A line that needs a blank Needle could not fill is never used. */
-  #take(branch, { node, value, learned, words, answer }) {
+  #take(branch, { node, value, learned, words, answer, canBeVague }) {
     const extra = value ? { it: value } : {};
     const isPersonal = (line) => line.includes('{it}') || learned.some((fact) => line.includes(`{${fact}}`));
     const usable = branch.says.filter((line) => this.#memory.fill(line, extra) !== null && (!branch.fills || value || !hasSlots(line)));
     if (usable.length === 0 && node.again && !this.#hasAskedAgain) return this.#askAgain(node);
     if (usable.length === 0) return this.#react({ node, pool: node.other });
-    const text = this.#pickWith(extra, ...(value ? [usable.filter(isPersonal)] : []), usable);
+    // Not sure it was an answer, but they did say this. A fact has lines of its own.
+    const isGuess = value && !node.learns && answer.certainty !== 'clear' && canBeVague && !HEAVY_TOPICS.has(node.topic);
+    const text = isGuess ? this.#beVague(this.#data.DETAIL, extra) : this.#pickWith(extra, ...(value ? [usable.filter(isPersonal)] : []), usable);
     if (value && node.recall && branch.fills) this.#prompter.keep(this.#memory.fill(node.recall, extra));
     if (branch.card) {
       this.#settleOn(node.topic ?? 'future');
@@ -388,15 +437,18 @@ export class Conversation {
   }
 
   #answerMessage(situation) {
-    const { words, subject, learned, isSilent, wasListening } = situation;
+    const { words, subject, learned, isSilent, wasListening, canBeVague } = situation;
     if (words === 0) {
       this.#wait(null);
       return this.#leadOn({ kind: 'small-talk', topic: this.#topic, reaction: this.#pick(this.#data.PICTURE), isStuck: true, isSilent });
     }
     const isNews = learned.length > 0;
     const isScrap = subject.move === 'scrap';
+    if (isHalfGoodbye(subject)) return this.#answerHalfGoodbye(situation);
+    const isFaint = subject.certainty === 'weak' && canBeVague;
+    if (isFaint && subject.move && !isScrap && !ALWAYS_DONE.has(subject.move)) return this.#beConfused(null, situation);
     if (subject.certainty !== 'none' && subject.move && !isScrap) return this.#move(subject.move, situation);
-    if (subject.certainty === 'none' || isScrap) return this.#beConfused(wasListening ? this.#data.WENT_ON : this.#data.CONFUSED.statement, situation);
+    if (subject.certainty === 'none' || isScrap) return this.#beConfused(wasListening ? this.#data.WENT_ON : canBeVague ? null : this.#data.CONFUSED.statement, situation);
 
     this.#topic = subject.topic;
     const found = this.#topicOf(subject.topic);
@@ -407,14 +459,15 @@ export class Conversation {
     const noted = personal.length === 0 ? this.#pickNoted(learned) : null;
     const about = noted ? TOPIC_OF_FACT[learned[0]] ?? found.id : found.id;
     this.#settleOn(about);
-    const turn = this.#leadOn({ topic: about, reaction: noted ?? this.#pick(personal, replies), isPrompted: true, isNews, isSilent });
+    const turn = this.#leadOn({ topic: about, reaction: noted ?? (isFaint && found.cold && personal.length === 0 ? this.#beVague(found.cold) : this.#pick(personal, replies)), isPrompted: true, isNews, isSilent });
     return { ...turn, topic: found.id };
   }
 
+  /** Nothing she can place. Without a pool, she says something that fits whatever it was. */
   #beConfused(pool, { learned, isSilent }) {
     const wasOn = this.#topic;
     this.#topic = TOPIC_OF_FACT[learned[0]] ?? null;
-    const reaction = this.#pickNoted(learned) ?? this.#pick(pool);
+    const reaction = this.#pickNoted(learned) ?? (pool ? this.#pick(pool) : this.#beVague(this.#data.COLD));
     const isCarryingOn = pool === this.#data.WENT_ON;
     if (isCarryingOn) this.#topic ??= wasOn;
     return this.#leadOn({ kind: isCarryingOn ? 'chat' : 'confused', topic: isCarryingOn ? this.#topic : 'confused', reaction, isNews: learned.length > 0, isStuck: true, isSilent });

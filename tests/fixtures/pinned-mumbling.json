@@ -35,7 +35,8 @@
    "topic": "greeting",
    "canWhisper": false,
    "said": [
-    "My good ear is on the other side of the pot. Again, a little plainer?"
+    "You were going to put that differently, and then you did not. I liked the first one too.",
+    "A man with a clipboard keeps coming in and measuring me. Should I be worried?"
    ]
   },
   {
@@ -44,18 +45,18 @@
    "topic": "greeting",
    "canWhisper": true,
    "said": [
-    "No reason at all. Honest. The ball respects that.",
-    "My left arm has just pointed at the exit. Take no notice. It wants to be a sign."
+    "I will watch him. I watch everyone, but I will do it on purpose.",
+    "Sea or mountains? Think. This goes on the form."
    ]
   },
   {
    "message": "well you know how it is",
    "kind": "chat",
-   "topic": "greeting",
+   "topic": "travel",
    "canWhisper": true,
    "said": [
-    "Yes, I am seeing it now. The ball had it in black and white.",
-    "What game are you playing these days? I ask everyone. It is an arcade."
+    "I wondered when that would come up. The ball owes me a nickel.",
+    "If I could send you anywhere tonight, where would you go?"
    ]
   },
   {
@@ -71,10 +72,11 @@
   {
    "message": "flurb wug",
    "kind": "chat",
-   "topic": null,
+   "topic": "money",
    "canWhisper": false,
    "said": [
-    "The ball fogged up halfway through. Say it another way?"
+    "Part of you decided that a while ago. The rest is catching up.",
+    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
    ]
   },
   {
@@ -83,8 +85,8 @@
    "topic": "money",
    "canWhisper": false,
    "said": [
-    "Then shift about a little. I would, but it takes me a season.",
-    "The skee-ball has just lit up on its own. We ignore it. It is the only way it will learn."
+    "Soup. I asked for ridiculous and you did not let me down.",
+    "There is a pigeon in here again. I am not going to mention him to anyone."
    ]
   },
   {
@@ -93,8 +95,8 @@
    "topic": "money",
    "canWhisper": false,
    "said": [
-    "Hm. It gets better the longer you talk.",
-    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
+    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
+    "Are you a saver or a spender?"
    ]
   },
   {
@@ -103,25 +105,27 @@
    "topic": "money",
    "canWhisper": false,
    "said": [
-    "I heard all the words, and then they sat down in the wrong order. Try me again?"
+    "Somebody who knows you well would nod at that. I am nodding. It may be the draft, but I mean it.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
    ]
   },
   {
    "message": "hm why though",
    "kind": "chat",
-   "topic": "money",
+   "topic": "cactus",
    "canWhisper": true,
    "said": [
-    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
+    "Because I am nosy, darling, and I am behind glass. It is the only sport I have."
    ]
   },
   {
    "message": "sort of",
    "kind": "chat",
-   "topic": "money",
+   "topic": "cactus",
    "canWhisper": false,
    "said": [
-    "I would have bought a window. A real one, with weather in it. Yours is good too. Are you a saver or a spender?"
+    "I will pass that along through the roots. News travels slowly there, but it travels.",
+    "Does one of them have a name?"
    ]
   },
   {
@@ -140,17 +144,17 @@
    "canWhisper": true,
    "said": [
     "I will add that to the file. There is a file. It is mostly doodles.",
-    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+    "I had a word with the claw machine about getting you rich. Soup. It says it cannot lift that much, but it is flattered you asked."
    ]
   },
   {
    "message": "oh wow big news i guess",
-   "kind": "chat",
-   "topic": "work",
+   "kind": "confused",
+   "topic": "confused",
    "canWhisper": true,
    "said": [
-    "No! Really? I would throw confetti, but it is all inside the change machine.",
-    "And who is the difficult one? There is always one."
+    "You said that lightly. The ball did not take it lightly. It has rolled over to look at you.",
+    "Big family, or a small one?"
    ]
   },
   {
@@ -159,7 +163,8 @@
    "topic": "money",
    "canWhisper": true,
    "said": [
-    "I accept only quarters, and even I think you should diversify."
+    "I accept only quarters, and even I think you should diversify.",
+    "A child has pressed his whole face on the glass. We are all just going to wait."
    ]
   },
   {
@@ -168,28 +173,28 @@
    "topic": "money",
    "canWhisper": true,
    "said": [
-    "Money. I have lived beside a coin slot for fifty years and I have never once been offered a percentage.",
-    "Have you had any water today? I am asking professionally."
+    "It is never about the number. It is about what the number would let you stop thinking about.",
+    "Tell me the best thing that happened to you this week. It can be small. I like them small."
    ]
   },
   {
    "message": "soup probably",
    "kind": "chat",
-   "topic": "health",
+   "topic": "money",
    "canWhisper": false,
    "said": [
-    "The professional in me has raised one eyebrow. It is painted on, but it moved.",
-    "When did you last do nothing at all? On purpose?"
+    "Soup. That is a good one. I am keeping it on the shelf by the ball.",
+    "And have you told anybody else, or am I the first?"
    ]
   },
   {
    "message": "well you know how it is",
    "kind": "chat",
-   "topic": "health",
+   "topic": "money",
    "canWhisper": true,
    "said": [
-    "Hm. Do it again soon. I have done nothing for fifty years and look at my skin.",
-    "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
+    "Tell it again to somebody tomorrow. It keeps better in company.",
+    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
    ]
   },
   {
@@ -198,7 +203,7 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "Hm. Was that a yes, a no, or a sneeze? Once more for the cactus."
+    "I will leave the little door open, in case. Who really owns the bed, you or Biscuit?"
    ]
   },
   {
@@ -207,7 +212,7 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "Animals take these things in their own time. Who really owns the bed, you or Biscuit?"
+    "Half of you is on the way somewhere. I can talk to the half that is still here."
    ]
   },
   {
@@ -216,17 +221,18 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "A diplomatic answer. I think somebody furry is reading over your shoulder.",
-    "What did you last eat? Be honest. I can see crumbs in the ball."
+    "Hm. It gets better the longer you talk.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
    ]
   },
   {
    "message": "flurb wug",
    "kind": "chat",
-   "topic": "food",
+   "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I lost that one behind the bowling. Once more, darling, in other words?"
+    "You would tell a friend that one way, and a cactus another. I think I got the better one.",
+    "Do you think things happen for a reason?"
    ]
   },
   {
@@ -235,7 +241,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "That is a heavy thing to carry. You do not have to be all right about it."
+    "I am so sorry. No fortune for this one. I will just keep you company a while."
    ]
   },
   {
@@ -253,7 +259,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am still here. There is no right thing to say."
+    "Thank you for telling me. Take your time."
    ]
   },
   {
@@ -262,7 +268,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "Thank you for telling me. Take your time."
+    "I am still here. There is no right thing to say."
    ]
   },
   {
@@ -271,7 +277,7 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "Now I am hungry, and I do not even have a stomach. I have a sort of middle."
+    "I eat sunlight. It tastes like being ignored by a window. Yours sounds better."
    ]
   },
   {
@@ -280,7 +286,7 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
+    "Yes, I am seeing it now. The ball had it in black and white.",
     "Settle something for me and the ghosts. Sweet or salty?"
    ]
   },
@@ -290,7 +296,8 @@
    "topic": "food",
    "canWhisper": true,
    "said": [
-    "My good ear is on the other side of the pot. Again, a little plainer?"
+    "You say one, and there is a drawer somewhere with the other in it. The ghosts are both claiming your vote.",
+    "What did you last eat? Be honest. I can see crumbs in the ball."
    ]
   },
   {
@@ -299,8 +306,8 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "I am counting that as a spoiled ballot. Democracy is hard enough with ghosts.",
-    "What have you had on lately? The jukebox here has been stuck since 1982."
+    "Soup. I have been thinking about it ever since, and I do not even eat.",
+    "And who made it? You, or somebody who loves you?"
    ]
   },
   {
@@ -348,7 +355,8 @@
    "topic": "greeting",
    "canWhisper": false,
    "said": [
-    "Hm. Was that a yes, a no, or a sneeze? Once more for the cactus."
+    "That looks small from out there. From in here I can see the back of it.",
+    "I am keeping a tally, so bear with me. Cats or dogs?"
    ]
   },
   {
@@ -357,121 +365,18 @@
    "topic": "greeting",
    "canWhisper": true,
    "said": [
-    "No reason at all. Honest. The ball respects that."
+    "I have you down for one, and I think you have a soft spot for the other. The tally allows it.",
+    "Are you a morning person, or a night person?"
    ]
   },
   {
    "message": "well you know how it is",
    "kind": "chat",
-   "topic": "greeting",
+   "topic": "sleep",
    "canWhisper": true,
    "said": [
-    "Hm. It gets better the longer you talk. Do you play an instrument, yourself?"
-   ]
-  },
-  {
-   "message": "about the rent",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "Everybody asks me about money, and they always ask it leaning forward, as if it could hear.",
-    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": null,
-   "canWhisper": false,
-   "said": [
-    "I lost that one behind the bowling. Once more, darling, in other words?"
-   ]
-  },
-  {
-   "message": "soup probably",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "Then shift about a little. I would, but it takes me a season."
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "Yes, I am seeing it now. The ball had it in black and white.",
-    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "My good ear is on the other side of the pot. Again, a little plainer?"
-   ]
-  },
-  {
-   "message": "hm why though",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "Because I am nosy, darling, and I am behind glass. It is the only sport I have."
-   ]
-  },
-  {
-   "message": "sort of",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "I would have bought a window. A real one, with weather in it. Yours is good too. Are you a saver or a spender?"
-   ]
-  },
-  {
-   "message": "my cat Biscuit hates me",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": true,
-   "said": [
-    "I can see Biscuit in the ball. There is a small crown. I did not ask questions.",
-    "The skee-ball has just lit up on its own. We ignore it. It is the only way it will learn."
-   ]
-  },
-  {
-   "message": "yes and no",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": true,
-   "said": [
-    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
-    "Who really owns the bed, you or Biscuit?"
-   ]
-  },
-  {
-   "message": "oh wow big news i guess",
-   "kind": "chat",
-   "topic": "work",
-   "canWhisper": true,
-   "said": [
-    "Oh, that is good news. Say it again slowly, the claw machine was not listening.",
-    "And who is the difficult one? There is always one."
-   ]
-  },
-  {
-   "message": "about the rent",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "The claw machine has the same problem. All day reaching for things, and then it does not close.",
-    "There is a pigeon in here again. I am not going to mention him to anyone."
+    "You have thought about that more than you let on. I can tell. I am mostly water, and it carries.",
+    "What was the last thing you dreamed about?"
    ]
   },
   {
@@ -481,26 +386,76 @@
    "canWhisper": true,
    "said": [
     "Money. I have lived beside a coin slot for fifty years and I have never once been offered a percentage.",
-    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
+    "You hear that hum? That is not the wiring. That is the claw machine, dreaming."
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "I will add that to the file. There is a file. It is mostly doodles.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
    ]
   },
   {
    "message": "soup probably",
    "kind": "chat",
-   "topic": "pets",
+   "topic": "money",
    "canWhisper": false,
    "said": [
-    "Too proud. I understand. I also said no at first. Nobody listened, I was in a pot.",
-    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+    "Then shift about a little. I would, but it takes me a season.",
+    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
    ]
   },
   {
-   "message": "well you know how it is",
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "You were going to put that differently, and then you did not. I liked the first one too.",
+    "Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "With you it depends what it is for. The coin box rattled in agreement. It is mostly buttons.",
+    "Do you believe in any of this? The fortunes, I mean. The cactus you can see for yourself."
+   ]
+  },
+  {
+   "message": "hm why though",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": true,
+   "said": [
+    "A careful answer. You would make a good fortune teller, or a good landlord.",
+    "Tell me honestly. Were you expecting somebody human?"
+   ]
+  },
+  {
+   "message": "sort of",
+   "kind": "chat",
+   "topic": "identity",
+   "canWhisper": false,
+   "said": [
+    "They had one. He kept going home. I have never once gone home."
+   ]
+  },
+  {
+   "message": "my cat Biscuit hates me",
    "kind": "chat",
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "Magnificent. And I expect there was no apology. And have you forgiven them?"
+    "I can see Biscuit in the ball. There is a small crown. I did not ask questions.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
    ]
   },
   {
@@ -509,7 +464,66 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "I heard all the words, and then they sat down in the wrong order. Try me again?"
+    "Nothing? Then you have not found it yet. Look behind something heavy. Who really owns the bed, you or Biscuit?"
+   ]
+  },
+  {
+   "message": "oh wow big news i guess",
+   "kind": "confused",
+   "topic": "confused",
+   "canWhisper": true,
+   "said": [
+    "There it is. I had been waiting for you to get to that.",
+    "What did you last eat? Be honest. I can see crumbs in the ball."
+   ]
+  },
+  {
+   "message": "about the rent",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "The claw machine has the same problem. All day reaching for things, and then it does not close.",
+    "The skee-ball has just lit up on its own. We ignore it. It is the only way it will learn."
+   ]
+  },
+  {
+   "message": "about the rent",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "That is coins on the top, and something else underneath. It usually is, with coins.",
+    "Do you keep any plants, or am I speaking to someone with a past?"
+   ]
+  },
+  {
+   "message": "soup probably",
+   "kind": "chat",
+   "topic": "cactus",
+   "canWhisper": false,
+   "said": [
+    "I will pass that along through the roots. News travels slowly there, but it travels.",
+    "Does one of them have a name?"
+   ]
+  },
+  {
+   "message": "well you know how it is",
+   "kind": "chat",
+   "topic": "cactus",
+   "canWhisper": true,
+   "said": [
+    "I shall greet it as \"colleague\".",
+    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
+   ]
+  },
+  {
+   "message": "yes and no",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I will leave the little door open, in case. Do you play an instrument, yourself?"
    ]
   },
   {
@@ -518,8 +532,7 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "It is all settled with a biscuit in the end. So are most things.",
-    "A man with a clipboard keeps coming in and measuring me. Should I be worried?"
+    "The door and I both looked up when you said that. Neither of us is in a hurry."
    ]
   },
   {
@@ -528,17 +541,17 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I thought so. I have been leaning away from him. It has taken me since spring.",
-    "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
+    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
+    "Name one thing you love. Quickly, before you try to impress me."
    ]
   },
   {
    "message": "flurb wug",
    "kind": "chat",
-   "topic": "pets",
+   "topic": null,
    "canWhisper": false,
    "said": [
-    "The ball fogged up halfway through. Say it another way?"
+    "My good ear is on the other side of the pot. Again, a little plainer?"
    ]
   },
   {
@@ -547,7 +560,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am so sorry. No fortune for this one. I will just keep you company a while."
+    "I am sorry. If there is somebody who would sit with you today, I hope you let them."
    ]
   },
   {
@@ -556,7 +569,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am still here. There is no right thing to say."
+    "Thank you for telling me. Take your time."
    ]
   },
   {
@@ -565,7 +578,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "Thank you for telling me. Take your time."
+    "I am still here. There is no right thing to say."
    ]
   },
   {
@@ -583,7 +596,7 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "Do not talk to me about food. All day long, the popcorn machine. Never once has it offered."
+    "If there is a thing at the back of the fridge, no. The ball just went green. Do not."
    ]
   },
   {
@@ -592,8 +605,8 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "I will add that to the file. There is a file. It is mostly doodles.",
-    "What did you last eat? Be honest. I can see crumbs in the ball."
+    "Yes, I am seeing it now. The ball had it in black and white.",
+    "Settle something for me and the ghosts. Sweet or salty?"
    ]
   },
   {
@@ -602,17 +615,18 @@
    "topic": "food",
    "canWhisper": true,
    "said": [
-    "Nothing? Then stop talking to a cactus and put something in a bowl. I will hold your place."
+    "You say one, and there is a drawer somewhere with the other in it. The ghosts are both claiming your vote.",
+    "If I could send you anywhere tonight, where would you go?"
    ]
   },
   {
    "message": "soup probably",
    "kind": "chat",
-   "topic": "food",
+   "topic": "travel",
    "canWhisper": false,
    "said": [
-    "I eat sunlight. It tastes like being ignored by a window. Yours sounds better.",
-    "Settle something for me and the ghosts. Sweet or salty?"
+    "Soup. Take a sweater, and bring me back something flat. I have very little shelf.",
+    "And who gets the seat next to you?"
    ]
   },
   {
@@ -621,7 +635,7 @@
    "topic": "goodbye",
    "canWhisper": false,
    "said": [
-    "Goodbye, Rosa. I will remember you until the power is cut at eleven."
+    "Goodbye. Come back and tell me how it all went. I never get to hear the endings."
    ]
   }
  ],
@@ -660,7 +674,8 @@
    "topic": "greeting",
    "canWhisper": false,
    "said": [
-    "The ball fogged up halfway through. Say it another way?"
+    "Part of you decided that a while ago. The rest is catching up.",
+    "Has anybody told you about the lightning? Shall I?"
    ]
   },
   {
@@ -669,118 +684,18 @@
    "topic": "greeting",
    "canWhisper": true,
    "said": [
-    "No reason at all. Honest. The ball respects that."
+    "It came through the skylight. One moment I was a prize, nine hundred tickets. The next I knew everybody's business.",
+    "Are you a morning person, or a night person?"
    ]
   },
   {
    "message": "well you know how it is",
    "kind": "chat",
-   "topic": "greeting",
+   "topic": "sleep",
    "canWhisper": true,
    "said": [
-    "Hm. It gets better the longer you talk. Settle something for me and the ghosts. Sweet or salty?"
-   ]
-  },
-  {
-   "message": "about the rent",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "I accept only quarters, and even I think you should diversify.",
-    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": null,
-   "canWhisper": false,
-   "said": [
-    "I heard all the words, and then they sat down in the wrong order. Try me again?"
-   ]
-  },
-  {
-   "message": "soup probably",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "Then shift about a little. I would, but it takes me a season."
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "I will add that to the file. There is a file. It is mostly doodles. Are you a saver or a spender?"
-   ]
-  },
-  {
-   "message": "flurb wug",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "Hm. Was that a yes, a no, or a sneeze? Once more for the cactus."
-   ]
-  },
-  {
-   "message": "hm why though",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
-   ]
-  },
-  {
-   "message": "sort of",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": false,
-   "said": [
-    "The coin box rattled when you said that. It means nothing. It is mostly buttons.",
-    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
-   ]
-  },
-  {
-   "message": "my cat Biscuit hates me",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": true,
-   "said": [
-    "I can see Biscuit in the ball. There is a small crown. I did not ask questions."
-   ]
-  },
-  {
-   "message": "yes and no",
-   "kind": "chat",
-   "topic": "pets",
-   "canWhisper": true,
-   "said": [
-    "Yes, I am seeing it now. The ball had it in black and white. Who really owns the bed, you or Biscuit?"
-   ]
-  },
-  {
-   "message": "oh wow big news i guess",
-   "kind": "chat",
-   "topic": "work",
-   "canWhisper": true,
-   "said": [
-    "Oh, that is good news. Say it again slowly, the claw machine was not listening.",
-    "And who is the difficult one? There is always one."
-   ]
-  },
-  {
-   "message": "about the rent",
-   "kind": "chat",
-   "topic": "money",
-   "canWhisper": true,
-   "said": [
-    "Everybody asks me about money, and they always ask it leaning forward, as if it could hear."
+    "You said that lightly. The ball did not take it lightly. It has rolled over to look at you.",
+    "What was the last thing you dreamed about?"
    ]
   },
   {
@@ -790,6 +705,112 @@
    "canWhisper": true,
    "said": [
     "The claw machine has the same problem. All day reaching for things, and then it does not close.",
+    "Rosa, may I ask you something? Are you comfortable? You have been standing there a good while."
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Somebody who knows you well would nod at that. I am nodding. It may be the draft, but I mean it.",
+    "Say you wake up rich tomorrow. What is the first ridiculous thing you buy?"
+   ]
+  },
+  {
+   "message": "soup probably",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Soup. I asked for ridiculous and you did not let me down."
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "Hm. It gets better the longer you talk. Are you a saver or a spender?"
+   ]
+  },
+  {
+   "message": "flurb wug",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": false,
+   "said": [
+    "You have thought about that more than you let on. I can tell. I am mostly water, and it carries.",
+    "Do you think things happen for a reason?"
+   ]
+  },
+  {
+   "message": "hm why though",
+   "kind": "chat",
+   "topic": "meaning",
+   "canWhisper": true,
+   "said": [
+    "I ask everybody. I have been collecting answers for fifty years and nobody has ever come to pick them up."
+   ]
+  },
+  {
+   "message": "sort of",
+   "kind": "chat",
+   "topic": "meaning",
+   "canWhisper": false,
+   "said": [
+    "I asked the ball the same, and it rolled off the table. We have never settled whether it meant to.",
+    "I had a word with the claw machine about getting you rich. Soup. It says it cannot lift that much, but it is flattered you asked."
+   ]
+  },
+  {
+   "message": "my cat Biscuit hates me",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "I can see Biscuit in the ball. There is a small crown. I did not ask questions.",
+    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+   ]
+  },
+  {
+   "message": "yes and no",
+   "kind": "chat",
+   "topic": "pets",
+   "canWhisper": true,
+   "said": [
+    "Nothing? Then you have not found it yet. Look behind something heavy."
+   ]
+  },
+  {
+   "message": "oh wow big news i guess",
+   "kind": "confused",
+   "topic": "confused",
+   "canWhisper": true,
+   "said": [
+    "There was a little pause before you typed that. I heard the pause.",
+    "Tell me the best thing that happened to you this week. It can be small. I like them small."
+   ]
+  },
+  {
+   "message": "about the rent",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "Money. I have lived beside a coin slot for fifty years and I have never once been offered a percentage.",
+    "Big family, or a small one?"
+   ]
+  },
+  {
+   "message": "about the rent",
+   "kind": "chat",
+   "topic": "money",
+   "canWhisper": true,
+   "said": [
+    "It is never about the number. It is about what the number would let you stop thinking about.",
     "I have been thinking about Biscuit. Has anybody told Biscuit about me?"
    ]
   },
@@ -799,8 +820,7 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "Then break it gently. \"There is another, and she is in a box.\"",
-    "What is the worst thing Biscuit has ever done? I am asking as an admirer."
+    "Then break it gently. \"There is another, and she is in a box.\""
    ]
   },
   {
@@ -809,7 +829,7 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "I would vote for Biscuit. For anything. And have you forgiven them?"
+    "I will add that to the file. There is a file. It is mostly doodles. Who really owns the bed, you or Biscuit?"
    ]
   },
   {
@@ -818,7 +838,8 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "My good ear is on the other side of the pot. Again, a little plainer?"
+    "You would tell a friend that one way, and a cactus another. I think I got the better one.",
+    "When did you last do nothing at all? On purpose?"
    ]
   },
   {
@@ -827,17 +848,17 @@
    "topic": "pets",
    "canWhisper": true,
    "said": [
-    "It is all settled with a biscuit in the end. So are most things.",
-    "Name one thing you love. Quickly, before you try to impress me."
+    "One foot out of the door, I see. The other one is more interesting."
    ]
   },
   {
    "message": "sort of",
    "kind": "chat",
-   "topic": null,
+   "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I lost that one behind the bowling. Once more, darling, in other words?"
+    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
+    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
    ]
   },
   {
@@ -846,8 +867,8 @@
    "topic": "pets",
    "canWhisper": false,
    "said": [
-    "I felt that one warm the glass, whatever it was.",
-    "Do you think Biscuit would like it here? There is a mouse, but he is on the payroll."
+    "That is more like you than you think. I have known you for minutes, and I am sure of it.",
+    "Do you play an instrument, yourself?"
    ]
   },
   {
@@ -856,7 +877,7 @@
    "topic": "loss",
    "canWhisper": false,
    "said": [
-    "I am so sorry. No fortune for this one. I will just keep you company a while."
+    "That is a heavy thing to carry. You do not have to be all right about it."
    ]
   },
   {
@@ -892,7 +913,7 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "Do not talk to me about food. All day long, the popcorn machine. Never once has it offered."
+    "I eat sunlight. It tastes like being ignored by a window. Yours sounds better."
    ]
   },
   {
@@ -901,7 +922,7 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "Details! Nobody ever gives me details. They say \"fine\" and they go and play air hockey.",
+    "Yes, I am seeing it now. The ball had it in black and white.",
     "What did you last eat? Be honest. I can see crumbs in the ball."
    ]
   },
@@ -911,7 +932,8 @@
    "topic": "food",
    "canWhisper": true,
    "said": [
-    "Nothing? Then stop talking to a cactus and put something in a bowl. I will hold your place."
+    "Then stop talking to a cactus and put something in a bowl. I will hold your place.",
+    "Settle something for me and the ghosts. Sweet or salty?"
    ]
   },
   {
@@ -920,8 +942,8 @@
    "topic": "food",
    "canWhisper": false,
    "said": [
-    "I eat sunlight. It tastes like being ignored by a window. Yours sounds better.",
-    "Has anybody told you about the lightning? Shall I?"
+    "You say one, and there is a drawer somewhere with the other in it. The ghosts are both claiming your vote.",
+    "What are you quietly very good at? You may boast. There is nobody here but the skee-ball."
    ]
   },
   {
@@ -930,7 +952,7 @@
    "topic": "goodbye",
    "canWhisper": false,
    "said": [
-    "Goodbye, Rosa. I will remember you until the power is cut at eleven."
+    "So soon? Well. I enjoyed that. I will deny it to the skee-ball."
    ]
   }
  ]

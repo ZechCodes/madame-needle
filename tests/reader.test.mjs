@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readAnswer, readChange, readMention, readSubject } from '../site/js/reader.js';
+import { isHalfGoodbye, readAnswer, readChange, readMention, readSubject } from '../site/js/reader.js';
 
 const NODE = { topic: 'pets', near: ['family'], branches: [{ id: 'yes' }, { id: 'dog' }, { id: 'tells' }] };
 const NO_IDEA = { topic: null, move: null, certainty: 'none', strength: 0 };
@@ -23,10 +23,25 @@ test('an unclear answer that is clear by itself is taken as that', () => {
 test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', certainty: 'clear', strength: 0.6 }), '~bye'));
 test('nothing but the scorer for leaving makes a goodbye', () => {
   const scores = { goodbye: 0.5, '~bye': 0.9, thanks: 0.2 };
-  assert.deepEqual([readSubject(scores, null, 0.55).certainty, readChange(readSubject(scores, null, 0.55)).certainty], ['none', 'none']);
-  assert.equal(answer({ '~bye': 0.9 }, readSubject(scores, null, 0.55)), 'unsure', 'however well it fits as a reply');
+  assert.deepEqual([readSubject(scores, null, 0.4).certainty, readChange(readSubject(scores, null, 0.4)).certainty], ['none', 'none']);
+  assert.equal(answer({ '~bye': 0.9 }, readSubject(scores, null, 0.4)), 'unsure', 'however well it fits as a reply');
   assert.equal(answer({ '~bye': 0.9 }, { ...NO_IDEA, topic: 'money', certainty: 'clear', strength: 0.5 }), '~away', 'and what else it may be still counts');
   assert.equal(readSubject({ ...scores, thanks: 0.95 }, 'thanks', 0.7).move, 'bye');
+});
+
+test('a doubtful goodbye is only half of one, and only if it is nothing else', () => {
+  const half = readSubject({ thanks: 0.1, '~yes': 0.05 }, null, 0.55);
+  assert.ok(isHalfGoodbye(half));
+  assert.ok(isHalfGoodbye(readAnswer({ yes: 0, dog: 0, tells: 0, '~nod': 0 }, half, NODE)));
+  assert.equal(answer({ yes: 0.9 }, half), 'yes', 'an answer comes first');
+  assert.equal(readSubject({ money: 0.9, thanks: 0.1 }, null, 0.55).topic, 'money');
+  assert.ok(!isHalfGoodbye(readSubject({ thanks: 0.1, '~yes': 0.05 }, null, 0.7)));
+});
+
+test('says how clear a decision is', () => {
+  const certainty = (scores, subject = NO_IDEA) => readAnswer({ yes: 0, dog: 0, tells: 0, '~nod': 0, '~away': 0, ...scores }, subject, NODE).certainty;
+  assert.deepEqual([certainty({ dog: 0.6, yes: 0.2 }), certainty({ dog: 0.4, yes: 0.3 }), certainty({ dog: 0.4, yes: 0.39 }), certainty({ dog: 0.4, tells: 0.39 })], ['clear', 'weak', 'none', 'weak']);
+  assert.deepEqual([readSubject({ money: 0.7, work: 0.2 }, null), readSubject({ money: 0.3, work: 0.28 }, null), readSubject({ money: 0.2, work: 0.1 }, null), readSubject({ money: 0.18, work: 0.22 }, 'money')].map((subject) => subject.certainty), ['clear', 'weak', 'none', 'weak']);
 });
 
 test('stays on the subject unless another is clearly meant', () => {

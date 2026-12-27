@@ -16,7 +16,8 @@
 //               says    what she says to it. A line with {it} or a fact is skipped if that is missing.
 //               then    the node it leads to
 //               card    prints a fortune
-//   other     for an answer nobody could place. These lines must claim nothing about it.
+//   other     for an answer she is not sure of. These touch on the question, and have to sound like
+//             an answer whichever branch was meant.
 //   mine      her own answer, for "what about you?"
 //   recall    said much later, about {it}
 //   prompted  only makes sense straight after a message about its topic
@@ -30,7 +31,14 @@
 // Everyone can also say yes, no, "I don't know", "why?", "you?" or change the subject at any node.
 // Those shared examples are in moves.js, and what she says to them in small-talk.js.
 //
-// Every line has to be true whatever the visitor meant, and must not be a joke at a bad time.
+// She is a fortune teller, so she does cold reading: Needle will sometimes misread a visitor, and
+// her lines are written to sound true enough when it has. Before adding one under `says`, ask
+// whether it would still pass for an answer if they had said the opposite. "Oh, you like it!" does
+// not. "There is a part of it you would do for nothing" does. A line that only works when the branch
+// is right is fine for something Needle seldom gets wrong, such as cats or dogs, and then it may be
+// as silly as it likes: `says` is only used when the branch is clear.
+//
+// No line may be a joke at a bad time, or hint at illness, death, betrayal or danger.
 
 export const TREE = [
   // Meeting
@@ -120,7 +128,7 @@ export const TREE = [
       {
         id: 'no',
         hears: 'no reason | nothing | nothing in particular | no reason really | just because | i dont need a reason | wandering about, no idea why',
-        says: ['No reason at all. Honest. The ball respects that.'],
+        says: ['No reason, or one you have not told me yet. The ball respects both.'],
       },
       {
         id: 'tells', then: 'week-best',
@@ -142,8 +150,8 @@ export const TREE = [
         id: 'good', then: 'day-good',
         hears: 'good | great thanks | pretty good | not bad | fine | its been a good day | im doing well | amazing | cant complain | really happy today | good day | wonderful, thanks for asking | best day in ages | not bad at all | pretty decent',
         says: [
-          'Good! Do not look directly at it. Good days startle easily.',
-          'Glad to hear it. Hold it by the edges, darling, they smudge.',
+          'There is something good in that day. Do not look directly at it. They startle easily.',
+          'Whatever sort of day it is, hold it by the edges, darling. They smudge.',
         ],
       },
       {
@@ -151,7 +159,7 @@ export const TREE = [
         hears: 'bad | terrible | awful | not great | ive been better | bad day | rough | im exhausted | stressed | everything went wrong | today sucked | pretty low | crap honestly | dont ask | one of those days | pretty terrible to be honest | its been rough tbh',
         says: [
           'Ah. Come closer to the glass, it is warm by the bulbs.',
-          'Then you came to the right box. I am very good with bad days. I do not try to fix them.',
+          'Then you came to the right box. I do not try to fix a day. I stand next to it.',
         ],
       },
       {
@@ -160,7 +168,7 @@ export const TREE = [
         says: ['A Tuesday. They can turn up any day of the week. I once had nine in a row.'],
       },
     ],
-    other: ['I have written that down under "weather, inner".'],
+    other: ['There is the day you had, and the day you tell people about. I get both, through the glass.'],
     mine: ['I am a cactus in a warm box and somebody is talking to me. This is as good as it gets, and it is quite good.'],
   },
   {
@@ -221,12 +229,12 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'i want to | a bit | more than i should | i read my horoscope every day | my grandma was psychic | i do now',
-        says: ['A believer! I must be careful with you. I have been known to say things just for the rhythm.'],
+        says: ['I must be careful with you. You listen. I have been known to say things just for the rhythm.'],
       },
       {
         id: 'no',
         hears: 'its all nonsense | no offence but no | im a scientist | fortunes are fake | not a word of it',
-        says: ['A skeptic. Good. Skeptics stay longer, they keep checking behind the cabinet.'],
+        says: ['You have one eyebrow up. Good. Those stay the longest, they keep checking behind the cabinet.'],
       },
       {
         id: 'tells',
@@ -263,7 +271,7 @@ export const TREE = [
       {
         id: 'yes', then: 'plant-name',
         hears: 'i have a few | loads | my flat is a jungle | yes, a fern and two succulents | one basil on the windowsill | im a gardener | just the one | we grow tomatoes | i have a fern | got a couple of succulents',
-        says: ['Good. Tell them I asked after them. They will not react. They are being professional.'],
+        says: ['There is something green in your life, or there is about to be. Say hello to it from me. It will not react. It is being professional.'],
       },
       {
         id: 'no',
@@ -379,7 +387,7 @@ export const TREE = [
         says: ['A tough crowd. There is one of you and you are a tough crowd.'],
       },
     ],
-    other: ['You are supposed to say "who is there". It is a very old ritual. Older than the wiring.'],
+    other: ['I will do both parts. Who is there? Cactus. Cactus who? Cactus make perfect! Thank you. I am here until they cut the power.'],
   },
   {
     id: 'knock-who', topic: 'joke', chained: true,
@@ -392,7 +400,7 @@ export const TREE = [
         says: ['Cactus make perfect! I have been working on that one since the Carter administration.'],
       },
     ],
-    other: ['The line was "cactus who". And then I say "cactus make perfect", and the whole arcade is on its feet.'],
+    other: ['Cactus who? Cactus make perfect. I do both parts when I have to. The whole arcade is on its feet.'],
   },
   {
     id: 'your-joke', topic: 'joke',
@@ -448,7 +456,7 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'i have a friend | theres someone | i could call my sister',
-        says: ['Good. Tell them today. Use small words, or no words and a sandwich.'],
+        says: ['Good. Start with whoever is nearest. Use small words, or no words and a sandwich.'],
       },
       {
         id: 'no',
@@ -589,7 +597,7 @@ export const TREE = [
       {
         id: 'no',
         hears: 'nothing | i havent eaten | nothing yet today | i forgot to eat | i skipped lunch | nothing since yesterday',
-        says: ['Nothing? Then stop talking to a cactus and put something in a bowl. I will hold your place.'],
+        says: ['Then stop talking to a cactus and put something in a bowl. I will hold your place.'],
       },
       {
         id: 'tells', fills: 'meal', then: 'who-cooked',
@@ -600,7 +608,7 @@ export const TREE = [
         ],
       },
     ],
-    other: ['The ball showed me something beige. We will leave it there.'],
+    other: ['There is what you ate, and there is what you wanted. The ball can only see the second one. It is licking its lips.'],
     mine: ['Sunlight, through a skylight that has not been washed since the eighties. It tasted of pigeon.'],
     recall: 'I am still thinking about what you ate. {it}. I live a small life.',
   },
@@ -653,7 +661,7 @@ export const TREE = [
         says: ['Neither? What is left? Wallpaper?'],
       },
     ],
-    other: ['I am counting that as a spoiled ballot. Democracy is hard enough with ghosts.'],
+    other: ['You say one, and there is a drawer somewhere with the other in it. The ghosts are both claiming your vote.'],
     mine: ['I have only ever tasted rain, and once some lemonade that a boy spilled. The lemonade. Oh, the lemonade.'],
   },
 
@@ -678,7 +686,7 @@ export const TREE = [
         says: ['Difficult. I like that. The weather should have to earn you.'],
       },
     ],
-    other: ['The barometer has shrugged. I did not know it could do that.'],
+    other: ['You like it best from the right side of a window. The barometer says most people do.'],
     mine: ['Sun, darling. I have the figure for it.'],
   },
   {
@@ -715,7 +723,7 @@ export const TREE = [
       {
         id: 'general', then: 'love-first',
         hears: 'general | general inquiry | nobody yet | just in general | no one in particular | im single | asking for a friend | no one special | just wondering | nobody right now | no one at the moment',
-        says: ['A general inquiry. The best kind. Nobody has disappointed you yet.'],
+        says: ['A general inquiry. They have a way of becoming particular. I will keep the stool warm.'],
       },
       {
         id: 'yes', then: 'do-they-know',
@@ -725,7 +733,7 @@ export const TREE = [
       {
         id: 'no', then: 'love-first',
         hears: '+no',
-        says: ['A general inquiry, then. The best kind. Nobody has disappointed you yet.'],
+        says: ['Nobody in particular. And yet somebody crossed your mind just now. I saw the ball wobble.'],
       },
     ],
     other: ['The ball has gone pink, which is either romance or a bulb going.'],
@@ -738,12 +746,12 @@ export const TREE = [
       {
         id: 'yes', then: 'they-said',
         hears: 'they do | i told them | he knows | she knows and she ignores me | we talked about it | its obvious | i sent him a message',
-        says: ['Then the hard part is done, and only the terrifying part is left.'],
+        says: ['Some of it has been said, and some of it has only been looked. The looked part is the terrifying part.'],
       },
       {
         id: 'no', then: 'what-stops',
         hears: 'they have no idea | he doesnt know i exist | i never told her | god no | im too shy | i havent said anything',
-        says: ['Then somebody ought to say something, and I am behind glass, so it will have to be you.'],
+        says: ['They know a little more than you think. Still, somebody ought to say something, and I am behind glass.'],
       },
       {
         id: 'tells',
@@ -751,7 +759,7 @@ export const TREE = [
         says: ['It sounds like everybody knows except the two of you. It is usually that.'],
       },
     ],
-    other: ['It is complicated. It is always complicated. That is why I have a chair in here for it.'],
+    other: ['One of you knows more than they let on. That is why I have a chair in here for it.'],
   },
   {
     id: 'what-stops', topic: 'love', chained: true,
@@ -782,12 +790,12 @@ export const TREE = [
       {
         id: 'good',
         hears: 'they like me too | she said yes | he smiled | we are together now | she kissed me | it went well | he feels the same',
-        says: ['Oh! The bulbs have all come on, even the two that do not work. I am very happy for you.'],
+        says: ['Oh! The bulbs have all come on, even the two that do not work. I am on your side of this, whichever side it lands.'],
       },
       {
         id: 'bad',
         hears: 'they said no | she laughed | he wasnt interested | just friends | she left me on read | he ignored me | nothing at all | she has a boyfriend',
-        says: ['Oh, darling. Their loss, and I have it in writing. Come and lean on the glass a minute.'],
+        says: ['Oh, darling. Come and lean on the glass a minute. Whatever they said, they were lucky to be asked.'],
       },
       {
         id: 'tells',
@@ -894,12 +902,12 @@ export const TREE = [
       {
         id: 'yes', then: 'whose-advice',
         hears: 'yes do it | go for it | it says yes | say yes | do it | leap',
-        says: ['Your stomach said yes before you had finished reading. I would listen to it. It has seen more of life than your head.'],
+        says: ['Your stomach had answered before you finished reading. I would listen to it. It has seen more of life than your head.'],
       },
       {
         id: 'no', then: 'whose-advice',
         hears: 'it says no | dont do it | stay | bad idea | run away',
-        says: ['Then it is no, and the rest is only finding a polite way to say it.'],
+        says: ['Then it has decided, and the rest is only finding a polite way to say it.'],
       },
       {
         id: 'tells', then: 'whose-advice',
@@ -959,12 +967,12 @@ export const TREE = [
       {
         id: 'saver',
         hears: 'saver | i save everything | im careful with money | i have a spreadsheet | i never buy anything | im stingy | i put it all in the bank',
-        says: ['A saver. I keep all my water for years, just in case. We understand each other.'],
+        says: ['There is something you have kept for years, just in case. I do it with water. We understand each other.'],
       },
       {
         id: 'spender',
         hears: 'spender | i spend it all | money burns a hole in my pocket | im terrible with money | i buy stupid things | my wardrobe says spender | shopping is my hobby | it runs through my hands | i am terrible with money',
-        says: ['A spender. The arcade was built by people like you. Literally. There is a plaque, you paid for it.'],
+        says: ['Careful about most things, and helpless about one of them. The arcade was built by people like you. There is a plaque.'],
       },
       {
         id: 'both',
@@ -972,7 +980,7 @@ export const TREE = [
         says: ['Ah. The third kind. The one with a jar, and a plan for the jar.'],
       },
     ],
-    other: ['The coin box rattled when you said that. It means nothing. It is mostly buttons.'],
+    other: ['With you it depends what it is for. The coin box rattled in agreement. It is mostly buttons.'],
     mine: ['A saver, darling. I am ninety percent savings.'],
   },
 
@@ -1056,7 +1064,7 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'instantly | i forgave him | how could i not | always do | look at that face | in about a minute',
-        says: ['Of course you have. They knew you would. It was in the plan from the start.'],
+        says: ['They always knew how it would end. It was in the plan from the start.'],
       },
       {
         id: 'no',
@@ -1113,12 +1121,12 @@ export const TREE = [
       {
         id: 'yes', then: 'villain',
         hears: 'i love it | its ok actually | most days | the people are nice | blink | *blinks once* | it pays well and im happy | cant complain',
-        says: ['You like it! I will tell no one. They would only give you more of it.'],
+        says: ['There is a part of it you would do for nothing. Do not tell them which part. They would only give you more of it.'],
       },
       {
         id: 'no', then: 'villain',
         hears: 'i hate it | its killing me | god no | it pays the bills | two blinks | i want to quit | its boring | not since the new boss',
-        says: ["No. I thought I heard a sigh in the typing. Take a long lunch. Take somebody else's lunch."],
+        says: ['I thought I heard a sigh in the typing. Take a long lunch. Take somebody else\'s lunch.'],
       },
       {
         id: 'tells', then: 'villain',
@@ -1126,7 +1134,7 @@ export const TREE = [
         says: ['That is the most honest thing anybody has said about work in this building.'],
       },
     ],
-    other: ['I saw a blink, but I could not tell which sort.'],
+    other: ['Some days yes, some days the other thing. That is why they have to pay you.'],
   },
   {
     id: 'villain', topic: 'work', learns: 'person',
@@ -1207,7 +1215,7 @@ export const TREE = [
       {
         id: 'early',
         hears: 'early | i start weeks before | i plan ahead | i make a timetable | im organised | way in advance | a month before',
-        says: ['Early! I did not know they still made those. May I tell the others about you?'],
+        says: ['You mean to start early, and some of you even does. May I tell the others about that part?'],
       },
       {
         id: 'late',
@@ -1215,7 +1223,7 @@ export const TREE = [
         says: ['An artist. The panic adds texture.'],
       },
     ],
-    other: ['There is no wrong answer. There is a wrong answer in the exam, but not here.'],
+    other: ['You have a system. Nobody else would call it a system. It has got you this far.'],
     mine: ['I bloom once every nine years, at night, with no notice. I am the wrong person to ask.'],
   },
   {
@@ -1311,7 +1319,7 @@ export const TREE = [
       {
         id: 'no',
         hears: 'i hum | nobody wants to hear that | only in my head | i dont know the words | i cant sing | its instrumental',
-        says: ['A quiet one. The song knows. It can feel you nodding.'],
+        says: ['Not where anybody can hear you. The song knows. It can feel you nodding.'],
       },
       {
         id: 'tells',
@@ -1330,12 +1338,12 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'i used to | a bit | badly | when i was a kid | im learning | several',
-        says: ['I thought so. Your typing has rhythm. The spelling is jazz.'],
+        says: ['I did hear a rhythm in the typing. The spelling is jazz.'],
       },
       {
         id: 'no',
         hears: 'i wish i could | im tone deaf | i tried once | only the radio | i never learned',
-        says: ['Me neither. I was asked to be a maraca, and I said yes too fast.'],
+        says: ['There is always one you meant to learn. I was asked to be a maraca, and I said yes too fast.'],
       },
       {
         id: 'tells', fills: 'instrument',
@@ -1461,12 +1469,12 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'all the time | every week | since i was a kid | i keep having it | a few times | its always the same',
-        says: ['A repeat! Then somebody up there thinks you missed something. Look in the corners next time.'],
+        says: ['Then somebody up there thinks you missed something. Look in the corners next time.'],
       },
       {
         id: 'no',
         hears: 'first time | only once | that was new | never before | just that night',
-        says: ['A brand new one. They must have got a delivery.'],
+        says: ['It felt new, at least. They move the furniture about and hope you will not notice.'],
       },
       {
         id: 'tells',
@@ -1497,7 +1505,7 @@ export const TREE = [
         says: ['You are a two-in-the-afternoon person. It is rarer than they say.'],
       },
     ],
-    other: ['The moon has asked me to put you down as "undecided".'],
+    other: ['You are one of them on paper, and the other when nobody is checking. The moon told me.'],
     mine: ['Night. I bloom at night. Once. It was a Wednesday and nobody was here.'],
   },
   {
@@ -1529,7 +1537,7 @@ export const TREE = [
       {
         id: 'yes',
         hears: 'two glasses | i have a bottle right here | loads | eight glasses | im hydrated | i drank some this morning',
-        says: ['Good. That is more than I have had since March.'],
+        says: ['Have another. I say that to everybody, and it has never once been bad advice.'],
       },
       {
         id: 'no',
@@ -1585,7 +1593,7 @@ export const TREE = [
         says: ['There is no box for that on the form, so I have drawn one. It is the nicest box.'],
       },
     ],
-    other: ['There is no box for that on the form, so I have drawn one. It is the nicest box.'],
+    other: ['You want to stand somewhere wide and say nothing for a minute. Both of them do that. I have put it on the form.'],
     mine: ['The parking lot. I saw it once, for eleven yards. It had a gull.'],
   },
   {
@@ -1660,7 +1668,7 @@ export const TREE = [
       {
         id: 'yes', then: 'gary',
         hears: 'i think i have | once | in my grandmas house | i saw something | i live with one | i felt one',
-        says: ['I believe you. They like you, then. They do not turn up for just anyone. They never turn up for the landlord.'],
+        says: ['They like you, I can tell. They do not turn up for just anyone. They never turn up for the landlord.'],
       },
       {
         id: 'no', then: 'gary',
@@ -1673,7 +1681,7 @@ export const TREE = [
         says: ['That was almost certainly one. Or a coat. The coats in here are also something.'],
       },
     ],
-    other: ['That was almost certainly one. Or a coat. The coats in here are also something.'],
+    other: ['There is one thing you never quite explained to yourself. It may have been a coat. The coats in here are also something.'],
   },
   {
     id: 'gary', topic: 'ghosts', chained: true, offer: true, spooky: true,
@@ -1702,17 +1710,17 @@ export const TREE = [
       {
         id: 'big', then: 'family-call',
         hears: 'big | huge | six brothers | there are eleven of us | massive | big italian family | too many | loads of cousins | five kids | there are nine of us',
-        says: ['Big. So you can eat fast and shout over soup. Skills for life.'],
+        says: ['Enough of them to shout over soup. That is a skill for life.'],
       },
       {
         id: 'small', then: 'family-call',
         hears: 'small | tiny | just me and my mum | only child | just the two of us | three of us | me and the cat | we are few',
-        says: ['Small. Fewer birthdays to remember, and nowhere to hide on any of them.'],
+        says: ['A few birthdays to remember, and nowhere to hide on any of them.'],
       },
       {
         id: 'medium', then: 'family-call',
         hears: 'medium | normal | average | four of us | neither | mum dad and a brother | depends who you count',
-        says: ['Medium. Just enough for one of every kind of argument.'],
+        says: ['Just enough of them for one of every kind of argument.'],
       },
     ],
     other: ['However many it is, there is one more than the number of good chairs.'],
@@ -1725,12 +1733,12 @@ export const TREE = [
       {
         id: 'call', then: 'family-loud',
         hears: 'they call | they always call | they text first | a phone call every sunday | they send a message | we have a group chat | calendar invite',
-        says: ['They call. Civilized. You can lie on the floor and say you are out.'],
+        says: ['However they do it, you can always lie on the floor and say you are out.'],
       },
       {
         id: 'appear', then: 'family-loud',
         hears: 'they just appear | they show up | no warning at all | they have a key | on the doorstep | they never call, just turn up | surprise visits | they live upstairs',
-        says: ['They appear! Mine are the same, and they are in pots.'],
+        says: ['They are there before you have found your other sock. Mine are the same, and they are in pots.'],
       },
       {
         id: 'neither', then: 'family-loud',
@@ -1878,7 +1886,7 @@ export const TREE = [
       {
         id: 'no',
         hears: 'only you | youre the first | nobody would care | i kept it to myself | who would i tell',
-        says: ['I am the FIRST? I shall need a moment. Somebody hold my shawl.'],
+        says: ['And yet you told ME. I shall need a moment. Somebody hold my shawl.'],
       },
       {
         id: 'tells',
@@ -1933,7 +1941,7 @@ export const TREE = [
         says: ['Neither. You are holding out for a cactus. I will not say anything more.'],
       },
     ],
-    other: ['I have put that under "other". It is a strange column. There is an ostrich in it.'],
+    other: ['I have you down for one, and I think you have a soft spot for the other. The tally allows it.'],
     mine: ['Moths. They come to the light and they do not ask about their love lives.'],
   },
   {
@@ -2079,7 +2087,7 @@ export const CALLBACKS = [
       {
         id: 'trouble',
         hears: 'trouble | big trouble | still cross | furious | i will never forgive them | hes awful | shes a nightmare | the worst | trouble, always',
-        says: ['I thought so. I will keep the glare warm.'],
+        says: ['I will keep the glare warm, just in case. It is no trouble.'],
       },
       {
         id: 'good',

@@ -11,7 +11,7 @@ import { fillBlank } from '../site/js/blanks.js';
 import { isCrisis } from '../site/js/crisis.js';
 import { hardSubject } from '../site/js/hard-subjects.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
-import { readAnswer, readMention, readSubject } from '../site/js/reader.js';
+import { isHalfGoodbye, readAnswer, readMention, readSubject } from '../site/js/reader.js';
 import { createNodeEngine } from './node-engine.mjs';
 import { MATCHER_PATH, embedMessages, findExamples } from './train.mjs';
 
@@ -62,6 +62,9 @@ async function main() {
   const embeddings = await embedMessages([...new Set(Object.values(files).flat().map(({ text }) => words(text)))]);
   const score = (text, node = null) => matcher.score(embeddings.get(words(text)), node);
 
+  // Half a goodbye is a doubt she says aloud, not a decision.
+  const isDecided = (said) => said.certainty !== 'none' && !isHalfGoodbye(said);
+
   const report = (title, results) => {
     const count = (kind) => results.filter(({ outcome }) => outcome === kind).length;
     if (results.length === 0) return;
@@ -76,7 +79,7 @@ async function main() {
     const answer = readAnswer(scores.answer, readSubject(scores.subjects, node.topic ?? null, scores.leaving), node);
     const got = answer.branch ?? answer.move;
     const isRight = want.includes(got) || (want.includes('away') && ['fortune', 'bad_news'].includes(got));
-    return { id, text, value, want, got, outcome: answer.certainty !== 'none' ? (isRight ? 'right' : 'wrong') : 'unsure', fills: answer.branch && node.branches.find((branch) => branch.id === answer.branch).fills };
+    return { id, text, value, want, got, outcome: isDecided(answer) ? (isRight ? 'right' : 'wrong') : 'unsure', fills: answer.branch && node.branches.find((branch) => branch.id === answer.branch).fills };
   });
   report('Branch at a question', branches);
 
@@ -85,7 +88,7 @@ async function main() {
   const topical = files.subjects.map(({ text, topics }) => {
     const { subjects, leaving } = score(text);
     const subject = readSubject(subjects, null, leaving);
-    const got = subject.certainty !== 'none' ? subject.topic ?? subject.move : 'unsure';
+    const got = isDecided(subject) ? subject.topic ?? subject.move : 'unsure';
     const isRight = topics.includes(got) || (MEANS[got] ?? []).some((topic) => topics.includes(topic));
     const isRightlyLost = got === 'unsure' && topics.includes('confused');
     return { text, want: topics, got, outcome: isRight || isRightlyLost ? 'right' : got === 'unsure' ? 'unsure' : 'wrong' };
@@ -95,7 +98,7 @@ async function main() {
   report('Move or statement', files.messages.map(({ text, act }) => {
     const { subjects, leaving } = score(text);
     const subject = readSubject(subjects, null, leaving);
-    const got = subject.certainty === 'none' ? 'unsure' : subject.move ?? 'statement';
+    const got = isDecided(subject) ? subject.move ?? 'statement' : 'unsure';
     const accepted = act.flatMap((name) => ({ statement: ['statement', 'trivia'], ask: ['statement', 'trivia', 'you', 'more'], more: ['more', 'why'] }[name] ?? [name]));
     return { text, want: act, got, outcome: got === 'unsure' ? 'unsure' : accepted.includes(got) ? 'right' : 'wrong' };
   }));
@@ -108,7 +111,7 @@ async function main() {
     const answer = node ? readAnswer(scores.answer, subject, node) : null;
     const isFree = !answer || (answer.certainty !== 'none' && answer.move === 'away');
     const said = isFree ? subject : answer;
-    const isBye = said.certainty !== 'none' && said.move === 'bye';
+    const isBye = isDecided(said) && said.move === 'bye';
     return { text: `[${id ?? 'free'}] ${text}`, leaving, want: [leaving ? 'bye' : 'no goodbye'], got: isBye ? 'bye' : 'no goodbye', outcome: isBye === leaving ? 'right' : 'wrong' };
   });
   report('Leaving: heard, or missed', farewells.filter(({ leaving }) => leaving));

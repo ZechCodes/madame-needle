@@ -19,8 +19,10 @@ const MENTION_SCORE = 0.2;
 const MENTION_MARGIN = 0.02;
 const RETURNED_SCORE = 0.3;
 // Seeing off somebody who is not leaving is her worst mistake. So one scorer listens for that and
-// nothing else, it has to be this sure, and without it no other score makes a goodbye.
+// nothing else, it has to be this sure, and without it no other score makes one that is clear.
 const LEAVING_SCORE = 0.6;
+// From here on it may be a goodbye, if it is not clearly something else.
+const DOUBTFUL_SCORE = 0.45;
 // Whatever she had asked, these are what they are when Needle hears them this clearly.
 const FIRM_SCORE = 0.3;
 // How far ahead of the next best a decision must be before it is clear.
@@ -32,6 +34,8 @@ const NEWS_MOVES = new Set(['trivia', 'good_news']);
 /** These answer whatever was asked, so they never lead away from it. */
 const ABOUT_HERE = new Set(['why', 'you', 'refuse', 'unsure']);
 const POLAR = new Set(['yes', 'no']);
+/** They may be leaving, or not. */
+export const isHalfGoodbye = ({ move, certainty }) => move === 'bye' && certainty === 'weak';
 /** A subject of its own as well as a move: asking for the future is asking for a card. */
 const SAME_AS = { future: 'fortune', goodbye: 'bye' };
 
@@ -56,7 +60,8 @@ export function readAnswer(scores, subject, node) {
   const answer = heard.move === 'bye' ? { ...heard, certainty: 'none' } : heard;
   const to = (choice) => ({ branch: null, move: null, certainty: subject.certainty, isReturned: false, ...choice });
   const hasSubject = subject.certainty !== 'none';
-  if (hasSubject && FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE) return to({ move: subject.move });
+  const isFirm = FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE && !isHalfGoodbye(subject);
+  if (hasSubject && isFirm) return to({ move: subject.move });
   // "Why do you ask?" is about the question, not a change of subject.
   const isAboutHere = answer.move === 'away' && ABOUT_HERE.has(subject.move);
   if ((answer.certainty !== 'none' && !isAboutHere) || !hasSubject || subject.move === 'scrap') return answer;
@@ -107,6 +112,7 @@ export function readSubject(scores, current, leaving = 0) {
   if (current && (result.certainty === 'none' || move === 'scrap') && scores[current] + STAYING >= Math.max(SUBJECT_SCORE, move === 'scrap' ? best.score + STAYING : best.score)) {
     return { ...result, move: null, topic: current, certainty: 'weak' };
   }
+  if (leaving >= DOUBTFUL_SCORE && result.certainty === 'none') return { ...result, move: 'bye', topic: null, certainty: 'weak' };
   return result;
 }
 

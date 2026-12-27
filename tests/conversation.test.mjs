@@ -176,8 +176,8 @@ test('"good, and you?" gets both', () => {
 
 // When Needle is wrong, unsure, or has no value
 
-test('unsure of the branch, she asks once more and then lets it go', () => {
-  const visit = askedBy({}, { mumble: { answer: { yes: 0.2, no: 0.19 } } });
+test('unsure of an answer she needs, she asks once more and then lets it go', () => {
+  const visit = askedBy({ learns: 'thing' }, { mumble: { answer: { yes: 0.2, no: 0.19 } } });
   assert.ok(hasOneOf(visit.say('mumble'), data.ASK_AGAIN));
   const second = visit.say('mumble');
   assert.ok(hasOneOf(second, ['OTHER']), textOf(second));
@@ -185,9 +185,80 @@ test('unsure of the branch, she asks once more and then lets it go', () => {
 });
 
 test('sure of the second try, she takes it', () => {
-  const visit = askedBy({}, { mumble: {}, tea: { answer: 'tea' } });
+  const visit = askedBy({ learns: 'thing' }, { mumble: {}, tea: { answer: 'tea' } });
   visit.say('mumble');
   assert.ok(hasOneOf(visit.say('tea'), ['TEA']));
+});
+
+// Cold reading: the less sure she is, the less she claims
+
+const COLD_ANYWHERE = [...data.COLD, ...data.HALF_GOODBYE, ...data.TOPICS.flatMap(({ cold = [] }) => cold), ...data.DETAIL.map((line) => line.replace('{it}. ', ''))];
+const WEAK_YES = { answer: { yes: 0.3, no: 0.2 } };
+
+test('a clear answer gets the line for it, a weak one a line that suits any answer, and an unclear one a line that suits anything', () => {
+  const visit = () => askedBy({}, { yes: { answer: 'yes' }, 'sort of': WEAK_YES, mumble: {} });
+  assert.ok(hasOneOf(visit().say('yes'), ['YES']));
+  const weak = visit().say('sort of');
+  assert.ok(hasOneOf(weak, ['OTHER']) && !hasOneOf(weak, ['YES']));
+  assert.ok(hasOneOf(visit().say('mumble'), data.COLD));
+});
+
+test('after a weak answer she goes on to the next question only if every answer leads there', () => {
+  const next = { ...NODE, id: 'next', ask: 'And then?', chained: true };
+  const goesOn = (thens) => {
+    const node = { ...NODE, branches: NODE.branches.slice(0, 2).map((branch, index) => ({ ...branch, then: thens[index] })) };
+    const visit = createVisit({ 'sort of': WEAK_YES }, { random: ALWAYS_FIRST, changes: { TREE: [node, next, { ...next, id: 'elsewhere', ask: 'Or that?' }], CALLBACKS: [], ASIDES: [''] } });
+    visit.begin();
+    return /And then\?$/.test(textOf(visit.say('sort of')));
+  };
+  assert.deepEqual([goesOn(['next', 'next']), goesOn(['next', 'elsewhere'])], [true, false]);
+});
+
+test('a subject she only half hears gets a line that suits any side of it', () => {
+  const visit = createVisit({ 'about the rent': { subject: { money: 0.3, work: 0.25 } } }, { changes: NO_QUESTIONS });
+  assert.ok(hasOneOf(visit.say('about the rent'), topicNamed('money').cold));
+});
+
+test('she is not vague twice in a row', () => {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const heard = { mumble: {}, 'about the rent': { answer: '~away', subject: { money: 0.3, work: 0.25 } }, 'or so': { answer: { '~nod': 0.3, '~away': 0.2 }, subject: { '~nod': 0.3, '~yes': 0.25 } } };
+    const visit = createVisit(heard, { random: seededRandom(seed) });
+    visit.begin();
+    let wasVague = false;
+    for (const message of ['mumble', 'about the rent', 'mumble', 'or so', 'mumble', 'mumble', 'about the rent', 'or so']) {
+      const turn = visit.say(message);
+      const isVague = hasOneOf(turn, COLD_ANYWHERE);
+      assert.ok(!(isVague && wasVague), textOf(turn));
+      wasVague = isVague;
+    }
+  }
+});
+
+test('a detail from an unclear answer is said back, and nothing is claimed about it', () => {
+  const turn = askedBy({}, { 'soup probably': { answer: { tells: 0.3, no: 0.2 }, fill: 'soup' } }).say('soup probably');
+  assert.ok(hasOneOf(turn, data.DETAIL.map((line) => line.replace('{it}', 'Soup'))), textOf(turn));
+});
+
+test('a doubtful goodbye gets no farewell and no question', () => {
+  const visit = askedBy({}, { 'i should let you get on': { subject: { thanks: 0.1, '~yes': 0.05 }, leaving: 0.5 } });
+  const turn = visit.say('i should let you get on');
+  assert.ok(data.HALF_GOODBYE.includes(textOf(turn)), textOf(turn));
+  assert.notEqual(turn.topic, 'goodbye');
+});
+
+test('she never reads anybody cold after a crisis, a loss or abuse', () => {
+  const heard = { mumble: {}, 'about the rent': { answer: '~away', subject: { money: 0.3, work: 0.25 } }, 'i should let you get on': { answer: '~away', leaving: 0.5 }, 'sort of': WEAK_YES, 'soup probably': { answer: { tells: 0.3, no: 0.2 }, fill: 'soup' }, 'i love pizza': { answer: '~away', subject: 'food' } };
+  for (const hard of ['my grandma died', 'my boyfriend hit me', 'i want to kill myself']) {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const visit = createVisit(heard, { random: seededRandom(seed) });
+      visit.begin();
+      visit.say(hard);
+      for (const message of ['mumble', 'i should let you get on', 'about the rent', 'i love pizza', 'mumble', 'sort of', 'soup probably', 'about the rent', 'i should let you get on', 'i love pizza', 'mumble', 'mumble']) {
+        const turn = visit.say(message);
+        assert.ok(!hasOneOf(turn, COLD_ANYWHERE), `${hard}: ${textOf(turn)}`);
+      }
+    }
+  }
 });
 
 test('a blank Needle could not fill is never shown', () => {
