@@ -20,7 +20,7 @@ A conversation is a path through a tree. Each place in the tree in `site/data/tr
 
 Needle is a tiny model built to call tools. It cannot chat, so it does two smaller jobs:
 
-1. **It picks the branch.** Needle turns your message into a vector. `site/js/matcher.js` compares that with the example replies for each branch, and with "you changed the subject". It never looks at the words themselves. `site/js/reader.js` decides whether the best match is clear enough. If not, she asks again.
+1. **It picks the branch.** Needle turns your message into a vector. `site/js/matcher.js` compares that with the example replies for each branch, and with "you changed the subject". It never looks at the words themselves. `site/js/reader.js` decides how clear the best match is, and that decides how specific she may be. See [Cold reading](#cold-reading).
 2. **It fills the blanks.** If the branch has a blank, such as a pet's name, Needle is given one small tool for that blank and your message. `site/js/blanks.js` lists the tools. The code only checks the answer: you must have typed it, and it must fit the sentence. If it fails, some blanks get a second try with different wording. After that she uses a line without the blank.
 
 If you change the subject, Needle matches the message to one of her 32 subjects and she follows you there. `site/js/conversation.js` keeps your place in the tree, `memory.js` keeps what you told her, and `prompter.js` picks what she asks next.
@@ -31,9 +31,36 @@ Afterwards Needle is asked which fortune-telling tool it would use. Its `reasoni
 
 The model runs in a Web Worker, so the cabinet keeps moving while she thinks.
 
+## Cold reading
+
+Real fortune tellers say things you can take as being about you, whatever you meant. She does the same, on purpose, because Needle misreads people. Each reading is clear, weak or neither, and the less clear it is, the less she claims:
+
+| The reading | What she says | Where the lines are |
+| --- | --- | --- |
+| Clear | A line for that answer or subject | `says` in `tree.js`, `replies` in `oracle.js` |
+| Weak | A line that touches the subject and fits any answer to it | `other` in `tree.js`, `cold` in `oracle.js` |
+| Neither | A line that fits nearly anything: "You say that as if it were the whole story." | `COLD` in `small-talk.js` |
+
+She avoids two vague lines in a row, and asks again only when she needs the answer, such as a name. If Needle found a real detail in a doubtful answer, she says it back and claims nothing about it (`DETAIL`). If you may be leaving and may not, she says something that suits both (`HALF_GOODBYE`).
+
+After somebody mentions a crisis, a loss or abuse, she speaks plainly and none of these lines are used. None of them may hint at illness, death, betrayal or danger.
+
+Even a clear reading can be wrong. So before you add a line under `says`, ask: if they had said the opposite, would this still sound like an answer? Keep the lines that fail that test few, and funny.
+
+It helps a little. An agent wrote 200 new messages without seeing her examples, and two other agents judged her replies without knowing the version or how she had read the message. This is how often both said a reply made at least some sense:
+
+| How she read the message | Before | After |
+| --- | --- | --- |
+| Right | 83% of 94 | 79% of 94 |
+| Wrong | 56% of 55 | 67% of 51 |
+| Unsure | 41% of 51 | 60% of 55 |
+| All 200 | 65% | 71% |
+
+So the vaguer lines help when she misreads you and cost a little when she doesn't. Replies that made complete sense did not become more common: 45% and 46% before, by the two judges, and 44% and 40% after. In a long chat about something she has no subject for, she still comes across as dodging. The messages are in `tests/heldout/visits.json`.
+
 ## How well she listens
 
-These are messages nobody tuned on, written without seeing her examples. `npm run eval -- heldout` scores them, leaving out any that match an example word for word. "Unsure" means she asks again or changes the subject instead of guessing.
+These are messages nobody tuned on, written without seeing her examples. `npm run eval -- heldout` scores them, leaving out any that match an example word for word. "Unsure" means she does not act on a guess.
 
 | What Needle decides | Messages | Right | Wrong | Unsure |
 | --- | --- | --- | --- | --- |
@@ -43,6 +70,10 @@ These are messages nobody tuned on, written without seeing her examples. `npm ru
 | The word for the blank, once the branch is right | 83 | 88% | 4% | 8% |
 
 So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 80% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
+
+A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 146 new messages, she saw off 1 of 88 people who were staying, and missed 27 of the 58 who were leaving.
+
+Known miss: a very short name after "hi im", as in "hi im jo", is not picked up, so she asks for it again. "im jo" works.
 
 ## Change what she says
 
@@ -66,6 +97,7 @@ npm test                    # the tree, blanks, conversation, repeats, loading
 npm run eval -- tuning      # the real model on messages used for tuning
 npm run eval -- heldout     # the real model on messages kept apart
 npm run eval -- heldout --only goodbyes   # one file of a set
+npm run replies -- tests/heldout/visits.json out.json   # her replies to new messages, for people to judge
 npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence
 ```
 

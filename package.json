@@ -16,6 +16,7 @@
     "vectors": "node scripts/train.mjs",
     "chat": "node scripts/chat.mjs",
     "eval": "node scripts/evaluate.mjs",
+    "replies": "node scripts/replies.mjs",
     "e2e": "node scripts/e2e.mjs",
     "social": "node scripts/social-image.mjs"
   },

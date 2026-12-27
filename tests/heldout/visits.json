@@ -1,0 +1,821 @@
+{
+ "answers": [
+  {
+   "node": "reason",
+   "text": "my bus isnt for another 20 min"
+  },
+  {
+   "node": "reason",
+   "text": "my sister sent me the link and said \"this is so you\" and i'm trying to work out if thats an insult"
+  },
+  {
+   "node": "how-are-you",
+   "text": "well i got a parking spot right outside so i'm basically royalty"
+  },
+  {
+   "node": "day-good",
+   "text": "the kids were at their dads and i sat in silence for three hours"
+  },
+  {
+   "node": "day-bad",
+   "text": "printer. thats all i'll say"
+  },
+  {
+   "node": "day-bad",
+   "text": "nah im good, just wanna look at a cactus for a bit"
+  },
+  {
+   "node": "believe",
+   "text": "my mum reads the coffee cups so i have to say yes"
+  },
+  {
+   "node": "expected",
+   "text": "i was expecting a slot machine tbh"
+  },
+  {
+   "node": "plants",
+   "text": "define keep"
+  },
+  {
+   "node": "plants",
+   "text": "34 at last count, my husband thinks its 20"
+  },
+  {
+   "node": "plant-name",
+   "text": "they're all called steve"
+  },
+  {
+   "node": "plant-name",
+   "text": "the fern is technically my roommates but i call her Doris"
+  },
+  {
+   "node": "heckler",
+   "text": "its you"
+  },
+  {
+   "node": "heckler",
+   "text": "sorry. my boss made me redo a whole spreadsheet for no reason and youre the first thing i saw"
+  },
+  {
+   "node": "flatterer",
+   "text": "only the ones with spikes"
+  },
+  {
+   "node": "flatterer",
+   "text": "i said it to a parking meter this morning so dont get excited"
+  },
+  {
+   "node": "knock",
+   "text": "who's there"
+  },
+  {
+   "node": "knock",
+   "text": "please no more"
+  },
+  {
+   "node": "your-joke",
+   "text": "why did the scarecrow get a promotion? he was outstanding in his field"
+  },
+  {
+   "node": "your-joke",
+   "text": "i know one but its in polish and it does not work in english, believe me i tried"
+  },
+  {
+   "node": "what-happened",
+   "text": "he said he'd call and its thursday"
+  },
+  {
+   "node": "what-happened",
+   "text": "long version or nothing. so basically karen from upstairs has a drum kit now"
+  },
+  {
+   "node": "somebody-to-tell",
+   "text": "my dog has heard all of it twice"
+  },
+  {
+   "node": "somebody-to-tell",
+   "text": "not really, moved here in august and havent got round to people yet"
+  },
+  {
+   "node": "biggest",
+   "text": "tax return"
+  },
+  {
+   "node": "biggest",
+   "text": "honestly its not one big thing its like 400 tiny ones"
+  },
+  {
+   "node": "can-wait",
+   "text": "it has waited since march"
+  },
+  {
+   "node": "can-wait",
+   "text": "yes. my manager would personally pull it down"
+  },
+  {
+   "node": "who-did-it",
+   "text": "myself mostly"
+  },
+  {
+   "node": "who-did-it",
+   "text": "Darren. obviously Darren"
+  },
+  {
+   "node": "curse",
+   "text": "can it be like a wet sock level curse"
+  },
+  {
+   "node": "curse",
+   "text": "nah he's alright really, i just needed to moan"
+  },
+  {
+   "node": "last-ate",
+   "text": "shredded cheese standing in front of the fridge"
+  },
+  {
+   "node": "last-ate",
+   "text": "rice and beans, same as yesterday, same as tomorow"
+  },
+  {
+   "node": "who-cooked",
+   "text": "a man named uber"
+  },
+  {
+   "node": "who-cooked",
+   "text": "my grandma, she doesnt let anybody in the kitchen"
+  },
+  {
+   "node": "sweet-salty",
+   "text": "both at once like a normal person. salted caramel"
+  },
+  {
+   "node": "sweet-salty",
+   "text": "pickles"
+  },
+  {
+   "node": "sun-rain",
+   "text": "i burn in like 4 minutes so guess"
+  },
+  {
+   "node": "sun-rain",
+   "text": "fog"
+  },
+  {
+   "node": "where",
+   "text": "leeds, so you can imagine"
+  },
+  {
+   "node": "where",
+   "text": "im in manila, it is raining since monday and my shoes are not dry anymore"
+  },
+  {
+   "node": "particular",
+   "text": "haha no. well. maybe"
+  },
+  {
+   "node": "particular",
+   "text": "asking for a friend and the friend is actually a friend this time"
+  },
+  {
+   "node": "do-they-know",
+   "text": "i liked a photo from 2019 by accident at 1am so yeah i think they know"
+  },
+  {
+   "node": "what-stops",
+   "text": "she's my best mates sister"
+  },
+  {
+   "node": "what-stops",
+   "text": "im 52 love, i dont remember how this goes"
+  },
+  {
+   "node": "they-said",
+   "text": "\"oh cool\""
+  },
+  {
+   "node": "they-said",
+   "text": "they havent found out what are you talking about"
+  },
+  {
+   "node": "love-first",
+   "text": "how they talk to waiters"
+  },
+  {
+   "node": "love-first",
+   "text": "did you know octopuses have three hearts"
+  },
+  {
+   "node": "hoping",
+   "text": "that i can quit and it'll all be fine"
+  },
+  {
+   "node": "hoping",
+   "text": "nothing really i just like pressing buttons"
+  },
+  {
+   "node": "one-step",
+   "text": "open the email. just open it"
+  },
+  {
+   "node": "one-step",
+   "text": "friday is my day off im not doing anything before or during it"
+  },
+  {
+   "node": "want-to-know",
+   "text": "only the good bits, like a trailer"
+  },
+  {
+   "node": "want-to-know",
+   "text": "nope. i dont even read the back of books"
+  },
+  {
+   "node": "gut",
+   "text": "its saying burrito"
+  },
+  {
+   "node": "gut",
+   "text": "it says no but it says no to everything, it said no to my wedding and that turned out ok"
+  },
+  {
+   "node": "whose-advice",
+   "text": "my mother. she's probably typing it now"
+  },
+  {
+   "node": "whose-advice",
+   "text": "nobody, i didnt tell anyone i was doing it"
+  },
+  {
+   "node": "rich-first",
+   "text": "a second dishwasher so i never have to unload the first one"
+  },
+  {
+   "node": "rich-first",
+   "text": "id pay off my brothers van and then buy an unreasonable amount of cheese"
+  },
+  {
+   "node": "saver",
+   "text": "depends if its payday"
+  },
+  {
+   "node": "pet-name",
+   "text": "officially Princess Leia but she answers to oi"
+  },
+  {
+   "node": "pet-name",
+   "text": "he came with the name kevin and we couldnt do that to him, so now he is also kevin but with respect"
+  },
+  {
+   "node": "pet-forgive",
+   "text": "he ate my retainer. so no"
+  },
+  {
+   "node": "pet-forgive",
+   "text": "have they forgiven ME is the question, i got the wrong biscuits"
+  },
+  {
+   "node": "job",
+   "text": "move boxes from one place to a different place"
+  },
+  {
+   "node": "job",
+   "text": "i answer phones for the water company so mostly get shouted at"
+  },
+  {
+   "node": "like-work",
+   "text": "blink blink"
+  },
+  {
+   "node": "like-work",
+   "text": "do you know if the shop next door is still open"
+  },
+  {
+   "node": "villain",
+   "text": "we have a guy who microwaves fish"
+  },
+  {
+   "node": "villain-crime",
+   "text": "replies all. every time"
+  },
+  {
+   "node": "villain-crime",
+   "text": "what time do you close"
+  },
+  {
+   "node": "subject",
+   "text": "organic chemisty and i want to go home"
+  },
+  {
+   "node": "subject",
+   "text": "im learning driving at 41, does that count"
+  },
+  {
+   "node": "cram",
+   "text": "i do it the morning of, on the bus"
+  },
+  {
+   "node": "cram",
+   "text": "color coded calendar since september, i know, i know"
+  },
+  {
+   "node": "worked-yesterday",
+   "text": "it worked an hour ago!!"
+  },
+  {
+   "node": "language",
+   "text": "excel"
+  },
+  {
+   "node": "language",
+   "text": "mostly php and regret"
+  },
+  {
+   "node": "listening",
+   "text": "the same one song from my daughters cartoon, on a loop, for nine days"
+  },
+  {
+   "node": "listening",
+   "text": "fado, it is portuguese, very sad, you would like"
+  },
+  {
+   "node": "sing",
+   "text": "i do the guitar bits with my mouth"
+  },
+  {
+   "node": "sing",
+   "text": "anyway i got my hair cut and nobodys noticed"
+  },
+  {
+   "node": "instrument",
+   "text": "recorder, year 4, retired at my peak"
+  },
+  {
+   "node": "instrument",
+   "text": "my knee clicks when i go upstairs now, is that normal at 33"
+  },
+  {
+   "node": "rewatch",
+   "text": "shrek 2 and i will not be taking questions"
+  },
+  {
+   "node": "rewatch",
+   "text": "i fall asleep in all of them so never seen one too many times, more like 40 halves"
+  },
+  {
+   "node": "watch-with",
+   "text": "my flatmate knows the lines now against his will"
+  },
+  {
+   "node": "watch-with",
+   "text": "alone w a blanket and my phone so not even really watching"
+  },
+  {
+   "node": "playing",
+   "text": "same farm game since lockdown, i have 11,000 turnips"
+  },
+  {
+   "node": "playing",
+   "text": "i dont game but my son does and i hear a lot of screaming"
+  },
+  {
+   "node": "loser",
+   "text": "we dont play monopoly in my house anymore put it that way"
+  },
+  {
+   "node": "dream",
+   "text": "i was late for an exam but the exam was my old gym"
+  },
+  {
+   "node": "dream",
+   "text": "dont dream. or dont remember. same thing"
+  },
+  {
+   "node": "dream-again",
+   "text": "no but the teeth one yes"
+  },
+  {
+   "node": "dream-again",
+   "text": "its so hot in here i swear they put the heating on for a laugh"
+  },
+  {
+   "node": "owl",
+   "text": "neither, im a 2pm to 4pm person"
+  },
+  {
+   "node": "owl",
+   "text": "bakery starts at 3am so you tell me"
+  },
+  {
+   "node": "up-late",
+   "text": "a baby"
+  },
+  {
+   "node": "up-late",
+   "text": "thinking about something i said in 2014"
+  },
+  {
+   "node": "water",
+   "text": "coffee has water in it"
+  },
+  {
+   "node": "water",
+   "text": "my cousin is getting married on saturday and i still have no shoes"
+  },
+  {
+   "node": "proper-rest",
+   "text": "sunday, i watched a pigeon for about an hour. 10/10"
+  },
+  {
+   "node": "sea-mountains",
+   "text": "pool"
+  },
+  {
+   "node": "sea-mountains",
+   "text": "i cant swim and i dont like hills so put car park"
+  },
+  {
+   "node": "anywhere",
+   "text": "my bed"
+  },
+  {
+   "node": "anywhere",
+   "text": "my grandmothers house in oaxaca, the kitchen specifically"
+  },
+  {
+   "node": "travel-with",
+   "text": "my bag. my bag gets the seat"
+  },
+  {
+   "node": "travel-with",
+   "text": "not him, he hums"
+  },
+  {
+   "node": "packing",
+   "text": "ive already packed and it isnt til february"
+  },
+  {
+   "node": "packing",
+   "text": "is it weird to eat cereal with orange juice"
+  },
+  {
+   "node": "seen-one",
+   "text": "i lived above a pub for two years so probably"
+  },
+  {
+   "node": "seen-one",
+   "text": "theres a cupboard in our house we dont open, thats all im saying"
+  },
+  {
+   "node": "gary",
+   "text": "is gary single"
+  },
+  {
+   "node": "family-size",
+   "text": "9 cousins on one side and nobody on the other"
+  },
+  {
+   "node": "family-size",
+   "text": "can you tell me if i should buy the red coat"
+  },
+  {
+   "node": "family-call",
+   "text": "they use my netflix, thats how i know they're alive"
+  },
+  {
+   "node": "family-call",
+   "text": "my aunt has a key. nobody gave it to her"
+  },
+  {
+   "node": "family-loud",
+   "text": "everyone would say me and everyone is wrong"
+  },
+  {
+   "node": "family-loud",
+   "text": "uncle tony, you can hear him from the motorway"
+  },
+  {
+   "node": "why-tonight",
+   "text": "cant sleep and the wifi works"
+  },
+  {
+   "node": "why-tonight",
+   "text": "got a letter from the landlord and now im just asking everything everything"
+  },
+  {
+   "node": "reasons",
+   "text": "sometimes the reason is i didnt read the instructions"
+  },
+  {
+   "node": "reasons",
+   "text": "how do you get candle wax out of a carpet"
+  },
+  {
+   "node": "outside",
+   "text": "theres a window but it looks at another window"
+  },
+  {
+   "node": "outside",
+   "text": "someone just dropped a whole tray of drinks behind me hahaha"
+  },
+  {
+   "node": "lightning",
+   "text": "sure go on"
+  },
+  {
+   "node": "lightning",
+   "text": "is this gonna take long"
+  },
+  {
+   "node": "week-best",
+   "text": "found a tenner in my winter coat"
+  },
+  {
+   "node": "week-best",
+   "text": "the lady at the shop remembered my name :)"
+  },
+  {
+   "node": "told-anyone",
+   "text": "put it straight in the group chat, 0 replies"
+  },
+  {
+   "node": "told-anyone",
+   "text": "youre the first. dont make it weird"
+  },
+  {
+   "node": "love-thing",
+   "text": "the smell of petrol"
+  },
+  {
+   "node": "love-thing",
+   "text": "when a meeting gets cancelled"
+  },
+  {
+   "node": "cat-dog",
+   "text": "allergic to both, put me down for a lizard"
+  },
+  {
+   "node": "cat-dog",
+   "text": "dogs but the cat is in the room so CATS"
+  },
+  {
+   "node": "offer-card",
+   "text": "will it cost me anything"
+  },
+  {
+   "node": "offer-card",
+   "text": "hang on my tea's boiling over"
+  },
+  {
+   "node": "secret-skill",
+   "text": "parallel parking a 7.5 tonne lorry first go"
+  },
+  {
+   "node": "secret-skill",
+   "text": "i can tell who's coming up the stairs by the footsteps"
+  },
+  {
+   "node": "who-taught",
+   "text": "youtube, a man called Dave with 200 subscribers"
+  },
+  {
+   "node": "who-taught",
+   "text": "nobody, i broke four of them first"
+  },
+  {
+   "node": "high-score",
+   "text": "is it you"
+  },
+  {
+   "node": "high-score",
+   "text": "my phone's on 3% so be quick"
+  },
+  {
+   "node": "clipboard",
+   "text": "hes from the council. they're always from the council"
+  },
+  {
+   "node": "clipboard",
+   "text": "do you ever get birds landing on you"
+  },
+  {
+   "node": "clipboard",
+   "text": "my football team lost again btw 4 nil"
+  }
+ ],
+ "free": [
+  {
+   "text": "is it gonna snow this year"
+  },
+  {
+   "text": "my landlord put the rent up again"
+  },
+  {
+   "text": "can u do my homework"
+  },
+  {
+   "text": "got the job!!!!"
+  },
+  {
+   "text": "what should i have for tea"
+  },
+  {
+   "text": "i think my neighbour is stealing my wifi"
+  },
+  {
+   "text": "thinking of cutting a fringe. thoughts"
+  },
+  {
+   "text": "do you know any good names for a goldfish"
+  },
+  {
+   "text": "my back hurts and im only 29"
+  },
+  {
+   "text": "im on a train and the man opposite is eating a whole cucumber"
+  },
+  {
+   "text": "whats your real name"
+  },
+  {
+   "text": "are you ai"
+  },
+  {
+   "text": "my ex just got engaged lol"
+  },
+  {
+   "text": "going to japan in april, first time on a plane that long"
+  },
+  {
+   "text": "i burnt the lasagne"
+  },
+  {
+   "text": "should i text her"
+  },
+  {
+   "text": "my son lost his first tooth today and he wants to keep it in his pocket"
+  },
+  {
+   "text": "bought a bike. have not ridden bike"
+  },
+  {
+   "text": "whats 17 x 23"
+  },
+  {
+   "text": "it is my birthday but nobody at work said something"
+  },
+  {
+   "text": "who's gonna win the world cup"
+  },
+  {
+   "text": "i hate mondays, original i know"
+  },
+  {
+   "text": "i failed my driving test again, thats 4"
+  },
+  {
+   "text": "do cactuses need sun or can i put one in the bathroom"
+  },
+  {
+   "text": "the wedding is in 3 weeks and my dress doesnt zip"
+  },
+  {
+   "text": "tell me something nobody knows"
+  },
+  {
+   "text": "learning to knit. its a scarf or possibly a net"
+  },
+  {
+   "text": "my cat looked at the corner of the room for an hour"
+  },
+  {
+   "text": "there's a spider in the bath and i've just decided i don't shower anymore"
+  },
+  {
+   "text": "i miss my old flat"
+  },
+  {
+   "text": "is mercury in retrograde or is it just my team"
+  },
+  {
+   "text": "i've been putting off calling the dentist for eight months"
+  },
+  {
+   "text": "hola, hablas español?"
+  },
+  {
+   "text": "ur funny"
+  },
+  {
+   "text": "this is dumb"
+  },
+  {
+   "text": "how much do you cost"
+  },
+  {
+   "text": "we're getting a puppy on saturday and i haven't told my husband that it's two puppies"
+  },
+  {
+   "text": "my boss said \"lets have a chat tomorrow\" and nothing else"
+  },
+  {
+   "text": "should i move to canada"
+  },
+  {
+   "text": "can't decide between the blue sofa and the green one"
+  },
+  {
+   "text": "i won 12 quid on the lottery"
+  },
+  {
+   "text": "i am new in this country and the bus driver called me \"darling\", is it normal?"
+  },
+  {
+   "text": "why do my socks keep vanishing"
+  },
+  {
+   "text": "my best friend's gone quiet on me and i dont know what i did"
+  },
+  {
+   "text": "planted tomatoes in june and got exactly one tomato"
+  },
+  {
+   "text": "the lift is broken and i live on 7"
+  },
+  {
+   "text": "i start uni on monday and i dont know how to work a washing machine"
+  },
+  {
+   "text": "do you get bored in there"
+  },
+  {
+   "text": "asdfghjkl"
+  },
+  {
+   "text": "im retired now 3 weeks and i already alphabetised the spices"
+  }
+ ],
+ "chats": [
+  [
+   "hiya, im Bex",
+   "long day. i do dog grooming and today was all poodles",
+   "well one of them was called Gerald",
+   "do you get many people in here",
+   "i'm supposed to be doing my accounts but here we are",
+   "haha yeah",
+   "i want to open my own place, thats the dream. got a name for it and everything",
+   "Shampooch",
+   "dont laugh",
+   "my mum thinks i should stay where i am bc its steady",
+   "what do you think though, honestly",
+   "ok ok",
+   "theres a shop empty on our road and i keep walking past it slow like a weirdo",
+   "right i need to go feed the cat before he starts on the sofa x"
+  ],
+  [
+   "why do you need to know",
+   "fine. marcus",
+   "not really",
+   "is this just a bunch of canned lines or what",
+   "im waiting for my car, they said 40 minutes and that was two hours ago",
+   "its a 2009 focus so you can imagine what theyre going to say",
+   "no",
+   "i drive for work so without it im stuck basically",
+   "do you know anything about gearboxes",
+   "didnt think so",
+   "alright tell me my future then. does it have a car in it",
+   "lol ok that was decent",
+   "theyre calling my name. cheers cactus"
+  ],
+  [
+   "Hello Madame! My name is Ilona, I am from Hungary but I live now in Glasgow",
+   "It is my first winter here and it is dark at half past three, why did nobody tell me this",
+   "I am working in the hospital kitchen, we do six hundred lunches",
+   "Yes, a little bit",
+   "My daughter is eight and she already speaks like a Scottish person, I do not understand her on the phone",
+   "Can you see if we will get the bigger flat? We are on the list",
+   "I hope for one with a balcony, for paprika plants",
+   "You are also a plant, so maybe you understand",
+   "What do you eat in there?",
+   "Haha, very good",
+   "On Friday I have an English exam, the speaking part. I am nervous because I forget the small words",
+   "My teacher says I must talk with more people. Do you count as people?",
+   "Thank you, I will tell my daughter about you",
+   "Good night Madame"
+  ],
+  [
+   "jonah!! im 16 and im SO bored",
+   "my phone is at 40% so you have 40% to impress me",
+   "we're at my grandparents for the week and the internet only works in the hallway so im sat on the floor in the hallway",
+   "do u know any secrets",
+   "omg",
+   "i have a crush on someone in my band but if it goes bad we lose our drummer",
+   "yeah",
+   "we're called wet cement. we have two songs and one is a cover",
+   "are you actually magic or",
+   "ok what about this, will we win battle of the bands in march",
+   "my nan just walked past and asked who im talking to and i said a cactus and she said thats nice",
+   "nah",
+   "should i tell him or just play bass at him really meaningfully",
+   "ok dinner byeeee"
+  ]
+ ]
+}
