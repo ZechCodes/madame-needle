@@ -95,7 +95,7 @@ export const TOPICS = [
     id: 'thanks',
     title: 'The Gratitude',
     examples: [
-      'thx so much', 'cheers',
+      'thx so much', 'cheers', 'haha thanks', 'haha thank you', 'lol thanks', 'ok thanks',
       'thank you', 'thanks', 'thanks so much', 'thank you madame needle', 'i appreciate it', 'that was helpful, thanks',
       'ty', 'cheers for that', 'much appreciated', 'thanks for the advice', 'thats really useful thank you', 'im grateful',
       'thanks a lot', 'many thanks', 'thanks a bunch', 'thank you for listening', 'thank you, that helps', 'tysm',
@@ -334,7 +334,7 @@ export const TOPICS = [
       'Do not talk to me about food. All day long, the popcorn machine. Never once has it offered.',
       'If there is a thing at the back of the fridge, no. The ball just went green. Do not.',
       'I eat sunlight. It tastes like being ignored by a window. Yours sounds better.',
-      'You could always have {thing}. You did tell me you love it, and I am very suggestible.',
+      'Eat first. {thing} can wait. Nobody ever loved anything well on an empty stomach.',
     ],
     fortunes: [
       'I see melted cheese in your near future. This is less a prophecy than an intervention.',
