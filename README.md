@@ -43,8 +43,6 @@ Real fortune tellers say things you can take as being about you, whatever you me
 
 She avoids two vague lines in a row, and asks again only when she needs the answer, such as a name. If Needle found a real detail in a doubtful answer, she says it back and claims nothing about it (`DETAIL`). If you may be leaving and may not, she says something that suits both (`HALF_GOODBYE`).
 
-After somebody mentions a crisis, a loss or abuse, she speaks plainly and none of these lines are used. None of them may hint at illness, death, betrayal or danger.
-
 Even a clear reading can be wrong. So before you add a line under `says`, ask: if they had said the opposite, would this still sound like an answer? Keep the lines that fail that test few, and funny.
 
 It helps a little. An agent wrote 200 new messages without seeing her examples, and two other agents judged her replies without knowing the version or how she had read the message. This is how often both said a reply made at least some sense:
@@ -64,12 +62,12 @@ These are messages nobody tuned on, written without seeing her examples. `npm ru
 
 | What Needle decides | Messages | Right | Wrong | Unsure |
 | --- | --- | --- | --- | --- |
-| Which branch your answer takes | 245 | 53% | 28% | 18% |
-| What a new subject is | 103 | 55% | 17% | 28% |
-| Whether you mentioned a pet, a job, a place and so on | 148 | 72% | 18% | 10% |
-| The word for the blank, once the branch is right | 83 | 88% | 4% | 8% |
+| Which branch your answer takes | 245 | 53% | 27% | 20% |
+| What a new subject is | 103 | 58% | 13% | 29% |
+| Whether you mentioned a pet, a job, a place and so on | 148 | 71% | 19% | 10% |
+| The word for the blank, once the branch is right | 82 | 88% | 4% | 9% |
 
-So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 80% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
+So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 81% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
 
 A wrong goodbye spoils a chat more than any other mistake, so leaving has a scorer of its own and has to be very clear. On a separate set of 146 new messages, she saw off 1 of 88 people who were staying, and missed 27 of the 58 who were leaving.
 
