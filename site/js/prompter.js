@@ -100,9 +100,9 @@ export class Prompter {
     return this.#tree.find((question) => question.id === id && this.#isAskable(question));
   }
 
-  #isAskable({ id, ask, learns, unless, spooky, topic, early, after = 0 }) {
+  #isAskable({ id, ask, learns, unless, spooky, festive, topic, early, after = 0 }) {
     if (this.#asked.has(id) || this.#turn < after || (early && this.#turn > 3)) return false;
-    if (this.#isTender && (spooky || TENDER_TOPICS.has(topic))) return false;
+    if (this.#isTender && (spooky || festive || TENDER_TOPICS.has(topic))) return false;
     if (unless && this.#memory.recall(unless)) return false;
     // They told her, but not in words she could keep.
     if (learns && this.#learnedOn.has(learns) && !this.#memory.recall(learns)) return false;

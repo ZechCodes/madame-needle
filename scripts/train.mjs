@@ -3,8 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GOODBYE, MENTIONS, MOVES, SCRAPS, TRIVIA } from '../site/data/moves.js';
-import { TOPICS } from '../site/data/oracle.js';
-import { CALLBACKS, TREE } from '../site/data/tree.js';
+import * as everyday from '../site/data/index.js';
 import { normalise } from '../site/js/matcher.js';
 import { WEIGHTS } from '../site/js/model-files.js';
 import { seededRandom } from './random.mjs';
@@ -31,8 +30,9 @@ const split = (text) => text.split('|').map((example) => normalise(example) || '
 /**
  * Everything the matcher learns from: for each scorer, a list of [label, message] pairs.
  * A label with a `~` is a move (see moves.js) or a subject away from the question, not a branch.
+ * @param {object} [data] what she can say, if that is more than she says every day
  */
-export function lessons() {
+export function lessons({ TOPICS, TREE, CALLBACKS } = everyday) {
   const moves = Object.fromEntries(Object.entries(MOVES).map(([move, text]) => [move, split(text)]));
   const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.map((text) => normalise(text) || '?')]));
   const label = (name, messages) => messages.map((message) => [name, message]);

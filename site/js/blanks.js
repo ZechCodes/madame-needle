@@ -13,17 +13,18 @@ function describe([name, description, argument, meaning], kind) {
 }
 
 /**
- * @param {string} id a key of BLANKS
+ * @param {string} id a key of `blanks`
  * @param {string} message exactly what the visitor typed
  * @param {(message: string, tool: object) => Promise<object | null>} call asks Needle to call the
  *   tool, and gives the arguments it chose
+ * @param {object} [blanks] what `id` is a key of, if there are more than the everyday ones
  * @returns {Promise<{value: string | null, tries: number}>}
  */
-export async function fillBlank(id, message, call) {
-  const { tool, retry, kind } = BLANKS[id];
-  const first = check(id, await call(message, describe(tool, kind)), message, tool[2]);
+export async function fillBlank(id, message, call, blanks = BLANKS) {
+  const { fact, tool, retry, kind } = blanks[id];
+  const first = check(id, await call(message, describe(tool, kind)), message, tool[2], fact);
   if (first || !retry) return { value: first, tries: 1 };
-  return { value: check(id, await call(message, describe(retry)), message, retry[2]), tries: 2 };
+  return { value: check(id, await call(message, describe(retry)), message, retry[2], fact), tries: 2 };
 }
 
 /** Not fit to be repeated cheerfully. */
@@ -44,9 +45,8 @@ const RELATION = /^(?:ex|boss|manager|supervisor|coworker|colleague|teacher|prof
 const WORKER = /(?:er|or|ist|ian|eer|ant|man|woman|nurse|chef|cook|vet|pilot|student|artist|clerk|nanny|coach|judge|guard|priest|poet|smith|wright)$/i;
 
 /** @returns {string | null} the value as it reads in the middle of a sentence, or null if it will not do */
-export function check(id, given, message, argument = BLANKS[id].tool[2]) {
+export function check(id, given, message, argument = BLANKS[id].tool[2], fact = BLANKS[id].fact) {
   if (!given || /[<>{}\[\]\\/@#*_=|~^]|https?:/.test(message)) return null;
-  const { fact } = BLANKS[id];
   const isShouted = message.length > 8 && message === message.toUpperCase();
   const typed = (value) => {
     if (typeof value !== 'string' || !wasTyped(value, message) || !isFit(value)) return null;

@@ -41,6 +41,7 @@ const ASIDE_CHANCE = 0.4;
 
 export class Conversation {
   #data;
+  #plainData;
   #matcher;
   #lines;
   #prompter;
@@ -67,8 +68,14 @@ export class Conversation {
   #isPlain = false;
   #silentTurns = 0;
 
-  constructor({ matcher, data, random = Math.random }) {
+  /**
+   * @param {object} data everything she can say
+   * @param {object} [plainData] the same without the lines that are only for fun, for when
+   *   something hard has been said
+   */
+  constructor({ matcher, data, plainData = data, random = Math.random }) {
     this.#data = data;
+    this.#plainData = plainData;
     this.#random = random;
     this.#matcher = matcher;
     this.#lines = new LinePicker((template, extra) => this.#memory.fill(template, extra), random);
@@ -222,7 +229,7 @@ export class Conversation {
     const named = hardSubject(message);
     if (!named && !this.#hardSubject) return null;
     const isAsking = isQuestion(message) && !mentionsThem(message);
-    const isElsewhere = subject.move ? MOVES_ON.has(subject.move) : !CLOSE_TO_HOME.has(subject.topic);
+    const isElsewhere = subject.move ? MOVES_ON.has(subject.move) : !this.#isCloseToHome(subject.topic);
     const hasMovedOn = isElsewhere && subject.score >= (isAsking ? MOVED_ON.asking : MOVED_ON.saying) && words >= 3 && !isFollowUp(message);
     const isHurting = !hasMovedOn && stillHurts(message);
     return { named, isHurting, isPlain: Boolean(named) || isHurting || (this.#isPlain && this.#silentTurns > 0 && !hasMovedOn) };
@@ -256,6 +263,7 @@ export class Conversation {
   }
 
   #goQuiet() {
+    this.#data = this.#plainData;
     this.#isListening = false;
     this.#wait(null);
     this.#topic = null;
@@ -377,7 +385,7 @@ export class Conversation {
     if (value && node.recall && branch.fills) this.#prompter.keep(this.#memory.fill(node.recall, extra));
     if (branch.card) {
       this.#settleOn(node.topic ?? 'future');
-      return this.#print('future', text);
+      return this.#print(branch.card === true ? 'future' : branch.card, text);
     }
     if (answer.isReturned) {
       this.#settleOn(node.topic);
@@ -487,7 +495,7 @@ export class Conversation {
     const topic = this.#topicOf(topicId);
     const future = this.#topicOf('future');
     // Somebody who has mentioned a death does not get a funny card about their family.
-    const source = topic?.fortunes && !(this.#prompter.isTender && CLOSE_TO_HOME.has(topicId)) ? topic : future;
+    const source = topic?.fortunes && !(this.#prompter.isTender && this.#isCloseToHome(topicId)) ? topic : future;
     this.#settleOn(topicId);
     const card = { title: source.title, text: this.#pick(source.fortunes) };
     const next = this.#silentTurns > 0 ? null : this.#prompter.next({ topic: topicId });
@@ -543,6 +551,10 @@ export class Conversation {
 
   #settleOn(topicId) {
     this.#topic = topicId ?? this.#topic;
+  }
+
+  #isCloseToHome(id) {
+    return CLOSE_TO_HOME.has(id) || Boolean(this.#topicOf(id)?.isCloseToHome);
   }
 
   #topicOf(id) {
