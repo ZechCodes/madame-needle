@@ -27,7 +27,7 @@ const MOVES_ON = new Set(['fortune', 'trivia', 'good_news']);
 
 // What a fact is about, when she has nothing better to go on.
 const TOPIC_OF_FACT = { pet: 'pets', job: 'work', place: 'travel', event: 'stress', person: null, name: null, thing: null };
-const NO_SUBJECT = { topic: null, move: null, isSure: false, strength: 0, about: null, score: 0 };
+const NO_SUBJECT = { topic: null, move: null, certainty: 'none', strength: 0, about: null, score: 0 };
 // Too short to hold a fact, unless it answers a question.
 const WORDS_IN_A_MENTION = 2;
 const WORDS_IN_A_NAME = 3;
@@ -138,12 +138,12 @@ export class Conversation {
 
   #blankIn({ node, answer, subject, words }, mention) {
     if (this.#mayBeName(node, answer, subject, words)) return this.#told(node).fills;
-    if (answer?.isSure && answer.branch) return this.#branch(node, answer.branch).fills ?? null;
+    if (answer?.branch && answer.certainty !== 'none') return this.#branch(node, answer.branch).fills ?? null;
     // Not sure it is an answer: whether the tool finds one in it will tell.
-    if (node && !answer.isSure && this.#couldTell(node, answer)) return this.#told(node).fills;
-    const isFree = !answer?.isSure || answer.move === 'away';
+    if (node && answer.certainty === 'none' && this.#couldTell(node, answer)) return this.#told(node).fills;
+    const isFree = !answer || answer.certainty === 'none' || answer.move === 'away';
     // "His name is Biscuit" sounds a little like "what is his name?".
-    const isStatement = !subject.move || ['scrap', 'good_news'].includes(subject.move) || (subject.move === 'recall' && !subject.isSure);
+    const isStatement = !subject.move || ['scrap', 'good_news'].includes(subject.move) || (subject.move === 'recall' && subject.certainty === 'none');
     const canTell = isFree && words >= WORDS_IN_A_MENTION && isStatement;
     const isOffLimits = this.#prompter.isTender && ['pet', 'person', 'theirName'].includes(mention);
     if (!canTell || isOffLimits) return null;
@@ -227,7 +227,7 @@ export class Conversation {
     this.#isPlain = hard.isPlain;
     if (!hard.isPlain) return null;
     this.#silentTurns -= 1;
-    const topic = subject.move === 'bye' && subject.isSure ? 'goodbye' : subject.topic;
+    const topic = subject.move === 'bye' && subject.certainty !== 'none' ? 'goodbye' : subject.topic;
     const gentle = subject.score >= MOVED_ON.thanking && !isFollowUp(message) && this.#data.GENTLY[topic];
     if (gentle) return this.#plainly(gentle);
     const { followups, listening, asked = followups } = this.#data.HARD_SUBJECTS[this.#hardSubject];
@@ -251,11 +251,11 @@ export class Conversation {
   #answerAtNode(situation, wasLost) {
     const { node, answer, subject, words, value, learned } = situation;
     if (!node || words === 0) return null;
-    if (value && (node.learns || !answer.isSure) && situation.wants === this.#told(node)?.fills) return this.#take(this.#told(node), situation);
+    if (value && (node.learns || answer.certainty === 'none') && situation.wants === this.#told(node)?.fills) return this.#take(this.#told(node), situation);
     // No answer, but it told her something.
-    if (!answer.isSure && learned.length > 0) return this.#leaveNode(situation);
-    if (!answer.isSure) return this.#admitLost(situation, wasLost);
-    const isGreeting = (answer.move === 'away' || (words <= 2 && !value)) && subject.isSure && subject.topic === 'greeting';
+    if (answer.certainty === 'none' && learned.length > 0) return this.#leaveNode(situation);
+    if (answer.certainty === 'none') return this.#admitLost(situation, wasLost);
+    const isGreeting = (answer.move === 'away' || (words <= 2 && !value)) && subject.certainty !== 'none' && subject.topic === 'greeting';
     if (node.again && !this.#hasAskedAgain && (isGreeting || ['laugh', 'nod'].includes(answer.move))) {
       return this.#askAgain(node, this.#pick(isGreeting ? this.#topicOf('greeting').replies : this.#poolForMove(answer.move)));
     }
@@ -269,7 +269,7 @@ export class Conversation {
 
   /** The visitor is talking about something else, unless there is nothing to suggest what. */
   #leaveNode({ node, subject, learned }) {
-    if ((subject.isSure && subject.move !== 'scrap') || learned.length > 0) {
+    if ((subject.certainty !== 'none' && subject.move !== 'scrap') || learned.length > 0) {
       this.#wait(null);
       return null;
     }
@@ -395,8 +395,8 @@ export class Conversation {
     }
     const isNews = learned.length > 0;
     const isScrap = subject.move === 'scrap';
-    if (subject.isSure && subject.move && !isScrap) return this.#move(subject.move, situation);
-    if (!subject.isSure || isScrap) return this.#beConfused(wasListening ? this.#data.WENT_ON : this.#data.CONFUSED.statement, situation);
+    if (subject.certainty !== 'none' && subject.move && !isScrap) return this.#move(subject.move, situation);
+    if (subject.certainty === 'none' || isScrap) return this.#beConfused(wasListening ? this.#data.WENT_ON : this.#data.CONFUSED.statement, situation);
 
     this.#topic = subject.topic;
     const found = this.#topicOf(subject.topic);

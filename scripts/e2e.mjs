@@ -144,7 +144,7 @@ const watchNeedle = (page) => page.evaluate(async () => {
   Conversation.prototype.read = function watched(message, embedding) {
     const reading = read.call(this, message, embedding);
     const { by, node, answer: choice, subject, wants } = reading;
-    window.readings.push({ message, by, asked: node?.id, answer: choice && (choice.branch ?? `~${choice.move}`), isSure: choice?.isSure, subject: subject.topic ?? `~${subject.move}`, wants });
+    window.readings.push({ message, by, asked: node?.id, answer: choice && (choice.branch ?? `~${choice.move}`), certainty: choice?.certainty, subject: subject.topic ?? `~${subject.move}`, wants });
     return reading;
   };
   Conversation.prototype.answer = function watched(reading, value) {

@@ -296,7 +296,7 @@ test('an unclear answer still counts if the tool finds the blank in it', () => {
   visit.say('bored');
   const reading = visit.read('i ate a sandwich');
   assert.equal(reading.node.id, 'week-best');
-  assert.equal(reading.answer.isSure, false);
+  assert.equal(reading.answer.certainty, 'none');
   assert.equal(reading.wants, 'highlight');
   assert.match(textOf(visit.say('i ate a sandwich')), /a sandwich/i);
 });

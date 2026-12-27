@@ -27,7 +27,7 @@ const print = ({ messages: said }) => {
 const call = (message, tool) => engine.fill(message, tool);
 /** What was decided, and by whom, for tuning: `EXPLAIN=1`. */
 const explain = ({ by, node, answer, subject }) => {
-  const choice = ({ branch, move, topic, isSure }) => `${branch ?? topic ?? `~${move}`}${isSure ? '' : '?'}`;
+  const choice = ({ branch, move, topic, certainty }) => `${branch ?? topic ?? `~${move}`}${{ clear: '', weak: '?', none: '??' }[certainty]}`;
   return `[${by}: ${node ? `${node.id} > ${answer ? choice(answer) : '-'}, ` : ''}subject ${choice(subject)}]`;
 };
 print(visit.begin());

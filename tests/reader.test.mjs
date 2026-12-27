@@ -3,10 +3,10 @@ import { test } from 'node:test';
 import { readAnswer, readChange, readMention, readSubject } from '../site/js/reader.js';
 
 const NODE = { topic: 'pets', near: ['family'], branches: [{ id: 'yes' }, { id: 'dog' }, { id: 'tells' }] };
-const NO_IDEA = { topic: null, move: null, isSure: false, strength: 0 };
+const NO_IDEA = { topic: null, move: null, certainty: 'none', strength: 0 };
 const answer = (scores, subject = NO_IDEA) => {
-  const { branch, move, isSure } = readAnswer({ yes: 0, dog: 0, tells: 0, '~nod': 0, '~you': 0, '~away': 0, ...scores }, subject, NODE);
-  return isSure ? branch ?? `~${move}` : 'unsure';
+  const { branch, move, certainty } = readAnswer({ yes: 0, dog: 0, tells: 0, '~nod': 0, '~you': 0, '~away': 0, ...scores }, subject, NODE);
+  return certainty !== 'none' ? branch ?? `~${move}` : 'unsure';
 };
 
 test('takes the branch that is clearly ahead', () => assert.equal(answer({ dog: 0.6, yes: 0.2 }), 'dog'));
@@ -16,23 +16,23 @@ test('is unsure of a weak or a close one', () => {
 });
 test('between a branch and "in their own words", the second is always true', () => assert.equal(answer({ dog: 0.4, tells: 0.39 }), 'tells'));
 test('an unclear answer that is clear by itself is taken as that', () => {
-  assert.equal(answer({}, { ...NO_IDEA, topic: 'money', isSure: true, strength: 0.7 }), '~away');
-  assert.equal(answer({}, { ...NO_IDEA, move: 'nod', isSure: true, strength: 0.7 }), '~nod');
-  assert.equal(answer({}, { ...NO_IDEA, topic: 'family', isSure: true, strength: 0.7 }), 'unsure', 'but not when it may be an answer after all');
+  assert.equal(answer({}, { ...NO_IDEA, topic: 'money', certainty: 'clear', strength: 0.7 }), '~away');
+  assert.equal(answer({}, { ...NO_IDEA, move: 'nod', certainty: 'clear', strength: 0.7 }), '~nod');
+  assert.equal(answer({}, { ...NO_IDEA, topic: 'family', certainty: 'clear', strength: 0.7 }), 'unsure', 'but not when it may be an answer after all');
 });
-test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', isSure: true, strength: 0.6 }), '~bye'));
+test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', certainty: 'clear', strength: 0.6 }), '~bye'));
 test('nothing but the scorer for leaving makes a goodbye', () => {
   const scores = { goodbye: 0.5, '~bye': 0.9, thanks: 0.2 };
-  assert.deepEqual([readSubject(scores, null, 0.55).isSure, readChange(readSubject(scores, null, 0.55)).isSure], [false, false]);
+  assert.deepEqual([readSubject(scores, null, 0.55).certainty, readChange(readSubject(scores, null, 0.55)).certainty], ['none', 'none']);
   assert.equal(answer({ '~bye': 0.9 }, readSubject(scores, null, 0.55)), 'unsure', 'however well it fits as a reply');
-  assert.equal(answer({ '~bye': 0.9 }, { ...NO_IDEA, topic: 'money', isSure: true, strength: 0.5 }), '~away', 'and what else it may be still counts');
+  assert.equal(answer({ '~bye': 0.9 }, { ...NO_IDEA, topic: 'money', certainty: 'clear', strength: 0.5 }), '~away', 'and what else it may be still counts');
   assert.equal(readSubject({ ...scores, thanks: 0.95 }, 'thanks', 0.7).move, 'bye');
 });
 
 test('stays on the subject unless another is clearly meant', () => {
   assert.equal(readSubject({ money: 0.18, work: 0.22 }, 'money').topic, 'money');
   assert.equal(readSubject({ money: 0.18, work: 0.7 }, 'money').topic, 'work');
-  assert.equal(readSubject({ money: 0.05, work: 0.1 }, 'money').isSure, false);
+  assert.equal(readSubject({ money: 0.05, work: 0.1 }, 'money').certainty, 'none');
 });
 test('asking about the future is asking for a card', () => assert.equal(readSubject({ future: 0.8, money: 0.1 }, null).move, 'fortune'));
 
