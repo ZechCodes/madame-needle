@@ -28,7 +28,8 @@ export const needleHears = (heard, nodes = NODES) => ({
     const labels = nodeId ? [...nodes.get(nodeId).branches.map(({ id }) => id), ...MOVES.filter((move) => !NOT_ANSWERS.includes(move)), '~away'] : [];
     const given = at?.[nodeId] ?? answer;
     // An answer that this question does not have is no answer to it.
-    const heardHere = typeof given === 'string' && !labels.includes(given) ? '~away' : given;
+    const heardHere = typeof given === 'string' ? (labels.includes(given) ? given : '~away')
+      : given && Object.fromEntries(Object.entries(given).filter(([label]) => labels.includes(label)));
     return {
       answer: nodeId ? scored(labels, heardHere) : null,
       subjects: scored([...TOPICS, ...MOVES], subject),
