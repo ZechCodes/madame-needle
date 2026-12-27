@@ -43,7 +43,10 @@ const split = (text) => text.split('|').map((example) => normalise(example) || '
  */
 export function lessons({ TOPICS, TREE, CALLBACKS, GOODBYE: more } = everyday) {
   const moves = Object.fromEntries(Object.entries(MOVES).map(([move, text]) => [move, split(text)]));
-  const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.map((text) => normalise(text) || '?')]));
+  // "Merry christmas" is a greeting, unless the season has more to say to it.
+  const owner = new Map(TOPICS.flatMap(({ id, examples }) => examples.map((text) => [text, id])));
+  const topics = Object.fromEntries(TOPICS.map(({ id, examples }) => [id, examples.filter((text) => owner.get(text) === id).map((text) => normalise(text) || '?')]));
+  const asks = TOPICS.flatMap(({ id, asks = '' }) => split(asks).filter(() => asks).map((message) => [id, message]));
   const label = (name, messages) => messages.map((message) => [name, message]);
   const nodes = Object.fromEntries([...TREE, ...CALLBACKS].map(({ id, topic, near = [], branches }) => {
     const own = branches.flatMap((branch) => label(branch.id, branch.hears.startsWith('+') ? [] : split(branch.hears)));
@@ -52,6 +55,7 @@ export function lessons({ TOPICS, TREE, CALLBACKS, GOODBYE: more } = everyday) {
     const others = [
       ...['yes', 'no'].flatMap((move) => label(isBranch(move) ? move : `~${move}`, moves[move])),
       ...EVERYWHERE.flatMap((move) => label(`~${move}`, moves[move])),
+      ...label('~fortune', asks.map(([, message]) => message)),
       ...Object.entries(topics).filter(([other]) => other !== topic && !near.includes(other) && !COVERED.has(other))
         .flatMap(([, messages]) => label('~away', messages)),
     ];
@@ -60,6 +64,7 @@ export function lessons({ TOPICS, TREE, CALLBACKS, GOODBYE: more } = everyday) {
   const subjects = [
     ...Object.entries(topics).flatMap(([id, messages]) => label(id, messages)),
     ...Object.entries(moves).flatMap(([move, messages]) => label(`~${move}`, messages)),
+    ...asks.map(([id, message]) => [`~fortune:${id}`, message]),
     ...label('~trivia', split(TRIVIA)),
     ...label('~scrap', split(SCRAPS)),
   ];

@@ -24,22 +24,15 @@ const KEPT = [
   ['job', "I'm an engineer", 'engineer', 'an engineer'],
   ['place', 'We are moving to New Zealand soon', 'New Zealand', 'New Zealand'],
   ['thing', 'i love my old bike', 'my old bike', 'your old bike'],
+  ['name', 'im Merry', 'im Merry', 'Merry'],
+  ['name', 'merry christmas, im merry', 'merry', 'Merry'],
+  ['name', 'holly', 'holly', 'Holly'],
+  ['name', 'im april', 'april', 'April'],
+  ['person', 'June from work', 'June', 'June'],
+  ['event', 'its my birthday on saturday', 'birthday', 'your birthday'],
 ];
 for (const [id, message, value, expected, kind] of KEPT) {
   test(`keeps ${id} "${value}" as "${expected}"`, () => assert.equal(checked(id, message, value, kind), expected));
-}
-
-// As it is today, right or wrong.
-const TODAY = [
-  ['name', 'merry christmas', 'merry', 'Merry'],
-  ['name', 'happy new year', 'happy new year', 'Happy New Year'],
-  ['name', 'im merry', 'im merry', 'Merry'],
-  ['name', 'holly', 'holly', 'Holly'],
-  ['name', 'im april', 'april', 'April'],
-  ['place', 'getting laid off in march', 'march', 'March'],
-];
-for (const [id, message, value, expected] of TODAY) {
-  test(`today, ${id} "${value}" in "${message}" gives "${expected}"`, () => assert.equal(checked(id, message, value), expected));
 }
 
 const REFUSED = [
@@ -47,6 +40,16 @@ const REFUSED = [
   ['part of a word', 'thing', 'i love carpets', 'car'],
   ['the animal instead of its name', 'petName', 'the cat hates me', 'cat'],
   ['a greeting for a name', 'name', 'hi', 'hi'],
+  ['a season\'s greeting for a name', 'name', 'Merry Christmas!', 'Merry'],
+  ['a season\'s greeting for a name', 'name', 'happy new year', 'happy new year'],
+  ['a season\'s greeting for a name', 'name', 'merry xmas darling', 'merry xmas'],
+  ['a season\'s greeting for a name', 'name', 'happy hanukkah', 'hanukkah'],
+  ['a greeting for an event', 'event', 'season\'s greetings', 'season\'s greetings'],
+  ['a month for a place', 'place', 'getting laid off in march', 'march'],
+  ['a month for something they love', 'thing', 'i love it in march', 'march'],
+  ['bad news for an event', 'event', 'getting laid off in march', 'getting laid off'],
+  ['a month for an event', 'event', 'its in late april', 'late april'],
+  ['a month nobody is named after', 'name', 'gave up by feb', 'feb'],
   ['a mood for a name', 'name', 'im sad', 'im sad'],
   ['a clause', 'thing', 'i love it when it rains', 'when it rains'],
   ['something to do for an event', 'event', 'i have to give a speech', 'give a speech'],
@@ -58,7 +61,7 @@ const REFUSED = [
   ['a missing value', 'name', 'i am new here', undefined],
   ['a value that is not text', 'name', 'call me 7', 7],
 ];
-for (const [what, id, message, value] of REFUSED) test(`refuses ${what}`, () => assert.equal(checked(id, message, value), null));
+for (const [what, id, message, value] of REFUSED) test(`refuses ${what}: "${message}"`, () => assert.equal(checked(id, message, value), null));
 
 test('a pet that only repeats its animal is "your cat"', () => assert.equal(checked('pet', 'my cat is odd', 'cat', 'cat'), 'your cat'));
 

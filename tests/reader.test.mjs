@@ -79,3 +79,9 @@ test('a mention has to be clear too, and may be of nothing', () => {
   assert.equal(readMention({ pet: 0.1, none: 0.05 }), null);
   assert.equal(readMention({ pet: 0.2, none: 0.7 }), null);
 });
+
+test('asking for the card of a subject is a clear wish for a fortune about it, however near the subject itself is', () => {
+  const { move, topic, about, certainty } = readSubject({ '~fortune:newyear': 0.45, newyear: 0.42, '~fortune': 0.4, work: 0.1 }, null);
+  assert.deepEqual({ move, topic, about, certainty }, { move: 'fortune', topic: null, about: 'newyear', certainty: 'clear' });
+  assert.equal(readSubject({ newyear: 0.45, '~fortune:newyear': 0.42 }, null).topic, 'newyear');
+});

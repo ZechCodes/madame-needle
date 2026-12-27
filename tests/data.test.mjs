@@ -22,7 +22,7 @@ const testEach = (name, check) => WAYS.forEach((way) => test(`${name} (${way.whe
 
 /** Every line in part of what she says, wherever it is kept. */
 function collectLines(value, key = '') {
-  if (typeof value === 'string') return ['id', 'topic', 'title', 'examples', 'near', 'learns', 'about', 'hears', 'fills', 'then', 'unless', 'card', 'label', 'href', 'BLANKS'].includes(key) ? [] : [value];
+  if (typeof value === 'string') return ['id', 'topic', 'title', 'examples', 'asks', 'near', 'learns', 'about', 'hears', 'fills', 'then', 'unless', 'card', 'label', 'href', 'BLANKS'].includes(key) ? [] : [value];
   if (Array.isArray(value)) return value.flatMap((item) => collectLines(item, key));
   return value && typeof value === 'object' ? Object.entries(value).flatMap(([name, item]) => collectLines(item, name)) : [];
 }
@@ -138,4 +138,10 @@ test('the build puts the base before the first relative URL and rejects odd ones
   const html = addBase(read('../site/index.html'), '/a/b/');
   assert.ok(html.indexOf('<base href="/a/b/">') < html.search(/(href|src)="(?!\/a\/b\/)/));
   for (const base of ['a/', '/a', '/a"/', 'https://x/']) assert.throws(() => addBase('<meta charset="utf-8">', base));
+});
+
+test('an example that a season has its own subject for is taught as that subject only', () => {
+  const subjectsOf = (which) => lessons(MATCHERS.find(({ id }) => id === which).data).subjects.filter(([, message]) => message === 'merry christmas').map(([label]) => label);
+  assert.deepEqual(subjectsOf('none'), ['greeting']);
+  assert.deepEqual(subjectsOf(newYear.id), ['christmas']);
 });

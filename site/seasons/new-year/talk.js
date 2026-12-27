@@ -24,9 +24,11 @@ export const TOPICS = [
   {
     id: 'christmas',
     title: 'The Tinsel',
+    greets: true,
     isCloseToHome: true,
     examples: [
       'merry christmas', 'happy christmas', 'merry xmas', 'happy holidays', 'merry christmas to you', 'season\'s greetings', 'happy hanukkah',
+      'happy hanukkah to you', 'happy chanukah needle', 'seasons greetings to you', 'happy holidays to you', 'happy holidays madame needle', 'have a merry christmas', 'compliments of the season',
       'do you like christmas', 'what did you do for christmas', 'did you have a good christmas', 'i love christmas', 'i hate christmas', 'i dont celebrate christmas',
       'christmas is over', 'christmas was quiet this year', 'christmas is so stressful', 'i got socks for christmas', 'what did you get for christmas',
       'my christmas tree is still up', 'we put up the decorations', 'when do you take the decorations down', 'nice baubles', 'why are there lights everywhere',
@@ -57,6 +59,8 @@ export const TOPICS = [
   {
     id: 'newyear',
     title: 'The Year Ahead',
+    greets: true,
+    asks: 'what will my year be like | what kind of year will i have | whats in store for me this year | what does the new year hold | tell me my year | show me the year ahead | whats coming in the new year | will next year be good to me | is it going to be a good year | what do you see in the year ahead | whats 2027 going to be like | predict my year | do my new year fortune | i want the card for the year | what will happen to me next year | read me the year ahead | tell me about next year | tell me about my year | tell me about the coming year | what does the year hold for me | what does next year have in it for me | hows my year going to go | how is 2027 looking | what is in the year ahead for me | is next year going to be better',
     isCloseToHome: true,
     examples: [
       'happy new year', 'happy new year to you', 'happy new years', 'happy new year madame needle', 'hny', 'happy new year when it comes', 'have a good new year',
@@ -123,7 +127,7 @@ const RESOLUTION = [
     branches: [
       {
         id: 'short',
-        hears: 'about a week | two days | not long | a few days | until february | i gave up by january | three weeks | lasted a month | it didnt last | maybe an hour | i quit straight away | i broke it the next day | till about march | like a fortnight | i forgot about it | not very long at all | i failed',
+        hears: 'about a week | two days | not long | a few days | until february | i gave up by january | three weeks | lasted a month | it didnt last | maybe an hour | i quit straight away | i broke it the next day | till about march | like a fortnight | i forgot about it | not very long at all | i failed | gave up by march | gave up around easter | quit by spring | packed it in after a fortnight',
         says: ['That is a respectable age for one. I have known them to go before lunch.'],
       },
       {
@@ -318,8 +322,8 @@ export const AFTER = {
 // More ways of leaving, and of only sounding like it, to train on. The answers above are full of
 // going out and going to bed, which would otherwise make her slower to notice a goodbye.
 export const GOODBYE = {
-  leaving: 'happy new year, bye | bye, happy new year | merry christmas and goodbye | goodnight and happy new year | see you next year | see you in the new year | happy holidays, i have to go | have a good new year, see you | off to a party now, bye | i need to go and get ready for tonight | the fireworks are starting, got to go | back to the washing up, bye | going to bed now, see you tomorrow | im off to bed, night | right, bed for me | i am going to bed, thanks | another day maybe, i need my bed | ill be back tomorrow, going to sleep now | ok heading out, bye | im heading out now | i am heading out the door | see you around | see you around madame | bye needle, see you around | i need to sleep, see you | ok bedtime, goodbye | i will come by again tomorrow',
-  staying: 'happy new year | happy new year to you too | merry christmas | same to you | thanks, happy new year | im going out tonight | im going to bed before midnight | i will be in bed by ten | probably asleep | heading to a party later | going out with friends later | i was in bed by eleven | i went to bed early | going to see the fireworks | the year is nearly over | glad to see the back of it | goodbye to this year | good riddance to last year | leaving my job this year | my resolution is to go to bed earlier | to go out more | staying up until midnight',
+  leaving: 'happy new year, bye | bye, happy new year | merry christmas and goodbye | goodnight and happy new year | see you next year | see you in the new year | right, see you next year | thanks darling, see you next year | thats me then, see you next year | ok bye, see you next year | right, until next year | ok thanks, see you in the new year | well, see you in january | ok, until next year | alright, back next year | cheers, see you next year | happy holidays, i have to go | have a good new year, see you | off to a party now, bye | i need to go and get ready for tonight | the fireworks are starting, got to go | back to the washing up, bye | going to bed now, see you tomorrow | im off to bed, night | right, bed for me | i am going to bed, thanks | another day maybe, i need my bed | ill be back tomorrow, going to sleep now | ok heading out, bye | im heading out now | i am heading out the door | see you around | see you around madame | bye needle, see you around | i need to sleep, see you | ok bedtime, goodbye | i will come by again tomorrow',
+  staying: 'happy new year | happy new year to you too | merry christmas | same to you | thanks, happy new year | im going out tonight | im going to bed before midnight | i will be in bed by ten | probably asleep | heading to a party later | going out with friends later | i was in bed by eleven | i went to bed early | going to see the fireworks | the year is nearly over | glad to see the back of it | goodbye to this year | good riddance to last year | leaving my job this year | i will see my family next year | next year will be different | see how next year goes | my resolution is to go to bed earlier | be asleep by one | get to sleep earlier | lol that was a good one | thanks, that was funny | i retired last year | finally a weekend off | to go out more | staying up until midnight',
 };
 
 export const ALWAYS = {

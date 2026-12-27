@@ -90,19 +90,37 @@ test('the sign counts down to midnight, and says something else after it', () =>
   }
 });
 
-// The scores Needle gives these. The tool finds a name in them.
-const WISHES = {
-  'merry christmas': { answer: { tells: 0.21, '~away': 0.26, mood: 0.03 }, subject: { christmas: 0.85, code: 0.17 }, fill: 'Merry' },
-  'happy new year': { answer: { mood: 0.21, '~away': 0.28 }, subject: { newyear: 0.67, christmas: 0.08 } },
+// The scores Needle gives these. No name is left of the first by the time she answers (see blanks.js).
+const GREETINGS = {
+  'merry christmas': { answer: { tells: 0.31, '~away': 0.24 }, subject: { christmas: 0.85, greeting: 0.2 } },
+  'happy new year': { answer: { mood: 0.27, '~away': 0.1 }, subject: { newyear: 0.67, greeting: 0.2 } },
+  'im merry': { answer: { tells: 0.6 }, subject: { food: 0.19 }, fill: 'Merry' },
 };
+const EVERYDAY_GREETINGS = Object.fromEntries(Object.entries(GREETINGS).map(([message, heard]) =>
+  [message, heard.answer.mood || heard.answer['~away'] ? { ...heard, subject: { greeting: 0.52, sad: 0.08 } } : heard]));
 
-test('today, a season\'s greeting is a name, or a mood', () => {
-  const { data, plainData } = seasonAt(new Date(2026, 11, 31)).talk(new Date(2026, 11, 31));
-  const say = (message) => {
-    const visit = createVisit(WISHES, { random: seededRandom(3), changes: data, plainData });
-    visit.begin();
-    return textOf(visit.say(message));
-  };
-  assert.match(say('merry christmas'), /Merry/);
-  assert.ok(!say('happy new year').endsWith(data.TREE.find(({ id }) => id === 'name').again));
+for (const [when, now, heard, topicOf] of [
+  ['in season', new Date(2026, 11, 31), GREETINGS, { 'merry christmas': 'christmas', 'happy new year': 'newyear' }],
+  ['out of season', new Date(2026, 6, 1), EVERYDAY_GREETINGS, { 'merry christmas': 'greeting', 'happy new year': 'greeting' }],
+]) {
+  for (const [greeting, topic] of Object.entries(topicOf)) {
+    test(`"${greeting}" for a name is greeted, and she still learns who it is (${when})`, () => {
+      const { data, plainData } = seasonAt(now).talk(now);
+      const visit = createVisit(heard, { random: seededRandom(3), changes: data, plainData });
+      visit.begin();
+      const said = textOf(visit.say(greeting));
+      assert.ok(data.TOPICS.find(({ id }) => id === topic).replies.some((reply) => said.includes(reply)), said);
+      assert.ok(said.endsWith(data.TREE.find(({ id }) => id === 'name').again), said);
+      assert.match(textOf(visit.say('im merry')), /Merry/);
+    });
+  }
+}
+
+test('asking what the year will bring prints a card about the year', () => {
+  const now = new Date(2026, 11, 31);
+  const { data, plainData } = seasonAt(now).talk(now);
+  const visit = createVisit({ 'hows my year looking': { subject: { '~fortune:newyear': 0.45, newyear: 0.42 } } }, { random: seededRandom(3), changes: data, plainData });
+  visit.begin();
+  const { card } = visit.say('hows my year looking').messages.find((message) => message.card);
+  assert.equal(card.title, data.TOPICS.find(({ id }) => id === 'newyear').title);
 });

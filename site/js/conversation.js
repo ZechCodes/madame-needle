@@ -281,9 +281,11 @@ export class Conversation {
     if (answer.certainty === 'none' && learned.length > 0) return this.#leaveNode(situation);
     if (isHalfGoodbye(answer)) return this.#answerHalfGoodbye(situation);
     if (answer.certainty === 'none') return this.#admitLost(situation, wasLost);
-    const isGreeting = (answer.move === 'away' || (words <= 2 && !value)) && subject.certainty !== 'none' && subject.topic === 'greeting';
+    // "Merry christmas" sounds like a name, and "happy new year" like a mood, but there is no answer in either.
+    const isNoAnswer = answer.move === 'away' || (!value && (words <= 2 || answer.certainty === 'weak' || subject.certainty === 'clear'));
+    const isGreeting = isNoAnswer && subject.certainty !== 'none' && this.#topicOf(subject.topic)?.greets;
     if (node.again && !this.#hasAskedAgain && (isGreeting || ['laugh', 'nod'].includes(answer.move))) {
-      return this.#askAgain(node, this.#pick(isGreeting ? this.#topicOf('greeting').replies : this.#poolForMove(answer.move)));
+      return this.#askAgain(node, this.#pick(isGreeting ? this.#topicOf(subject.topic).replies : this.#poolForMove(answer.move)));
     }
     if (answer.move === 'away') return this.#leaveNode(situation);
     // It may have been a name after all, so she does not conclude that there is none.
