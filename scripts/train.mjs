@@ -20,7 +20,7 @@ const NODE_FIT = { regularisation: 3, ownWeight: 5, hasConstant: false };
 const SUBJECT_FIT = { regularisation: 0.3, ownWeight: 1, hasConstant: true };
 const MENTION_FIT = { regularisation: 1, ownWeight: 1, hasConstant: true };
 // Goodbyes and what only sounds like one count for more than the thousands of messages nothing like it.
-const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 4, hasConstant: true };
+const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 5, hasConstant: true };
 // A season adds hundreds more of those, so goodbyes need more weight for her to hear as many as before.
 const SEASON_GOODBYE_FIT = { ...GOODBYE_FIT, ownWeight: 6 };
 /** One for every day, and one for each season, which knows her everyday questions as well. */
