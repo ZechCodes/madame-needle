@@ -9,6 +9,7 @@ const checked = (id, message, value, kind) => check(id, { [BLANKS[id].tool[2]]: 
 const KEPT = [
   ['name', 'its dave', 'dave', 'Dave'],
   ['name', 'its kit', 'its kit', 'Kit'],
+  ['name', 'im owen', 'im owen', 'Owen'],
   ['name', 'call me tj lol', 'tj lol', 'Tj'],
   ['name', 'MY NAME IS BOB', 'BOB', 'Bob'],
   ['name', 'My name’s Zoë!', 'Zoë', 'Zoë'],
@@ -32,6 +33,7 @@ const REFUSED = [
   ['part of a word', 'thing', 'i love carpets', 'car'],
   ['the animal instead of its name', 'petName', 'the cat hates me', 'cat'],
   ['a greeting for a name', 'name', 'hi', 'hi'],
+  ['a mood for a name', 'name', 'im sad', 'im sad'],
   ['a clause', 'thing', 'i love it when it rains', 'when it rains'],
   ['something to do for an event', 'event', 'i have to give a speech', 'give a speech'],
   ['the day for the event', 'event', 'im going on a date on friday', 'friday'],

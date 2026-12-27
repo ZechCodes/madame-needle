@@ -209,6 +209,13 @@ test('unsure whether something is a name, she lets the tool settle it', () => {
   assert.match(textOf(visit.say('leo')), /Leo/);
 });
 
+test('she does not call somebody nameless unless they clearly said so', () => {
+  const visit = createVisit({ 'im wq': { answer: 'no', subject: 'stress' }, nah: { answer: 'no', subject: '~no' } }, { random: ALWAYS_FIRST });
+  visit.begin();
+  assert.ok(textOf(visit.say('im wq')).includes(nodeNamed('name').again));
+  assert.match(textOf(visit.say('nah')), /No name/);
+});
+
 test('a fact in a free message is learned, and a wrong one costs nothing', () => {
   const heard = { 'my cat biscuit is odd': { subject: 'pets', mention: 'pet', fill: 'Biscuit' }, 'my cat is odd': { subject: 'pets', mention: 'pet' } };
   assert.match(textOf(createVisit(heard, { random: ALWAYS_FIRST }).say('my cat Biscuit is odd')), /Biscuit/);

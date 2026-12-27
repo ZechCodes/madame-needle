@@ -45,8 +45,13 @@ export const TREE = [
         says: ['No name. Very well, I shall call you "the customer". It is what I call everyone who has not tipped.'],
       },
       {
+        id: 'mood', then: 'reason',
+        hears: 'im exhausted | im starving | im freezing | im fed up | im excited | im stuck | im late | im worried | im wasted | im heartbroken | im in a hurry | im on my break | im shy | im ready | im new here | im thirsty | im married | im so sleepy | im miserable | im annoyed | im a bit down | im upset | im scared | im rich | im pregnant | im hungover | im young | im fine | im alright | im unhappy | im overwhelmed | im bored | im in love | im hopeful | feeling low',
+        says: ['That is how you are, not who you are. I shall say "darling" until we get to the other part.'],
+      },
+      {
         id: 'tells', fills: 'name', then: 'reason',
-        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | im Peter nice to meet you | hi, Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | Priya, and you? | call me sir Percival | im Zoe haha | you can call me captain | hello, my name is Ingrid | hi there, im Owen from Bristol | hey, my names Malik and im 30 | good evening, i am Clara and i live in Ghent | hello madame, i am Stefan',
+        hears: 'priya | Beth | sam | Grace | im Ivan | im Hope | im Wendy | im Bill | im Omar | im Rosie | im Leo | im Ned | im Ruth | im Daisy | im Hugo | im Ava | im Seb | im Iris | im Max | im Nell | im Joe | im Violet | im Cleo | im Bob | im Ana | im Faith | im Jo | im Jess and you? | im Kemal | im Yusuf | im Mei | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | im Peter nice to meet you | hi, Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | Priya, and you? | call me sir Percival | im Zoe haha | you can call me captain | hello, my name is Ingrid | hi there, im Owen from Bristol | hey, my names Malik and im 30 | good evening, i am Clara and i live in Ghent | hello madame, i am Stefan',
         says: [
           '{name}. I was going to guess that. I was going to guess it second.',
           '{name}! Good strong name. It would look well on a trophy, or a summons.',
@@ -66,8 +71,13 @@ export const TREE = [
         says: ['Keep it, then. A little mystery is good for the skin.'],
       },
       {
+        id: 'mood',
+        hears: 'im exhausted | im starving | im freezing | im fed up | im excited | im stuck | im late | im worried | im wasted | im heartbroken | im in a hurry | im on my break | im shy | im ready | im new here | im thirsty | im married | im so sleepy | im miserable | im annoyed | im a bit down | im upset | im scared | im rich | im pregnant | im hungover | im young | im fine | im alright | im unhappy | im overwhelmed | im bored | im in love | im hopeful | feeling low',
+        says: ['I believe you, darling, but it will not fit on a name tag. "Darling" will.'],
+      },
+      {
         id: 'tells', fills: 'name',
-        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | oh sorry, im Peter | Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | hello, my name is Ingrid | hi there, im Owen from Bristol',
+        hears: 'priya | Beth | sam | Grace | im Ivan | im Hope | im Wendy | im Bill | im Omar | im Rosie | im Leo | im Ned | im Ruth | im Daisy | im Hugo | im Ava | im Seb | im Iris | im Max | im Nell | im Joe | im Violet | im Cleo | im Bob | im Ana | im Faith | im Jo | im Jess and you? | im Kemal | im Yusuf | im Mei | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | oh sorry, im Peter | Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | hello, my name is Ingrid | hi there, im Owen from Bristol',
         says: [
           '{name}. There. Now the spirits can stop calling you "the tall one". They cannot see height.',
           'A pleasure, {name}. I had you down as a Gerald.',

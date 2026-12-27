@@ -156,7 +156,7 @@ export class Conversation {
    * a short answer means nothing much by itself, it gets a say.
    */
   #mayBeName(node, answer, subject, words) {
-    return node?.learns === 'name' && words <= WORDS_IN_A_NAME && (answer.branch === 'no' || subject.strength < FAINT);
+    return node?.learns === 'name' && words <= WORDS_IN_A_NAME && answer.branch !== 'mood' && (answer.branch === 'no' || subject.strength < FAINT);
   }
 
   /** Whether an unclear answer would still be welcome, if there is something in it for the blank. */
@@ -260,6 +260,9 @@ export class Conversation {
       return this.#askAgain(node, this.#pick(isGreeting ? this.#topicOf('greeting').replies : this.#poolForMove(answer.move)));
     }
     if (answer.move === 'away') return this.#leaveNode(situation);
+    // It may have been a name after all, so she does not conclude that there is none.
+    const isDoubtful = answer.branch === 'no' && situation.wants && !value && subject.move !== 'no';
+    if (isDoubtful && node.again && !this.#hasAskedAgain) return this.#askAgain(node);
     if (answer.branch) return this.#take(this.#branch(node, answer.branch), situation);
     return this.#answerMove(situation);
   }
