@@ -30,6 +30,8 @@ const TOPIC_OF_FACT = { pet: 'pets', job: 'work', place: 'travel', event: 'stres
 const NO_SUBJECT = { topic: null, move: null, isSure: false, strength: 0, about: null, score: 0 };
 // Too short to hold a fact, unless it answers a question.
 const WORDS_IN_A_MENTION = 2;
+const WORDS_IN_A_NAME = 3;
+const FAINT = 0.3;
 
 // A reaction and a question this short share one bubble.
 const ONE_BUBBLE = 110;
@@ -135,6 +137,7 @@ export class Conversation {
   }
 
   #blankIn({ node, answer, subject, words }, mention) {
+    if (this.#mayBeName(node, answer, subject, words)) return this.#told(node).fills;
     if (answer?.isSure && answer.branch) return this.#branch(node, answer.branch).fills ?? null;
     // Not sure it is an answer: whether the tool finds one in it will tell.
     if (node?.learns && !answer.isSure) return this.#told(node).fills;
@@ -142,6 +145,14 @@ export class Conversation {
     const canTell = isFree && words >= WORDS_IN_A_MENTION && (!subject.move || ['scrap', 'good_news'].includes(subject.move));
     const isOffLimits = this.#prompter.isTender && ['pet', 'person'].includes(mention);
     return canTell && !isOffLimits ? mention : null;
+  }
+
+  /**
+   * To an embedding, "Noah" looks like "no" and "Skye" like the weather. The tool can tell, so when
+   * a short answer means nothing much by itself, it gets a say.
+   */
+  #mayBeName(node, answer, subject, words) {
+    return node?.learns === 'name' && words <= WORDS_IN_A_NAME && (answer.branch === 'no' || subject.strength < FAINT);
   }
 
   /** The branch for an answer in the visitor's own words. */
@@ -231,7 +242,7 @@ export class Conversation {
   #answerAtNode(situation, wasLost) {
     const { node, answer, subject, words, value, learned } = situation;
     if (!node || words === 0) return null;
-    if (!answer.isSure && value && node.learns) return this.#take(this.#told(node), situation);
+    if (value && node.learns && situation.wants === this.#told(node).fills) return this.#take(this.#told(node), situation);
     // No answer, but it told her something.
     if (!answer.isSure && learned.length > 0) return this.#leaveNode(situation);
     if (!answer.isSure) return this.#admitLost(situation, wasLost);
@@ -370,7 +381,7 @@ export class Conversation {
     this.#topic = subject.topic;
     const found = this.#topicOf(subject.topic);
     // Nothing is "again" the first time it is mentioned.
-    const replies = found.replies.filter((line) => !isNews || !/\bagain\b/.test(line));
+    const replies = (found.replies ?? found.followups).filter((line) => !isNews || !/\bagain\b/.test(line));
     // A reply that uses what she has just been told is the best one there is.
     const personal = replies.filter((line) => learned.some((fact) => line.includes(`{${fact}}`)));
     const noted = personal.length === 0 ? this.#pickNoted(learned) : null;

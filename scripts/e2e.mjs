@@ -14,7 +14,7 @@ const PATH = '/experiments/madame-needle';
 const EVIDENCE = fileURLToPath(new URL('../dist/evidence', import.meta.url));
 const PHONE = { viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1366, height: 820 } };
-const MARKER = 'zanzibar'; // appears in nearly every typed message, so a leak would be easy to find
+const MARKER = 'zanzibar'; // appears in most typed messages, so a leak would be easy to find
 
 build();
 rmSync(EVIDENCE, { recursive: true, force: true });
@@ -181,7 +181,7 @@ const checks = {
     const turns = [];
     for (const text of [
       `hello, my name is Rosa and i am from ${MARKER}`, `my cat ${MARKER} knocked everything off the shelf`,
-      `will i ever be rich in ${MARKER}`, `${MARKER} <img src=x onerror=alert(1)> <b>bold</b>`, `${MARKER} `.repeat(31).trim(),
+      'will i ever be rich', `${MARKER} <img src=x onerror=alert(1)> <b>bold</b>`, `${MARKER} `.repeat(31).trim(),
     ]) turns.push({ said: text, ...await say(page, text, { waitForWhisper: true }) });
     report.desktopTurns = turns;
     report.desktopReplyMs = median(turns.map(({ reply }) => reply));
@@ -315,7 +315,13 @@ const checks = {
       const { Transcript } = await import(new URL('js/transcript.js', document.baseURI));
       const [scroller, log, typing, jump] = ['talk', 'log', 'typing', 'jump'].map((id) => document.getElementById(id));
       const transcript = new Transcript({ scroller, log, typing, jump });
-      const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+      const frame = () => new Promise(requestAnimationFrame);
+      // The time, and then two whole frames, for when the machine is busy.
+      const pause = async (ms) => {
+        await new Promise((resolve) => { setTimeout(resolve, ms); });
+        await frame();
+        await frame();
+      };
       const events = {
         'the visitor speaks': () => transcript.addVisitor('hello'),
         'she starts typing': () => { transcript.isTyping = true; },

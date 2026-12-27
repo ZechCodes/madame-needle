@@ -8,6 +8,8 @@ const checked = (id, message, value, kind) => check(id, { [BLANKS[id].tool[2]]: 
 
 const KEPT = [
   ['name', 'its dave', 'dave', 'Dave'],
+  ['name', 'its kit', 'its kit', 'Kit'],
+  ['name', 'call me tj lol', 'tj lol', 'Tj'],
   ['name', 'MY NAME IS BOB', 'BOB', 'Bob'],
   ['name', 'My name’s Zoë!', 'Zoë', 'Zoë'],
   ['pet', 'i have a dog named rex', 'rex', 'Rex', 'dog'],

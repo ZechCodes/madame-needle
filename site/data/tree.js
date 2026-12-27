@@ -46,7 +46,7 @@ export const TREE = [
       },
       {
         id: 'tells', fills: 'name', then: 'reason',
-        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | im Peter nice to meet you | hi, Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | Priya, and you? | call me sir Percival | im Zoe haha | you can call me captain',
+        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | im Peter nice to meet you | hi, Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | Priya, and you? | call me sir Percival | im Zoe haha | you can call me captain | hello, my name is Ingrid | hi there, im Owen from Bristol | hey, my names Malik and im 30 | good evening, i am Clara and i live in Ghent | hello madame, i am Stefan',
         says: [
           '{name}. I was going to guess that. I was going to guess it second.',
           '{name}! Good strong name. It would look well on a trophy, or a summons.',
@@ -67,7 +67,7 @@ export const TREE = [
       },
       {
         id: 'tells', fills: 'name',
-        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | oh sorry, im Peter | Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J',
+        hears: 'priya | Beth | sam | Grace | tony | im jess | danny here | chloe | Ibrahim | mike | Yuki | its Robert | Freya | carlos | im rachel | Dmitri | lily rose | my name is Alex | im Laura | Kevin | call me Ace | people call me Red | it is Hannah | the names Oscar | Nadia | oh sorry, im Peter | Maria | Tom | most people say Bex | they call me Big Dave | Jean-Luc | just J | hello, my name is Ingrid | hi there, im Owen from Bristol',
         says: [
           '{name}. There. Now the spirits can stop calling you "the tall one". They cannot see height.',
           'A pleasure, {name}. I had you down as a Gerald.',
@@ -98,13 +98,18 @@ export const TREE = [
         says: ['Me? You came for ME? Somebody turn the skee-ball off, I want to hear this again.'],
       },
       {
+        id: 'doubt', then: 'week-best',
+        hears: 'to see if this is real | prove it | to prove you wrong | i dont believe in this stuff | im a skeptic | someone said you are fake | to test you | lets see what you can do',
+        says: ['A doubter! I love a doubter. They always stand closest to the glass.'],
+      },
+      {
         id: 'fortune', then: 'week-best', card: true,
         hears: 'i want my fortune told | i want to know my future | for a fortune | i have a question about my future | i need some advice from the ball',
         says: ['A fortune! Straight to it. Sit there, darling, and do not touch the ball. It is ticklish.'],
       },
       {
         id: 'no',
-        hears: 'no reason | nothing | nothing in particular | no reason really | just because | i dont need a reason',
+        hears: 'no reason | nothing | nothing in particular | no reason really | just because | i dont need a reason | wandering about, no idea why',
         says: ['No reason at all. Honest. The ball respects that.'],
       },
       {

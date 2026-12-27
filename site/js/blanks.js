@@ -29,11 +29,12 @@ export async function fillBlank(id, message, call) {
 /** Not fit to be repeated cheerfully. */
 const UNFIT = /\b(?:kill\w*|murder\w*|rap(?:e|ed|ing|ist)|suicid\w*|di(?:e|ed|es)|dying|dead|death|funeral|blood\w*|hurt\w*|cancer|sick|ill|hospital|surgery|fired|divorc\w*|cry\w*|abus\w*|drugs?|cocaine|heroin|porn\w*|sex\w*|naked|nudes?|fuck\w*|shit\w*|cunt\w*|bitch\w*|cock|dick|penis|vagina|ass|asshole|nazi\w*|hitler|bomb\w*|shoot\w*|guns?|weapons?|slut\w*|whore\w*|fag\w*|nigg\w*|retard\w*)\b/i;
 /** Said back, these would sound like mockery, or like nothing at all. */
-const EMPTY_WORDS = /^(?:hi|hey|hello|yo|bye|thanks|fine|good|great|ok|okay|bad|stuff|things|many things|everything|anything|something|whatever|lots|loads|many|much|all|some|one|normal|usual|the usual|same|cool|nice|yes|no|nothing|none|lol|haha|here|there|home|work|school|bed|outside|inside|today|tomorrow|yesterday|now|user|everyone|everybody|someone|somebody|anyone|anybody|nobody|people|guess|darling|madame|needle|madame needle)$/i;
+const EMPTY_WORDS = /^(?:hi|hey|hello|yo|bye|thanks|fine|good|great|ok|okay|bad|stuff|things|many things|everything|anything|something|whatever|lots|loads|many|much|all|some|one|normal|usual|the usual|same|cool|nice|yes|no|nope|nah|maybe|nothing|none|help|fortune|my fortune|secret|a secret|customer|a customer|bored|lol|haha|here|there|home|work|school|bed|outside|inside|today|tomorrow|yesterday|now|user|everyone|everybody|someone|somebody|anyone|anybody|nobody|people|guess|darling|madame|needle|madame needle)$/i;
 /** With one of these left in it, it is a sentence, and would read oddly on its own. */
 const SENTENCE = /\b(?:i|im|its|wont|doesnt|keeps|ive|id|me|you|we|us|he|she|they|them|him|is|are|was|were|am|be|did|does|do|has|have|had|got|get|went|made|said|told|will|would|can|could|cant|dont|didnt|not|never|when|if|what|who|how|why|that|this|it|because|which)\b|'(?:m|d|ve|ll|re)\b|n't\b/i;
 const DOING = /^(?:give|go|going|do|doing|make|making|take|taking|see|study|studying|work|working|start|starting|finish|meet|move|run|write|play|visit|buy|leave|sing|speak|stand|help|pick|drive|fly|clean|cook)\b/i;
 const LEAD = /^(?:(?:a lot of|lots of|some|about|to|for|probably|maybe|just|its|it is|it's)\s+)+/i;
+const TRAILING = /\s+(?:lol|lmao|haha\w*|tbh|btw|pls|please|though|tho)[.!]*$/i;
 const LOOSE_END = /^(?:and|or|of|in|on|at|with|by|from|as)\b|\b(?:and|or|of|the|a|an|to|in|with|for|your)$/i;
 /** People who are somebody's. "Mum" becomes "your mum", and anybody else keeps their name. */
 const RELATION = /^(?:ex|boss|manager|supervisor|coworker|colleague|teacher|professor|landlord|landlady|neighbou?r|roommate|flatmate|brother|sister|mom|mum|mam|mother|dad|father|cousin|uncle|aunt|auntie|nan|gran|granny|grandma|grandmother|grandpa|grandad|grandfather|wife|husband|girlfriend|boyfriend|partner|friend|best friend|mate|son|daughter|kids?|children|parents|family|twins|dog|cat|client|crush|team|in-laws)$/i;
@@ -47,13 +48,13 @@ export function check(id, given, message, argument = BLANKS[id].tool[2]) {
   const isShouted = message.length > 8 && message === message.toUpperCase();
   const typed = (value) => {
     if (typeof value !== 'string' || !wasTyped(value, message) || !isFit(value)) return null;
-    return (isShouted ? value.toLowerCase() : value).trim().replace(/^["'“]|["'”.,!?]$/g, '');
+    return (isShouted ? value.toLowerCase() : value).trim().replace(TRAILING, '').replace(/^["'“]|["'”.,!?]$/g, '');
   };
   const value = typed(given[argument]);
   if (id === 'pet') return petName(value, given.kind, message) ?? petKind(typed(given.kind ?? given.animal));
   if (id === 'petName') return petName(value, null, message);
   if (!value) return null;
-  if (fact === 'name' || id === 'plantName') return properName(value);
+  if (fact === 'name' || id === 'plantName') return properName(value.replace(LEAD, ''));
   if (id === 'person' || id === 'who') return person(value);
   if (id === 'place' || id === 'destination') return place(value);
   const words = tidy(value);

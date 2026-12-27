@@ -3,8 +3,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as data from '../site/data/index.js';
+import { Conversation } from '../site/js/conversation.js';
 import { hasSlots } from '../site/js/memory.js';
-import { createVisit, seededRandom, textOf } from './support.mjs';
+import { createVisit, needleHears, seededRandom, textOf } from './support.mjs';
 
 const ALWAYS_FIRST = () => 0;
 const topicNamed = (id) => data.TOPICS.find((topic) => topic.id === id);
@@ -397,4 +398,51 @@ test('reading a message changes nothing, so a reading can be thrown away', () =>
   const visit = askedBy({}, { tea: { answer: 'tea' }, no: { answer: 'no' } });
   for (let i = 0; i < 3; i += 1) visit.read('no');
   assert.ok(hasOneOf(visit.say('tea'), ['TEA']));
+});
+
+test('a name that sounds like something else is still taken, when the tool finds it', () => {
+  const say = (message, heard) => {
+    const visit = createVisit({ [message]: heard });
+    visit.begin();
+    return { wants: visit.read(message).wants, said: textOf(visit.say(message)) };
+  };
+  assert.match(say('noah', { at: { name: 'no' }, subject: '~no', fill: 'Noah' }).said, /Noah/);
+  assert.match(say('skye', { answer: '~away', subject: { weather: 0.25 }, fill: 'Skye' }).said, /Skye/);
+  assert.match(say('no', { at: { name: 'no' }, subject: '~no' }).said, /customer/);
+  assert.equal(say('hello', { answer: '~away', subject: 'greeting' }).wants, null, 'a clear greeting is one');
+});
+
+test('whatever Needle makes of a message, she has something to say, with no blank left open', () => {
+  const random = seededRandom(11);
+  const nodes = new Map(ALL_NODES.map((node) => [node.id, node]));
+  const values = { name: 'Rosa', pet: 'your cat', person: 'your boss', job: 'a nurse', event: 'your exam', place: 'Ohio', thing: 'cheese' };
+  /** Scores of every size for every label, now and then with one that is clear. */
+  const anyScores = (scores) => {
+    const labels = Object.keys(scores);
+    const clear = random() < 0.6 ? labels[Math.floor(random() * labels.length)] : null;
+    // Some subjects come up only while she is on them, so those need to come up often.
+    const near = random() < 0.3 && 'future' in scores ? 'future' : null;
+    return Object.fromEntries(labels.map((label) => [label, label === clear ? 0.2 + random() * 0.8 : label === near ? 0.24 : random() * 0.25]));
+  };
+  const { score } = needleHears({}, nodes);
+  const matcher = { score: (...input) => Object.fromEntries(Object.entries(score(...input)).map(([kind, scores]) => [kind, scores && anyScores(scores)])) };
+  const messages = ['ok', 'why is that', 'my cat Rex and my boss', 'i really do not know what to say to that', '???', 'no thanks'];
+  for (let round = 0; round < 300; round += 1) {
+    const visit = new Conversation({ matcher, data, random });
+    visit.begin();
+    for (let turn = 0; turn < 25; turn += 1) {
+      const message = messages[Math.floor(random() * messages.length)];
+      const reading = visit.read(message, null);
+      const value = reading.wants && random() < 0.7 ? values[data.BLANKS[reading.wants].fact] ?? 'cheese' : null;
+      const text = textOf(visit.answer(reading, value));
+      assert.ok(text.length > 0 && !/[{}]|undefined|null/.test(text), text);
+    }
+  }
+});
+
+test('she can stay on the subject of fortunes without printing one', () => {
+  const visit = createVisit({ 'tell my fortune': { answer: '~fortune', subject: '~fortune' }, 'i dont believe in fortunes': { answer: '~away', subject: { future: 0.22 } } });
+  visit.begin();
+  assert.equal(visit.say('tell my fortune').kind, 'fortune');
+  assert.equal(visit.say('i dont believe in fortunes').kind, 'chat');
 });
