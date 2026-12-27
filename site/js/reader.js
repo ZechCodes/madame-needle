@@ -14,7 +14,10 @@ const STAYING = 0.12;
 const MENTION_SCORE = 0.2;
 const MENTION_MARGIN = 0.02;
 const RETURNED_SCORE = 0.3;
-// Goodbye is goodbye, whatever she had asked, when Needle hears it this clearly. So are these others.
+// Seeing off somebody who is not leaving is her worst mistake. So one scorer listens for that and
+// nothing else, it has to be this sure, and without it no other score makes a goodbye.
+const LEAVING_SCORE = 0.6;
+// Whatever she had asked, these are what they are when Needle hears them this clearly.
 const FIRM_SCORE = 0.3;
 const FIRM_MOVES = new Set(['bye', 'fortune', 'another', 'recall']);
 // As a reply to her question, these are something else to talk about.
@@ -39,9 +42,11 @@ const rank = (scores, headStart = () => 0) => Object.entries(scores)
  *   visitor also asked her the same: "good, and you?"
  */
 export function readAnswer(scores, subject, node) {
-  const answer = readBranch(scores);
+  const heard = readBranch(scores);
+  // A goodbye has to be clear by itself, not only next to her question.
+  const answer = heard.move === 'bye' ? { ...heard, isSure: false } : heard;
   const to = (choice) => ({ branch: null, move: null, isSure: true, isReturned: false, ...choice });
-  if (FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE) return to({ move: subject.move });
+  if (subject.isSure && FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE) return to({ move: subject.move });
   // "Why do you ask?" is about the question, not a change of subject.
   const isAboutHere = answer.move === 'away' && ABOUT_HERE.has(subject.move);
   if ((answer.isSure && !isAboutHere) || !subject.isSure || subject.move === 'scrap') return answer;
@@ -74,24 +79,26 @@ function readBranch(scores) {
 /**
  * What a message is about, taken by itself.
  * @param {string | null} current the subject they are on
+ * @param {number} leaving how much it sounds as if they are going
  * @returns {{topic: string | null, move: string | null, isSure: boolean, strength: number, about: string, score: number}}
  *   either a topic or a move, and how clear that is. `about` is the nearest topic, however far off,
  *   with its score.
  */
-export function readSubject(scores, current) {
+export function readSubject(scores, current, leaving = 0) {
   const ranked = rank(scores);
   const about = ranked.find(({ label }) => !label.startsWith('~'));
+  if (leaving >= LEAVING_SCORE) return { move: 'bye', topic: null, isSure: true, strength: leaving, about: about.label, score: about.score };
   const [best] = ranked;
   const move = best.label.startsWith('~') ? best.label.slice(1) : SAME_AS[best.label] ?? null;
-  const result = { move, topic: move ? null : best.label, isSure: best.score >= SUBJECT_SCORE, strength: best.score, about: about.label, score: about.score };
+  const result = { move, topic: move ? null : best.label, isSure: move !== 'bye' && best.score >= SUBJECT_SCORE, strength: best.score, about: about.label, score: about.score };
   if (current && (!result.isSure || move === 'scrap') && scores[current] + STAYING >= Math.max(SUBJECT_SCORE, move === 'scrap' ? best.score + STAYING : best.score)) {
     return { ...result, move: null, topic: current, isSure: true };
   }
   return result;
 }
 
-/** A change of subject is more likely to have one, so less will do. */
-export const readChange = (subject) => ({ ...subject, isSure: subject.isSure || subject.strength >= CHANGED_SCORE });
+/** A change of subject is more likely to have one, so less will do. Not for a goodbye. */
+export const readChange = (subject) => ({ ...subject, isSure: subject.isSure || (subject.move !== 'bye' && subject.strength >= CHANGED_SCORE) });
 
 /** @returns {string | null} the kind of fact a message mentions: a key of MENTIONS */
 export function readMention(scores) {

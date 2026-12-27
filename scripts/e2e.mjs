@@ -86,7 +86,9 @@ async function say(page, text, { waitForWhisper = false } = {}) {
   }), waitForWhisper);
   const measured = await times;
   await isQuiet(page);
-  const [mine, ...lines] = (await readLog(page)).slice(before);
+  // A whisper about the turn before may still have come in first.
+  const since = (await readLog(page)).slice(before);
+  const [mine, ...lines] = since.slice(since.findIndex(({ who }) => who !== 'ghostly'));
   assert.deepEqual(mine, { who: 'yours', text, label: 'You: ' });
   return { ...measured, lines };
 }

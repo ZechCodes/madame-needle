@@ -371,6 +371,15 @@ test('a crisis message gets plain words with somewhere to turn, and then two qui
   assert.equal(visit.screen('i like chess'), null);
 });
 
+test('she sees nobody off who may be staying', () => {
+  const heard = { 'first time actually': { answer: '~bye', subject: { '~bye': 0.6, goodbye: 0.3 }, leaving: 0.5 } };
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const visit = createVisit(heard, { random: seededRandom(seed) });
+    visit.begin();
+    for (let turn = 1; turn <= 4; turn += 1) assert.notEqual(visit.say('first time actually').topic, 'goodbye');
+  }
+});
+
 test('after a crisis she only listens until the subject changes', () => {
   const visit = createVisit({ 'sorry long day': { subject: { goodbye: 0.25 } }, 'i like chess': { subject: 'games' } }, { random: seededRandom(1) });
   visit.screen('I want to kill myself');

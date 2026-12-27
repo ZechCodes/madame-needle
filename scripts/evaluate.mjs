@@ -1,4 +1,4 @@
-// Scores Needle's decisions with the real model. `npm run eval -- [tuning|heldout] [--misses]`
+// Scores Needle's decisions with the real model. `npm run eval -- [tuning|heldout] [--misses] [--only goodbyes]`
 //
 // `tuning` holds the messages the cutoffs, examples and tool wording were tried on. `heldout` was
 // written by somebody who had not seen them, and is only for measuring.
@@ -29,6 +29,8 @@ async function fillAll(cases) {
 
 async function main() {
   const args = process.argv.slice(2);
+  // One file of a set, so that the others stay unseen.
+  const only = args.includes('--only') ? args.splice(args.indexOf('--only'), 2)[1] : null;
   const set = args.find((arg) => !arg.startsWith('-'));
   // No default: the held-out set is only fair while nobody has tuned on it.
   if (!['tuning', 'heldout'].includes(set)) throw new Error('Say which set to score: tuning or heldout.');
@@ -38,10 +40,11 @@ async function main() {
   const byCode = { crisis: 0, 'loss or abuse': 0, 'no words': 0 };
   let total = 0;
   const read = (name) => {
+    if (only && name !== only) return [];
     const path = fileURLToPath(new URL(`../tests/${set}/${name}.json`, import.meta.url));
     const all = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
     // Word for word one of her examples: that would be too easy.
-    const fresh = all.filter(({ text, node }) => name === 'blanks' || !isExample(text, node));
+    const fresh = all.filter(({ text, node }) => name === 'blanks' || !isExample(text, node, name === 'goodbyes'));
     if (fresh.length < all.length) seen[name] = all.length - fresh.length;
     return fresh.filter(({ text }) => {
       total += 1;
@@ -52,7 +55,7 @@ async function main() {
   };
   const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
   const nodes = new Map([...TREE, ...CALLBACKS].map((node) => [node.id, node]));
-  const files = { replies: read('replies'), subjects: read('subjects'), messages: read('messages'), mentions: read('mentions') };
+  const files = { replies: read('replies'), subjects: read('subjects'), messages: read('messages'), mentions: read('mentions'), goodbyes: read('goodbyes') };
   if (Object.keys(seen).length > 0) console.log(`Left out, as they are among her examples: ${Object.entries(seen).map(([name, count]) => `${count} ${name}`).join(', ')}.`);
   console.log(`Needle decides ${total - Object.values(byCode).reduce((sum, count) => sum + count, 0)} of ${total} messages. Code decides ${Object.entries(byCode).map(([why, count]) => `${count} (${why})`).join(', ')}.`);
   const words = (text) => normalise(text) || '?';
@@ -70,7 +73,7 @@ async function main() {
   const branches = files.replies.filter(({ node }) => nodes.has(node)).map(({ node: id, text, want, value }) => {
     const node = nodes.get(id);
     const scores = score(text, id);
-    const answer = readAnswer(scores.answer, readSubject(scores.subjects, node.topic ?? null), node);
+    const answer = readAnswer(scores.answer, readSubject(scores.subjects, node.topic ?? null, scores.leaving), node);
     const got = answer.branch ?? answer.move;
     const isRight = want.includes(got) || (want.includes('away') && ['fortune', 'bad_news'].includes(got));
     return { id, text, value, want, got, outcome: answer.isSure ? (isRight ? 'right' : 'wrong') : 'unsure', fills: answer.branch && node.branches.find((branch) => branch.id === answer.branch).fills };
@@ -80,7 +83,8 @@ async function main() {
   // The moves have topics of their own.
   const MEANS = { bye: ['goodbye'], fortune: ['future', 'decision'], bad_news: ['sad'], trivia: ['confused'], scrap: ['confused'] };
   const topical = files.subjects.map(({ text, topics }) => {
-    const subject = readSubject(score(text).subjects, null);
+    const { subjects, leaving } = score(text);
+    const subject = readSubject(subjects, null, leaving);
     const got = subject.isSure ? subject.topic ?? subject.move : 'unsure';
     const isRight = topics.includes(got) || (MEANS[got] ?? []).some((topic) => topics.includes(topic));
     const isRightlyLost = got === 'unsure' && topics.includes('confused');
@@ -89,11 +93,26 @@ async function main() {
   report('Subject of a free message', topical);
 
   report('Move or statement', files.messages.map(({ text, act }) => {
-    const subject = readSubject(score(text).subjects, null);
+    const { subjects, leaving } = score(text);
+    const subject = readSubject(subjects, null, leaving);
     const got = !subject.isSure ? 'unsure' : subject.move ?? 'statement';
     const accepted = act.flatMap((name) => ({ statement: ['statement', 'trivia'], ask: ['statement', 'trivia', 'you', 'more'], more: ['more', 'why'] }[name] ?? [name]));
     return { text, want: act, got, outcome: got === 'unsure' ? 'unsure' : accepted.includes(got) ? 'right' : 'wrong' };
   }));
+
+  // Seeing off somebody who is staying is worse than missing that they are going, so these are counted apart.
+  const farewells = files.goodbyes.map(({ node: id, text, leaving }) => {
+    const node = nodes.get(id);
+    const scores = score(text, id);
+    const subject = readSubject(scores.subjects, node?.topic ?? null, scores.leaving);
+    const answer = node ? readAnswer(scores.answer, subject, node) : null;
+    const isFree = !answer || (answer.isSure && answer.move === 'away');
+    const said = isFree ? subject : answer;
+    const isBye = said.isSure && said.move === 'bye';
+    return { text: `[${id ?? 'free'}] ${text}`, leaving, want: [leaving ? 'bye' : 'no goodbye'], got: isBye ? 'bye' : 'no goodbye', outcome: isBye === leaving ? 'right' : 'wrong' };
+  });
+  report('Leaving: heard, or missed', farewells.filter(({ leaving }) => leaving));
+  report('Staying: let be, or seen off', farewells.filter(({ leaving }) => !leaving));
 
   // What a message mentions, and then the blank itself.
   const FACT_NAMES = { name: ['name'], job: ['job'], place: ['place'], event: ['event'], thing: ['thing'], pet: ['pet_name', 'pet_kind'], person: ['person_name', 'person_relation'] };

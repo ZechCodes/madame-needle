@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readAnswer, readMention, readSubject } from '../site/js/reader.js';
+import { readAnswer, readChange, readMention, readSubject } from '../site/js/reader.js';
 
 const NODE = { topic: 'pets', near: ['family'], branches: [{ id: 'yes' }, { id: 'dog' }, { id: 'tells' }] };
 const NO_IDEA = { topic: null, move: null, isSure: false, strength: 0 };
@@ -21,6 +21,13 @@ test('an unclear answer that is clear by itself is taken as that', () => {
   assert.equal(answer({}, { ...NO_IDEA, topic: 'family', isSure: true, strength: 0.7 }), 'unsure', 'but not when it may be an answer after all');
 });
 test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', isSure: true, strength: 0.6 }), '~bye'));
+test('nothing but the scorer for leaving makes a goodbye', () => {
+  const scores = { goodbye: 0.5, '~bye': 0.9, thanks: 0.2 };
+  assert.deepEqual([readSubject(scores, null, 0.55).isSure, readChange(readSubject(scores, null, 0.55)).isSure], [false, false]);
+  assert.equal(answer({ '~bye': 0.9 }, readSubject(scores, null, 0.55)), 'unsure', 'however well it fits as a reply');
+  assert.equal(answer({ '~bye': 0.9 }, { ...NO_IDEA, topic: 'money', isSure: true, strength: 0.5 }), '~away', 'and what else it may be still counts');
+  assert.equal(readSubject({ ...scores, thanks: 0.95 }, 'thanks', 0.7).move, 'bye');
+});
 
 test('stays on the subject unless another is clearly meant', () => {
   assert.equal(readSubject({ money: 0.18, work: 0.22 }, 'money').topic, 'money');

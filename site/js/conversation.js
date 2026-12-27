@@ -119,7 +119,7 @@ export class Conversation {
     const node = this.#pending;
     // A message made only of pictures has nothing for Needle to read.
     const scores = normalised ? this.#matcher.score(embedding, node?.id ?? null) : null;
-    const subject = scores ? readSubject(scores.subjects, this.#topic) : NO_SUBJECT;
+    const subject = scores ? readSubject(scores.subjects, this.#topic, scores.leaving) : NO_SUBJECT;
     const answer = scores && node && readAnswer(scores.answer, subject, node);
     const reading = {
       message,
@@ -227,7 +227,7 @@ export class Conversation {
     this.#isPlain = hard.isPlain;
     if (!hard.isPlain) return null;
     this.#silentTurns -= 1;
-    const topic = subject.move === 'bye' ? 'goodbye' : subject.topic;
+    const topic = subject.move === 'bye' && subject.isSure ? 'goodbye' : subject.topic;
     const gentle = subject.score >= MOVED_ON.thanking && !isFollowUp(message) && this.#data.GENTLY[topic];
     if (gentle) return this.#plainly(gentle);
     const { followups, listening, asked = followups } = this.#data.HARD_SUBJECTS[this.#hardSubject];

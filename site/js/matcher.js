@@ -1,5 +1,5 @@
 // Turns Needle's embedding of a message into scores: for the ways an answer can go at a node of the
-// tree, for the subject of a message, and for the kind of fact it mentions.
+// tree, for the subject of a message, for the kind of fact it mentions, and for whether they are leaving.
 //
 // Nothing here looks at words. Every score is a linear function of the embedding, fitted to the
 // example messages in data/ by scripts/train.mjs.
@@ -20,6 +20,7 @@ export class Matcher {
   #nodes;
   #subjects;
   #mentions;
+  #goodbyes;
 
   /** @param {object} model the parsed contents of data/matcher.json */
   constructor(model) {
@@ -27,6 +28,7 @@ export class Matcher {
     this.#axes = decodeRows(model.axes);
     this.#subjects = decodeScorer(model.subjects);
     this.#mentions = decodeScorer(model.mentions);
+    this.#goodbyes = decodeScorer(model.goodbyes);
     this.#nodes = new Map(Object.entries(model.nodes).map(([id, scorer]) => [id, decodeScorer(scorer)]));
   }
 
@@ -34,8 +36,8 @@ export class Matcher {
    * Scores a message in every way she may need.
    * @param {Float32Array} embedding
    * @param {string | null} nodeId the question she is waiting on
-   * @returns {{answer: object | null, subjects: object, mentions: object}} label to score, near 1 for
-   *   a confident match and near 0 for none
+   * @returns {{answer: object | null, subjects: object, mentions: object, leaving: number}} label to
+   *   score, near 1 for a confident match and near 0 for none
    */
   score(embedding, nodeId = null) {
     const point = this.#place(embedding);
@@ -43,6 +45,7 @@ export class Matcher {
       answer: nodeId ? applyScorer(this.#nodes.get(nodeId), point) : null,
       subjects: applyScorer(this.#subjects, point),
       mentions: applyScorer(this.#mentions, point),
+      leaving: applyScorer(this.#goodbyes, point).leaving,
     };
   }
 

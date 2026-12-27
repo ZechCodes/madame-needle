@@ -17,13 +17,14 @@ const scored = (labels, high) => ({ ...Object.fromEntries(labels.map((label) => 
 
 /**
  * A matcher that answers with what it is told to. The "embedding" it takes is the message itself.
- * @param {Record<string, {answer?: string | object, subject?: string | object, mention?: string | object}>} heard
+ * @param {Record<string, {answer?: string | object, subject?: string | object, mention?: string | object, leaving?: number}>} heard
  *   for each normalised message, the label Needle is sure of in each scorer, or a score per label.
+ *   `leaving` is how sure she is that they are going: very, if the subject is a goodbye.
  *   A message can also have an answer for one node only, as `at: {name: 'tells'}`.
  */
 export const needleHears = (heard, nodes = NODES) => ({
   score(message, nodeId) {
-    const { answer, at, subject, mention } = heard[message] ?? {};
+    const { answer, at, subject, mention, leaving = subject === '~bye' ? 0.9 : 0 } = heard[message] ?? {};
     const labels = nodeId ? [...nodes.get(nodeId).branches.map(({ id }) => id), ...MOVES.filter((move) => !NOT_ANSWERS.includes(move)), '~away'] : [];
     const given = at?.[nodeId] ?? answer;
     // An answer that this question does not have is no answer to it.
@@ -32,6 +33,7 @@ export const needleHears = (heard, nodes = NODES) => ({
       answer: nodeId ? scored(labels, heardHere) : null,
       subjects: scored([...TOPICS, ...MOVES], subject),
       mentions: scored(FACTS, mention),
+      leaving,
     };
   },
 });

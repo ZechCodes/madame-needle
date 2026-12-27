@@ -65,6 +65,7 @@ npm run vectors      # rewrites site/data/matcher.json, about a minute
 npm test                    # the tree, blanks, conversation, repeats, loading
 npm run eval -- tuning      # the real model on messages used for tuning
 npm run eval -- heldout     # the real model on messages kept apart
+npm run eval -- heldout --only goodbyes   # one file of a set
 npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence
 ```
 

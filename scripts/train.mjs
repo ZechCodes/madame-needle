@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { MENTIONS, MOVES, SCRAPS, TRIVIA } from '../site/data/moves.js';
+import { GOODBYE, MENTIONS, MOVES, SCRAPS, TRIVIA } from '../site/data/moves.js';
 import { TOPICS } from '../site/data/oracle.js';
 import { CALLBACKS, TREE } from '../site/data/tree.js';
 import { normalise } from '../site/js/matcher.js';
@@ -19,6 +19,8 @@ const AXES = 256;
 const NODE_FIT = { regularisation: 3, ownWeight: 5, hasConstant: false };
 const SUBJECT_FIT = { regularisation: 0.3, ownWeight: 1, hasConstant: true };
 const MENTION_FIT = { regularisation: 1, ownWeight: 1, hasConstant: true };
+// Goodbyes and what only sounds like one count for more than the thousands of messages nothing like it.
+const GOODBYE_FIT = { regularisation: 0.2, ownWeight: 4, hasConstant: true };
 // Ways of not answering that every node listens for. Good news is left to the subjects.
 const EVERYWHERE = ['unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'recall', 'bad_news'];
 // Subjects that the moves above already cover.
@@ -53,7 +55,18 @@ export function lessons() {
     ...label('~scrap', split(SCRAPS)),
   ];
   const mentions = Object.entries(MENTIONS).flatMap(([fact, text]) => label(fact, split(text)));
-  return { nodes, subjects, mentions };
+  return { nodes, subjects, mentions, goodbyes: farewells({ nodes, subjects, mentions }) };
+}
+
+/** Leaving, against everything else she has been taught, since nobody who says any of that is leaving. */
+function farewells({ nodes, subjects, mentions }) {
+  const isBye = ([label]) => label === '~bye' || label === 'goodbye';
+  const leaving = new Set([...split(GOODBYE.leaving), ...subjects.filter(isBye).map(([, message]) => message)]);
+  const answers = Object.values(nodes).flat().filter(([label]) => !label.startsWith('~'));
+  const lookalikes = new Set(split(GOODBYE.staying));
+  const rest = new Set([...answers, ...subjects, ...mentions].map(([, message]) => message).filter((message) => !leaving.has(message) && !lookalikes.has(message)));
+  const label = (name, messages) => [...messages].map((message) => [name, message]);
+  return [...label('leaving', leaving), ...label('lookalike', lookalikes), ...label('~staying', rest)];
 }
 
 /** Identifies the examples and weights a matcher was trained on, so tests can spot a stale one. */
@@ -61,16 +74,17 @@ export function fingerprint(all = lessons()) {
   return createHash('sha256').update(JSON.stringify([WEIGHTS.sha256, all])).digest('hex');
 }
 
-/** @returns {(text: string, node?: string) => boolean} whether she has seen a message word for word, which makes it no test */
-export function findExamples({ nodes, subjects, mentions } = lessons()) {
+/** @returns {(text: string, node?: string, isBye?: boolean) => boolean} whether she has seen a message word for word, which makes it no test */
+export function findExamples({ nodes, subjects, mentions, goodbyes } = lessons()) {
   const taught = (pairs) => new Set(pairs.map(([, message]) => message));
   const free = taught([...subjects, ...mentions]);
   const atNode = Object.fromEntries(Object.entries(nodes).map(([id, pairs]) => [id, taught(pairs)]));
-  return (text, node) => (node ? atNode[node] : free).has(normalise(text) || '?');
+  const taughtBye = taught(goodbyes);
+  return (text, node, isBye = false) => (isBye ? taughtBye : node ? atNode[node] : free).has(normalise(text) || '?');
 }
 
-export const messagesIn = ({ nodes, subjects, mentions }) =>
-  [...new Set([...Object.values(nodes).flat(), ...subjects, ...mentions].map(([, message]) => message))];
+export const messagesIn = ({ nodes, subjects, mentions, goodbyes }) =>
+  [...new Set([...Object.values(nodes).flat(), ...subjects, ...mentions, ...goodbyes].map(([, message]) => message))];
 
 /** @param {Map<string, Float32Array>} embeddings one for each message in the lessons */
 export function train(all, embeddings) {
@@ -89,6 +103,7 @@ export function train(all, embeddings) {
     axes: axes.map(encodeRow),
     subjects: fitted(all.subjects, SUBJECT_FIT),
     mentions: fitted(all.mentions, MENTION_FIT),
+    goodbyes: fitted(all.goodbyes, GOODBYE_FIT),
     nodes: Object.fromEntries(Object.entries(all.nodes).map(([id, pairs]) => [id, fitted(pairs, NODE_FIT)])),
   };
 }
