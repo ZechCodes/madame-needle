@@ -317,6 +317,23 @@ test("a name that is somebody else's goes to whoever they were talking about", (
   assert.equal(wants('love'), 'person');
 });
 
+test('asked what she remembers, she says what they told her, and never a blank', () => {
+  const heard = { 'im tj': { answer: 'tells', fill: 'Tj' }, 'my cat biscuit': { answer: '~away', subject: 'pets', mention: 'pet', fill: 'Biscuit' }, 'whats my name': { answer: '~recall', subject: '~recall' } };
+  const ask = (seed, ...before) => {
+    const visit = createVisit(heard, { random: seededRandom(seed) });
+    visit.begin();
+    before.forEach((message) => visit.say(message));
+    return textOf(visit.say('whats my name'));
+  };
+  for (let seed = 1; seed <= 20; seed += 1) {
+    assert.doesNotMatch(ask(seed), /\{/);
+    assert.match(ask(seed, 'im tj'), /Tj/);
+    const both = ask(seed, 'im tj', 'my cat biscuit');
+    assert.match(both, /Tj/);
+    assert.match(both, /Biscuit/);
+  }
+});
+
 // Bringing things up again
 
 test('she brings up something the visitor said, on her own, some turns later', () => {

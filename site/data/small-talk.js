@@ -128,6 +128,23 @@ export const NOTED = {
   thing: ['{thing}. I have made a note. I find it helps to know what people love. It is quicker than the ball.'],
 };
 
+/** For "what's my name?": when she knows them and their pet, only one of the two, or neither. */
+export const REMEMBERED = {
+  BOTH: [
+    'You are {name}, and then there is {pet}. You see? I may be full of water, but I listen.',
+    '{name}. And {pet}. I said them both to the ball twice, so that one of us would keep them.',
+  ],
+  ONE: [
+    '{name}. I wrote it on the inside of the glass. From your side it is backwards.',
+    'You are {name}. I have forgotten whole decades, darling, but I kept that.',
+    'I have {pet} written down, and underlined. Your own name never made it through the glass.',
+  ],
+  NOTHING: [
+    'If you told me, the bowling was louder. I have you down as "coat".',
+    'I remember your face. It is the only thing I was given to work with.',
+  ],
+};
+
 /** Something to say on a turn when she asks nothing, so that it is not always the visitor's move. */
 export const ASIDES = [
   'The skee-ball has just lit up on its own. We ignore it. It is the only way it will learn.',

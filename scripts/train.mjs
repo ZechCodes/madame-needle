@@ -20,7 +20,7 @@ const NODE_FIT = { regularisation: 3, ownWeight: 5, hasConstant: false };
 const SUBJECT_FIT = { regularisation: 0.3, ownWeight: 1, hasConstant: true };
 const MENTION_FIT = { regularisation: 1, ownWeight: 1, hasConstant: true };
 // Ways of not answering that every node listens for. Good news is left to the subjects.
-const EVERYWHERE = ['unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'bad_news'];
+const EVERYWHERE = ['unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'recall', 'bad_news'];
 // Subjects that the moves above already cover.
 const COVERED = new Set(['goodbye', 'future']);
 

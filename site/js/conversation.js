@@ -342,6 +342,7 @@ export class Conversation {
     if (move === 'bye') return this.#sayGoodbye(isSilent);
     if (move === 'fortune') return this.#print(subject.score >= 0.2 ? subject.about : this.#topic ?? 'future');
     if (move === 'another') return this.#another();
+    if (move === 'recall') return this.#recite(isSilent);
     if (move === 'why' || move === 'more') {
       const topic = this.#topicOf(this.#topic);
       if (!topic) return this.#beConfused(this.#data.CONFUSED.question, situation);
@@ -366,6 +367,13 @@ export class Conversation {
     this.#settleOn('goodbye');
     this.#prompter.rest();
     return this.#reply('goodbye', [isSilent ? this.#data.GENTLY.goodbye : this.#pick(this.#topicOf('goodbye').replies)]);
+  }
+
+  /** "What's my name?" She says all she has, so the answer is in there whichever thing they meant. */
+  #recite(isSilent) {
+    const { BOTH, ONE, NOTHING } = this.#data.REMEMBERED;
+    const known = [BOTH, ONE].find((pool) => pool.some((line) => this.#memory.fill(line) !== null));
+    return this.#leadOn({ kind: 'small-talk', topic: this.#topic, reaction: this.#pick(known ?? NOTHING), isStuck: true, isSilent });
   }
 
   #another() {

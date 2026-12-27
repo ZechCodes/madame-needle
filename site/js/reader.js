@@ -14,9 +14,9 @@ const STAYING = 0.12;
 const MENTION_SCORE = 0.2;
 const MENTION_MARGIN = 0.02;
 const RETURNED_SCORE = 0.3;
-// Goodbye is goodbye, whatever she had asked, when Needle hears it this clearly.
+// Goodbye is goodbye, whatever she had asked, when Needle hears it this clearly. So are these others.
 const FIRM_SCORE = 0.3;
-const FIRM_MOVES = new Set(['bye', 'fortune', 'another']);
+const FIRM_MOVES = new Set(['bye', 'fortune', 'another', 'recall']);
 // As a reply to her question, these are something else to talk about.
 const NEWS_MOVES = new Set(['trivia', 'good_news']);
 /** These answer whatever was asked, so they never lead away from it. */

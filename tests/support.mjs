@@ -6,7 +6,7 @@ import { normalise } from '../site/js/matcher.js';
 export { seededRandom } from '../scripts/random.mjs';
 
 const TOPICS = data.TOPICS.map(({ id }) => id);
-const MOVES = ['yes', 'no', 'unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'good_news', 'bad_news', 'trivia', 'scrap'].map((move) => `~${move}`);
+const MOVES = ['yes', 'no', 'unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'recall', 'good_news', 'bad_news', 'trivia', 'scrap'].map((move) => `~${move}`);
 /** Heard in any message, but as a reply to a question they are something else to talk about. */
 const NOT_ANSWERS = ['~good_news', '~trivia', '~scrap'];
 const FACTS = ['name', 'theirName', 'pet', 'person', 'job', 'event', 'place', 'thing', 'none'];
