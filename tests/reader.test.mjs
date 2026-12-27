@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readAnswer, readMention, readSubject } from '../site/js/reader.js';
+
+const NODE = { topic: 'pets', near: ['family'], branches: [{ id: 'yes' }, { id: 'dog' }, { id: 'tells' }] };
+const NO_IDEA = { topic: null, move: null, isSure: false, strength: 0 };
+const answer = (scores, subject = NO_IDEA) => {
+  const { branch, move, isSure } = readAnswer({ yes: 0, dog: 0, tells: 0, '~nod': 0, '~you': 0, '~away': 0, ...scores }, subject, NODE);
+  return isSure ? branch ?? `~${move}` : 'unsure';
+};
+
+test('takes the branch that is clearly ahead', () => assert.equal(answer({ dog: 0.6, yes: 0.2 }), 'dog'));
+test('is unsure of a weak or a close one', () => {
+  assert.equal(answer({ dog: 0.1 }), 'unsure');
+  assert.equal(answer({ dog: 0.4, yes: 0.39 }), 'unsure');
+});
+test('between a branch and "in their own words", the second is always true', () => assert.equal(answer({ dog: 0.4, tells: 0.39 }), 'tells'));
+test('an unclear answer that is clear by itself is taken as that', () => {
+  assert.equal(answer({}, { ...NO_IDEA, topic: 'money', isSure: true, strength: 0.7 }), '~away');
+  assert.equal(answer({}, { ...NO_IDEA, move: 'nod', isSure: true, strength: 0.7 }), '~nod');
+  assert.equal(answer({}, { ...NO_IDEA, topic: 'family', isSure: true, strength: 0.7 }), 'unsure', 'but not when it may be an answer after all');
+});
+test('a clear goodbye beats a clear answer', () => assert.equal(answer({ yes: 0.9 }, { ...NO_IDEA, move: 'bye', isSure: true, strength: 0.6 }), '~bye'));
+
+test('stays on the subject unless another is clearly meant', () => {
+  assert.equal(readSubject({ money: 0.18, work: 0.22 }, 'money').topic, 'money');
+  assert.equal(readSubject({ money: 0.18, work: 0.7 }, 'money').topic, 'work');
+  assert.equal(readSubject({ money: 0.05, work: 0.1 }, 'money').isSure, false);
+});
+test('asking about the future is asking for a card', () => assert.equal(readSubject({ future: 0.8, money: 0.1 }, null).move, 'fortune'));
+
+test('a mention has to be clear too, and may be of nothing', () => {
+  assert.equal(readMention({ pet: 0.7, none: 0.1 }), 'pet');
+  assert.equal(readMention({ pet: 0.1, none: 0.05 }), null);
+  assert.equal(readMention({ pet: 0.2, none: 0.7 }), null);
+});

@@ -5,23 +5,28 @@ import * as data from '../site/data/index.js';
 import { CSP } from '../scripts/csp.mjs';
 import { addBase } from '../scripts/build.mjs';
 import { hasSlots } from '../site/js/memory.js';
-import { fingerprint } from '../scripts/train.mjs';
-import { Matcher, normalise } from '../site/js/matcher.js';
+import { BLANKS } from '../site/data/blanks.js';
+import { findExamples, fingerprint } from '../scripts/train.mjs';
+import { Matcher } from '../site/js/matcher.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const { CALLBACKS, CRISIS, GENTLY, HARD_SUBJECTS, QUESTIONS, TOPICS } = data;
+const { CALLBACKS, CRISIS, GENTLY, HARD_SUBJECTS, TOPICS, TREE } = data;
 const topics = new Set(TOPICS.map(({ id }) => id));
-const asked = [...QUESTIONS, ...CALLBACKS];
+const asked = [...TREE, ...CALLBACKS];
 const model = JSON.parse(read('../site/data/matcher.json'));
 
 test('the matcher was trained on the current examples (if not: npm run vectors)', () => {
-  assert.equal(model.fingerprint, fingerprint(TOPICS));
+  assert.equal(model.fingerprint, fingerprint());
 });
 
-test('the matcher gives every topic a finite score', () => {
-  const scores = new Matcher(model).score('will i be rich', new Float32Array(3072).fill(0.01));
-  assert.equal(scores.length, TOPICS.length);
-  assert.ok(scores.every(Number.isFinite));
+test('the matcher gives every way an answer can go a finite score', () => {
+  const matcher = new Matcher(model);
+  for (const { id, branches } of asked) {
+    const { answer, subjects, mentions } = matcher.score(new Float32Array(3072).fill(0.01), id);
+    for (const branch of branches) assert.ok(branch.id in answer, `${id} > ${branch.id}`);
+    for (const scores of [answer, subjects, mentions]) assert.ok(Object.values(scores).every(Number.isFinite), id);
+    for (const topic of topics) assert.ok(topic in subjects, topic);
+  }
 });
 
 test('every topic has enough to say without knowing anything about the visitor', () => {
@@ -36,7 +41,7 @@ test('every topic has enough to say without knowing anything about the visitor',
 
 /** Every line she can say, wherever it is kept. */
 function collectLines(value, key = '') {
-  if (typeof value === 'string') return ['id', 'topic', 'title', 'examples', 'near', 'learns', 'about', 'heard', 'then', 'thenNo', 'label', 'href'].includes(key) ? [] : [value];
+  if (typeof value === 'string') return ['id', 'topic', 'title', 'examples', 'near', 'learns', 'about', 'hears', 'fills', 'then', 'unless', 'label', 'href', 'BLANKS'].includes(key) ? [] : [value];
   if (Array.isArray(value)) return value.flatMap((item) => collectLines(item, key));
   return value && typeof value === 'object' ? Object.entries(value).flatMap(([name, item]) => collectLines(item, name)) : [];
 }
@@ -50,7 +55,7 @@ test('lines only use slots that exist', () => {
 
 test('no line belongs to two subjects', () => {
   // One question may use a line both for an answer in the visitor's words and for one it could not read.
-  const groups = [...TOPICS, ...asked, ...Object.values(HARD_SUBJECTS), ...Object.entries(data).filter(([name]) => !['TOPICS', 'QUESTIONS', 'CALLBACKS', 'HARD_SUBJECTS'].includes(name)).map(([, value]) => value)];
+  const groups = [...TOPICS, ...asked, ...Object.values(HARD_SUBJECTS), ...Object.entries(data).filter(([name]) => !['TOPICS', 'TREE', 'CALLBACKS', 'HARD_SUBJECTS'].includes(name)).map(([, value]) => value)];
   const all = groups.flatMap((group) => [...new Set(collectLines(group).filter(Boolean))]);
   assert.deepEqual(all.filter((line, index) => all.indexOf(line) !== index), []);
   for (const { id, replies, followups } of TOPICS) assert.equal(new Set([...(replies ?? []), ...followups]).size, (replies ?? []).length + followups.length, id);
@@ -62,19 +67,23 @@ test('the visitor\'s own words only ever open a sentence', () => {
 
 test('every question can take any answer, and leads somewhere that exists', () => {
   const ids = asked.map(({ id }) => id);
+  const facts = ['name', 'pet', 'person', 'event', 'job', 'place', 'thing'];
   assert.equal(new Set(ids).size, ids.length);
-  for (const question of asked) {
-    const { id, topic, near = [], ask, options = [], got = [], other = [], learns, about, then, thenNo } = question;
+  for (const { id, topic, near = [], ask, branches, other = [], learns, about, unless } of asked) {
     assert.ok(typeof ask === 'string', id);
-    assert.ok(other.length > 0 && !other.some((line) => /\{it\}/.test(line)), `${id}: a reaction for an answer she could not read`);
-    // Lines with {it} are skipped when the words are not fit to say back.
-    assert.ok(got.length === 0 || got.concat(other).some((line) => !line.includes('{it}')), id);
+    assert.ok(other.length > 0 && !other.some((line) => line.includes('{it}')), `${id}: a reaction for an answer she could not place`);
     for (const subject of [topic, ...near].filter(Boolean)) assert.ok(topics.has(subject), `${id}: ${subject}`);
-    for (const next of [then, thenNo, ...options.map((option) => option.then)].filter(Boolean)) assert.ok(ids.includes(next), `${id}: ${next}`);
-    for (const slot of [learns, about].filter(Boolean)) assert.ok(['name', 'pet', 'person', 'event', 'job', 'place', 'thing'].includes(slot), `${id}: ${slot}`);
-    const heard = options.flatMap((option) => option.heard.split(',').map((phrase) => phrase.trim()));
-    assert.equal(new Set(heard).size, heard.length, `${id}: no answer belongs to two options`);
-    for (const phrase of heard) assert.equal(normalise(phrase), phrase, `${id}: "${phrase}" could never be heard`);
+    for (const fact of [learns, about, unless].filter(Boolean)) assert.ok(facts.includes(fact), `${id}: ${fact}`);
+    if (learns) assert.ok(branches.some(({ fills }) => BLANKS[fills]?.fact === learns), `${id}: a branch that learns ${learns}`);
+    assert.equal(new Set(branches.map((branch) => branch.id)).size, branches.length, id);
+    for (const { id: branch, hears, says, fills, then } of branches) {
+      const at = `${id} > ${branch}`;
+      assert.ok(hears, at);
+      assert.ok(says.length > 0, at);
+      if (then) assert.ok(ids.includes(then), `${at}: ${then}`);
+      if (fills) assert.ok(BLANKS[fills], `${at}: ${fills}`);
+      else assert.ok(!says.some((line) => line.includes('{it}')) && says.some((line) => !hasSlots(line) || (about && line.includes(`{${about}}`))), `${at}: nothing fills its lines`);
+    }
   }
   for (const { id, about } of CALLBACKS) assert.ok(about, id);
 });
@@ -83,11 +92,15 @@ test('replies about loss, abuse and a crisis have no slots', () => {
   for (const line of collectLines({ HARD_SUBJECTS, GENTLY, CRISIS })) assert.ok(!hasSlots(line), line);
 });
 
-test('none of the held-out messages is a training example', () => {
-  const examples = new Set(TOPICS.flatMap((topic) => topic.examples.map(normalise)));
-  const heldOut = JSON.parse(read('./heldout.json'));
-  assert.ok(heldOut.length >= 40);
-  assert.deepEqual(heldOut.map((entry) => normalise(entry.text)).filter((text) => examples.has(text)), []);
+test('nearly all of the held-out messages are new to her, and the rest are left out of the scores', () => {
+  const isExample = findExamples();
+  const heldOut = (name) => JSON.parse(read(`./heldout/${name}.json`));
+  for (const name of ['replies', 'messages', 'subjects']) {
+    const all = heldOut(name);
+    const fresh = all.filter(({ node, text }) => !isExample(text, node));
+    assert.ok(fresh.length >= 100 && fresh.length > all.length * 0.85, `${name}: ${fresh.length} of ${all.length}`);
+  }
+  assert.ok(isExample('Yes!') && isExample('bye'));
 });
 
 test('crisis links are phone numbers or https', () => {

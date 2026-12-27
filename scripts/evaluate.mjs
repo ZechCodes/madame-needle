@@ -1,26 +1,134 @@
-// Scores reply matching with the real model. `node scripts/evaluate.mjs [file]`
-import { readFileSync } from 'node:fs';
-import * as data from '../site/data/index.js';
+// Scores Needle's decisions with the real model. `npm run eval -- [tuning|heldout] [--misses]`
+//
+// `tuning` holds the messages the cutoffs, examples and tool wording were tried on. `heldout` was
+// written by somebody who had not seen them, and is only for measuring.
+import { existsSync, readFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { CALLBACKS, TREE } from '../site/data/index.js';
+import { fillBlank } from '../site/js/blanks.js';
+import { isCrisis } from '../site/js/crisis.js';
+import { hardSubject } from '../site/js/hard-subjects.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
-import { Conversation } from '../site/js/conversation.js';
-import { embedAll } from './node-engine.mjs';
-import { MATCHER_PATH } from './train.mjs';
+import { readAnswer, readMention, readSubject } from '../site/js/reader.js';
+import { createNodeEngine } from './node-engine.mjs';
+import { MATCHER_PATH, embedMessages, findExamples } from './train.mjs';
 
-const path = process.argv[2] ?? 'tests/heldout.json';
-const cases = JSON.parse(readFileSync(path, 'utf8'))
-  .map((entry) => (Array.isArray(entry) ? { text: entry[0], topics: [entry[1]] } : entry));
-const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
-const embeddings = await embedAll(cases.map(({ text }) => normalise(text) || '?'));
+/** Runs the blanks in a few threads, since each takes a second or two. */
+async function fillAll(cases) {
+  const threads = Math.min(8, Math.max(1, availableParallelism() >> 1), cases.length);
+  const parts = await Promise.all(Array.from({ length: threads }, (_, offset) => new Promise((resolve, reject) => {
+    const share = cases.filter((_, index) => index % threads === offset);
+    const worker = new Worker(fileURLToPath(import.meta.url), { workerData: { fill: share } });
+    worker.once('message', resolve);
+    worker.once('error', reject);
+  })));
+  return parts.flat();
+}
 
-const results = cases.map(({ text, topics }, index) => {
-  const visit = new Conversation({ matcher, data });
-  const card = visit.screen(text) ?? visit.answer(text, embeddings[index]);
-  return { text, wanted: topics, got: card.topic ?? 'confused' };
-});
-const misses = results.filter(({ wanted, got }) => !wanted.includes(got));
-const strict = results.filter(({ wanted, got }) => wanted[0] === got).length;
-const known = results.filter(({ wanted }) => wanted[0] !== 'confused');
-console.log(`${path}: ${results.length - misses.length}/${results.length} got an acceptable topic, ${strict} the best one.`);
-console.log(`On-topic messages: ${known.filter(({ wanted, got }) => wanted.includes(got)).length}/${known.length}.`);
-console.log(`Misses:`);
-for (const { text, wanted, got } of misses) console.log(`  ${got.padEnd(11)} wanted ${wanted.join(' or ').padEnd(22)} ${text}`);
+async function main() {
+  const args = process.argv.slice(2);
+  const set = args.find((arg) => !arg.startsWith('-')) ?? 'heldout';
+  const showMisses = args.includes('--misses');
+  const isExample = findExamples();
+  const seen = {};
+  const byCode = { crisis: 0, 'loss or abuse': 0, 'no words': 0 };
+  let total = 0;
+  const read = (name) => {
+    const path = fileURLToPath(new URL(`../tests/${set}/${name}.json`, import.meta.url));
+    const all = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
+    // Word for word one of her examples: that would be too easy.
+    const fresh = all.filter(({ text, node }) => name === 'blanks' || !isExample(text, node));
+    if (fresh.length < all.length) seen[name] = all.length - fresh.length;
+    return fresh.filter(({ text }) => {
+      total += 1;
+      const why = isCrisis(normalise(text)) ? 'crisis' : hardSubject(text) ? 'loss or abuse' : normalise(text) ? null : 'no words';
+      if (why) byCode[why] += 1;
+      return !why;
+    });
+  };
+  const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
+  const nodes = new Map([...TREE, ...CALLBACKS].map((node) => [node.id, node]));
+  const files = { replies: read('replies'), subjects: read('subjects'), messages: read('messages'), mentions: read('mentions') };
+  if (Object.keys(seen).length > 0) console.log(`Left out, as they are among her examples: ${Object.entries(seen).map(([name, count]) => `${count} ${name}`).join(', ')}.`);
+  console.log(`Needle decides ${total - Object.values(byCode).reduce((sum, count) => sum + count, 0)} of ${total} messages. Code decides ${Object.entries(byCode).map(([why, count]) => `${count} (${why})`).join(', ')}.`);
+  const words = (text) => normalise(text) || '?';
+  const embeddings = await embedMessages([...new Set(Object.values(files).flat().map(({ text }) => words(text)))]);
+  const score = (text, node = null) => matcher.score(embeddings.get(words(text)), node);
+
+  const report = (title, results) => {
+    const count = (kind) => results.filter(({ outcome }) => outcome === kind).length;
+    if (results.length === 0) return;
+    const kinds = ['right', 'wrong', 'unsure'].map((kind) => `${count(kind)} ${kind}`).join(', ');
+    console.log(`${title.padEnd(34)} ${results.length} messages: ${kinds}. ${Math.round((100 * count('right')) / results.length)}% right.`);
+    if (showMisses) for (const { outcome, text, got, want } of results) if (outcome !== 'right') console.log(`    ${outcome.padEnd(6)} ${text}  =>  ${got}, wanted ${want.join(' or ')}`);
+  };
+
+  const branches = files.replies.filter(({ node }) => nodes.has(node)).map(({ node: id, text, want, value }) => {
+    const node = nodes.get(id);
+    const scores = score(text, id);
+    const answer = readAnswer(scores.answer, readSubject(scores.subjects, node.topic ?? null), node);
+    const got = answer.branch ?? answer.move;
+    const isRight = want.includes(got) || (want.includes('away') && ['fortune', 'bad_news'].includes(got));
+    return { id, text, value, want, got, outcome: answer.isSure ? (isRight ? 'right' : 'wrong') : 'unsure', fills: answer.branch && node.branches.find((branch) => branch.id === answer.branch).fills };
+  });
+  report('Branch at a question', branches);
+
+  // The moves have topics of their own.
+  const MEANS = { bye: ['goodbye'], fortune: ['future', 'decision'], bad_news: ['sad'], trivia: ['confused'], scrap: ['confused'] };
+  const topical = files.subjects.map(({ text, topics }) => {
+    const subject = readSubject(score(text).subjects, null);
+    const got = subject.isSure ? subject.topic ?? subject.move : 'unsure';
+    const isRight = topics.includes(got) || (MEANS[got] ?? []).some((topic) => topics.includes(topic));
+    const isRightlyLost = got === 'unsure' && topics.includes('confused');
+    return { text, want: topics, got, outcome: isRight || isRightlyLost ? 'right' : got === 'unsure' ? 'unsure' : 'wrong' };
+  });
+  report('Subject of a free message', topical);
+
+  report('Move or statement', files.messages.map(({ text, act }) => {
+    const subject = readSubject(score(text).subjects, null);
+    const got = !subject.isSure ? 'unsure' : subject.move ?? 'statement';
+    const accepted = act.flatMap((name) => ({ statement: ['statement', 'trivia'], ask: ['statement', 'trivia', 'you', 'more'], more: ['more', 'why'] }[name] ?? [name]));
+    return { text, want: act, got, outcome: got === 'unsure' ? 'unsure' : accepted.includes(got) ? 'right' : 'wrong' };
+  }));
+
+  // What a message mentions, and then the blank itself.
+  const FACT_NAMES = { name: ['name'], job: ['job'], place: ['place'], event: ['event'], thing: ['thing'], pet: ['pet_name', 'pet_kind'], person: ['person_name', 'person_relation'] };
+  const wantedFacts = (facts) => Object.entries(FACT_NAMES).filter(([, names]) => names.some((name) => facts[name])).map(([id]) => id);
+  const mentions = [...files.mentions, ...files.messages.map(({ text, facts }) => ({ text, facts, want: wantedFacts(facts) }))].map(({ text, want, facts }) => {
+    const got = readMention(score(text).mentions) ?? 'none';
+    const wanted = want.length > 0 ? want : ['none'];
+    return { text, facts, want: wanted, got, outcome: wanted.includes(got) ? 'right' : got === 'none' ? 'unsure' : 'wrong' };
+  });
+  report('Which fact it mentions', mentions);
+
+  const cases = [
+    ...read('blanks'),
+    ...branches.filter(({ value, fills, outcome }) => value && fills && outcome === 'right').map(({ text, value, fills }) => ({ blank: fills, text, want: [value] })),
+    ...mentions.filter(({ facts, got, outcome }) => facts && outcome === 'right' && got !== 'none').map(({ text, facts, got }) => ({ blank: got, text, want: FACT_NAMES[got].map((name) => facts[name]).filter(Boolean) })),
+  ];
+  const filled = cases.length > 0 ? await fillAll(cases) : [];
+  report('Blank, given the right tool', filled);
+  if (filled.length > 0) {
+    const times = filled.map(({ ms }) => ms).sort((a, b) => a - b);
+    console.log(`${filled.filter(({ tries }) => tries > 1).length} blanks took a second try. Median ${times[times.length >> 1]} ms with every thread busy.`);
+  }
+}
+
+if (isMainThread) {
+  await main();
+} else {
+  const engine = await createNodeEngine();
+  const results = [];
+  for (const { blank, text, want } of workerData.fill) {
+    const start = performance.now();
+    const { value, tries } = await fillBlank(blank, text, async (message, tool) => engine.fill(message, tool));
+    const ms = Math.round(performance.now() - start);
+    const isNone = want.length === 1 && want[0] === '-';
+    const agrees = (wanted) => normalise(value).includes(normalise(String(wanted))) || normalise(String(wanted)).includes(normalise(value));
+    const isRight = isNone ? value === null : value !== null && want.some(agrees);
+    results.push({ text: `[${blank}] ${text}`, want, got: value, tries, ms, outcome: value === null && !isNone ? 'unsure' : isRight ? 'right' : 'wrong' });
+  }
+  parentPort.postMessage(results);
+}

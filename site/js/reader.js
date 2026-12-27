@@ -1,0 +1,97 @@
+// Turns Needle's scores into a decision: which branch, which subject, which kind of fact, and
+// whether any of them is sure enough to act on. The cutoffs were set on tests/tuning/, never on
+// tests/heldout/.
+
+// Moves like "ok" and changes of subject have hundreds of examples and a branch has ten, so a
+// branch gets a head start.
+const HEAD_START = 0.12;
+const BRANCH_MARGIN = 0.03;
+const BRANCH_SCORE = 0.15;
+const SUBJECT_SCORE = 0.25;
+const CHANGED_SCORE = 0.19;
+// Talk tends to stay on its subject.
+const STAYING = 0.12;
+const MENTION_SCORE = 0.2;
+const MENTION_MARGIN = 0.02;
+const RETURNED_SCORE = 0.3;
+// Goodbye is goodbye, whatever she had asked, when Needle hears it this clearly.
+const FIRM_SCORE = 0.3;
+const FIRM_MOVES = new Set(['bye', 'fortune', 'another']);
+// As a reply to her question, these are something else to talk about.
+const NEWS_MOVES = new Set(['trivia', 'good_news']);
+const POLAR = new Set(['yes', 'no']);
+/** A subject of its own as well as a move: asking for the future is asking for a card. */
+const SAME_AS = { future: 'fortune', goodbye: 'bye' };
+
+const rank = (scores, headStart = () => 0) => Object.entries(scores)
+  .map(([label, score]) => ({ label, score: score + headStart(label) }))
+  .sort((a, b) => b.score - a.score);
+
+/**
+ * Where an answer goes at a node.
+ * @param {object} scores for this node
+ * @param {object} subject what the message would mean by itself, from `readSubject`
+ * @param {object} node of the tree
+ * @returns {{branch: string | null, move: string | null, isSure: boolean, isReturned: boolean}}
+ *   `branch` is one of the node's own, `move` one that is possible anywhere. `isReturned` says the
+ *   visitor also asked her the same: "good, and you?"
+ */
+export function readAnswer(scores, subject, node) {
+  const answer = readBranch(scores);
+  const to = (choice) => ({ branch: null, move: null, isSure: true, isReturned: false, ...choice });
+  if (FIRM_MOVES.has(subject.move) && subject.strength >= FIRM_SCORE) return to({ move: subject.move });
+  if (answer.isSure || !subject.isSure || subject.move === 'scrap') return answer;
+  // Not clear as an answer, but clear enough by itself.
+  if (node.branches.some(({ id }) => id === subject.move)) return to({ branch: subject.move });
+  if (subject.move) return to({ move: NEWS_MOVES.has(subject.move) ? 'away' : subject.move });
+  const isElsewhere = subject.topic !== node.topic && !node.near?.includes(subject.topic);
+  return isElsewhere ? to({ move: 'away' }) : answer;
+}
+
+function readBranch(scores) {
+  const isMove = (label) => label.startsWith('~');
+  const [best, second] = rank(scores, (label) => (isMove(label) && !POLAR.has(label.slice(1)) ? 0 : HEAD_START));
+  let chosen = best;
+  let isSure = best.score >= BRANCH_SCORE + HEAD_START && best.score - second.score >= BRANCH_MARGIN;
+  // Between "a dog" and "tells me something about a pet" there is no need to be sure: the second
+  // is true either way. Between yes and no there is.
+  if (!isSure && best.score >= BRANCH_SCORE + HEAD_START && [best, second].every(({ label }) => !isMove(label) && !POLAR.has(label))) {
+    chosen = [best, second].find(({ label }) => label === 'tells') ?? best;
+    isSure = chosen.label === 'tells';
+  }
+  return {
+    branch: isMove(chosen.label) ? null : chosen.label,
+    move: isMove(chosen.label) ? chosen.label.slice(1) : null,
+    isSure,
+    isReturned: !isMove(chosen.label) && scores['~you'] >= RETURNED_SCORE,
+  };
+}
+
+/**
+ * What a message is about, taken by itself.
+ * @param {string | null} current the subject they are on
+ * @returns {{topic: string | null, move: string | null, isSure: boolean, strength: number, about: string, score: number}}
+ *   either a topic or a move, and how clear that is. `about` is the nearest topic, however far off,
+ *   with its score.
+ */
+export function readSubject(scores, current) {
+  const ranked = rank(scores);
+  const about = ranked.find(({ label }) => !label.startsWith('~'));
+  const [best] = ranked;
+  const move = best.label.startsWith('~') ? best.label.slice(1) : SAME_AS[best.label] ?? null;
+  const result = { move, topic: move ? null : best.label, isSure: best.score >= SUBJECT_SCORE, strength: best.score, about: about.label, score: about.score };
+  if (current && (!result.isSure || move === 'scrap') && scores[current] + STAYING >= Math.max(SUBJECT_SCORE, move === 'scrap' ? best.score + STAYING : best.score)) {
+    return { ...result, move: null, topic: current, isSure: true };
+  }
+  return result;
+}
+
+/** A change of subject is more likely to have one, so less will do. */
+export const readChange = (subject) => ({ ...subject, isSure: subject.isSure || subject.strength >= CHANGED_SCORE });
+
+/** @returns {string | null} the kind of fact a message mentions: a key of MENTIONS */
+export function readMention(scores) {
+  const [best, second] = rank(scores);
+  const isSure = best.score >= MENTION_SCORE && best.score - second.score >= MENTION_MARGIN;
+  return isSure && best.label !== 'none' ? best.label : null;
+}

@@ -55,6 +55,14 @@ export const UNSURE_OF_NOTHING = [
   'Nobody does, darling. The ones who say they do are selling something. I am also selling something.',
   'That makes two of us, and one of us is a professional.',
 ];
+/** For an answer she cannot place. The question stays open, so these ask for it another way. */
+export const ASK_AGAIN = [
+  'I lost that one behind the bowling. Once more, darling, in other words?',
+  'The ball fogged up halfway through. Say it another way?',
+  'I heard all the words, and then they sat down in the wrong order. Try me again?',
+  'Hm. Was that a yes, a no, or a sneeze? Once more for the cactus.',
+  'My good ear is on the other side of the pot. Again, a little plainer?',
+];
 /** For a message with no words in it. */
 export const PICTURE = [
   'A little picture! I cannot make it out through the glass, but I can tell you meant it.',
@@ -144,3 +152,6 @@ export const CARD_PRINTED = [
   'Do not blame me for the wording. I only do the shawl.',
   'I would not take that to a lawyer, but I would put it on a fridge.',
 ];
+
+// Shown beside the typing dots while Needle fills in a blank.
+export const PONDERING = ['rubbing the ball', 'squinting at the ball', 'asking the ball to repeat that', 'writing that on a napkin', 'looking that up in the smoke'];

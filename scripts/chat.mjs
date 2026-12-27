@@ -2,6 +2,7 @@
 // `npm run chat -- messages.txt [seed]`, one message per line. Without a file it reads standard input.
 import { readFileSync } from 'node:fs';
 import * as data from '../site/data/index.js';
+import { fillBlank } from '../site/js/blanks.js';
 import { Conversation } from '../site/js/conversation.js';
 import { Matcher, normalise } from '../site/js/matcher.js';
 import { createNodeEngine, embedAll } from './node-engine.mjs';
@@ -13,7 +14,7 @@ const messages = readFileSync(path, 'utf8').split('\n').map((line) => line.trim(
 const matcher = new Matcher(JSON.parse(readFileSync(MATCHER_PATH, 'utf8')));
 const [embeddings, engine] = await Promise.all([
   embedAll(messages.map((message) => normalise(message) || '?')),
-  process.env.WHISPERS === '0' ? null : createNodeEngine(),
+  createNodeEngine(),
 ]);
 
 const visit = new Conversation({ matcher, data, random: seededRandom(Number(seed)) });
@@ -23,11 +24,23 @@ const print = ({ messages: said }) => {
     for (const { label } of links ?? []) console.log(`             - ${label}`);
   }
 };
+const call = (message, tool) => engine.fill(message, tool);
+/** What was decided, and by whom, for tuning: `EXPLAIN=1`. */
+const explain = ({ by, node, answer, subject }) => {
+  const choice = ({ branch, move, topic, isSure }) => `${branch ?? topic ?? `~${move}`}${isSure ? '' : '?'}`;
+  return `[${by}: ${node ? `${node.id} > ${answer ? choice(answer) : '-'}, ` : ''}subject ${choice(subject)}]`;
+};
 print(visit.begin());
-messages.forEach((message, index) => {
+for (const [index, message] of messages.entries()) {
   console.log(`\nVISITOR    ${message}`);
-  const turn = visit.screen(message) ?? visit.answer(message, embeddings[index]);
+  let turn = visit.screen(message);
+  if (!turn) {
+    const reading = visit.read(message, embeddings[index]);
+    const { value, tries } = reading.wants ? await fillBlank(reading.wants, message, call) : {};
+    if (process.env.EXPLAIN) console.log(`  ${explain(reading)}${reading.wants ? ` ${reading.wants}=${value} (${tries})` : ''}`);
+    turn = visit.answer(reading, value);
+  }
   print(turn);
-  const whisper = turn.canWhisper && engine?.reason(message);
+  const whisper = process.env.WHISPERS !== '0' && turn.canWhisper && engine.reason(message);
   if (whisper) console.log(`  (spirits)  ${whisper}`);
-});
+}

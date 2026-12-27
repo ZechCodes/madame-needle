@@ -23,6 +23,7 @@ export const TOPICS = [
     id: 'greeting',
     title: 'The Arrival',
     examples: [
+      'morning everyone', 'hiya darling', 'anyone in there',
       'hello', 'hi', 'hey', 'hi there', 'good morning', 'good evening madame', 'yo whats up', 'howdy',
       'greetings', 'hello is anyone there', 'hey madame needle', 'hiya, nice to meet you', 'sup', 'hello again',
       'hey hey', 'hi madame', 'good day to you', 'well hello', 'morning!', 'evening', 'hullo', 'knock knock anyone home',
@@ -45,6 +46,7 @@ export const TOPICS = [
     id: 'howareyou',
     title: 'The Courtesy',
     examples: [
+      'you doing ok', 'hows your day going', 'are you alright in there',
       'how are you', 'how are you doing today', 'how is it going', 'how have you been', 'are you ok in there',
       'how do you feel', 'hows your day', 'you doing alright', 'whats new with you', 'did you have a good day',
       'what have you been up to', 'how is life in the box',
@@ -67,6 +69,7 @@ export const TOPICS = [
     id: 'goodbye',
     title: 'The Exit',
     examples: [
+      'im off to bed', 'i should get going', 'right, thats me done', 'take care now', 'time to go home',
       'goodbye', 'bye', 'see you later', 'i have to leave now', 'talk to you later', 'good night, bye',
       'im heading out', 'gotta run', 'catch you later', 'farewell madame', 'im done here, bye', 'until next time',
       'ok i should get going', 'cya',
@@ -111,6 +114,7 @@ export const TOPICS = [
     id: 'identity',
     title: 'The Mirror',
     examples: [
+      'are you an actual robot', 'is an ai writing this', 'who programmed you', 'who made this website', 'what is your story', 'so what are you exactly', 'is this a real person',
       'who are you', 'what are you', 'are you a robot', 'are you human', 'what is your name', 'are you an ai',
       'are you real', 'how do you work', 'are you chatgpt', 'who made you', 'is there a person in there',
       'are you a chatbot', 'tell me about yourself', 'how old are you', 'what can you do',
@@ -158,6 +162,7 @@ export const TOPICS = [
     id: 'insult',
     title: 'The Heckler',
     examples: [
+      'you are really bad at this', 'dumb cactus', 'stupid machine', 'this is a terrible fortune teller', 'wow you are useless', 'what a rubbish robot',
       'you are stupid', 'you suck', 'this bot is useless', 'shut up', 'you are an idiot', 'i hate you', 'that was a dumb answer',
       'you are ugly', 'worst fortune teller ever', 'you are a fraud', 'this is garbage', 'you make no sense', 'you are boring',
       'nobody likes you', 'what a rip off',
@@ -181,6 +186,7 @@ export const TOPICS = [
     id: 'compliment',
     title: 'The Flatterer',
     examples: [
+      'i think you are wonderful', 'i like your scarf', 'nice hat', 'you are pretty good at this', 'love your needles', 'you are my favourite cactus',
       'you are amazing', 'i like you', 'you are so funny', 'you look beautiful', 'great answer', 'you are the best',
       'i love your shawl', 'you are really good at this', 'wow that was accurate', 'nice earrings', 'you are cute',
       'this is so cool', 'i love this', 'you are very wise',
@@ -226,6 +232,7 @@ export const TOPICS = [
     id: 'sad',
     title: 'The Rain Cloud',
     examples: [
+      'ive had a horrible day', 'today was awful', 'i feel really low', 'im so sad today',
       'i feel sad', 'today was terrible', 'everything is going wrong', 'i am so lonely', 'i feel like crying', 'im having a bad day',
       'i miss someone', 'i feel awful', 'nothing ever works out for me', 'im feeling down', 'i got rejected', 'i feel like a failure',
       'my heart is heavy', 'im disappointed',
@@ -250,6 +257,7 @@ export const TOPICS = [
     id: 'stress',
     title: 'The Kettle',
     examples: [
+      'im so anxious', 'my anxiety is really bad', 'im panicking about everything', 'im completely overwhelmed',
       'i am so stressed out', 'im anxious about tomorrow', 'i have too much to do', 'im overwhelmed', 'i cant relax', 'im nervous',
       'i am worried about everything', 'im burned out', 'im panicking', 'there is so much pressure on me', 'i keep overthinking',
       'im freaking out about my presentation', 'i have an interview and im scared',
@@ -280,6 +288,7 @@ export const TOPICS = [
     id: 'angry',
     title: 'The Volcano',
     examples: [
+      'i could throw my phone at the wall',
       'i am so angry', 'im furious', 'this makes me mad', 'i want to scream', 'people are so annoying', 'im pissed off',
       'someone cut me off in traffic', 'i cant stand him', 'my neighbor is so loud', 'im sick of this', 'that guy really irritates me',
       'i had a fight with someone', 'this is so unfair',
@@ -303,6 +312,7 @@ export const TOPICS = [
     id: 'food',
     title: 'The Feast',
     examples: [
+      'i could eat a horse', 'this soup is amazing', 'just had the best sandwich', 'im craving noodles', 'best burger of my life', 'starving',
       'i am hungry', 'what should i eat', 'i love pizza', 'what should i cook tonight', 'im making pasta', 'do you like tacos',
       'i need a snack', 'what is your favorite food', 'i skipped breakfast', 'i ate too much', 'lets order takeout',
       'this soup is delicious', 'i burned the toast', 'coffee is life',
@@ -331,6 +341,7 @@ export const TOPICS = [
     id: 'weather',
     title: 'The Barometer',
     examples: [
+      'so much rain today', 'its snowing again', 'it is boiling in here', 'look at that sky',
       'is it raining', 'it is so hot outside', 'whats the weather today', 'it snowed last night', 'will it be sunny tomorrow',
       'i hate the cold', 'there is a storm coming', 'do i need an umbrella', 'its really windy', 'what a beautiful sunny day',
       'its foggy this morning', 'is it going to rain this weekend',
@@ -360,6 +371,7 @@ export const TOPICS = [
     id: 'love',
     title: 'The Lovers',
     examples: [
+      'me and my boyfriend split up', 'i went on a date', 'we broke up', 'i think i like someone',
       'i have a crush on someone', 'my girlfriend broke up with me', 'should i ask him out', 'does she like me', 'i have a date tonight',
       'will i find love', 'my boyfriend is ignoring me', 'he left me on read', 'i think im in love', 'my ex texted me',
       'im getting married', 'dating apps are awful', 'i miss my ex', 'he never called me back', 'my wife and i had an argument',
@@ -389,6 +401,7 @@ export const TOPICS = [
     id: 'future',
     title: 'The Wheel',
     examples: [
+      'whats going to happen', 'whats next for me', 'what is going to happen to us', 'tell me what comes next',
       'tell me my future', 'what will happen next year', 'read my fortune', 'what do you see in the crystal ball', 'what does tomorrow hold',
       'will i be famous', 'predict something', 'what is my destiny', 'will things get better', 'where will i be in ten years',
       'do my tarot', 'will my dreams come true', 'give me a prophecy',
@@ -415,6 +428,7 @@ export const TOPICS = [
     id: 'decision',
     title: 'The Fork',
     examples: [
+      'yes or no, should i do it', 'help me pick', 'a or b',
       'should i do it, yes or no', 'i cant decide', 'help me choose', 'which one should i pick', 'should i quit', 'is it a good idea',
       'should i move or stay', 'i need advice', 'what should i do', 'should i buy it', 'heads or tails', 'should i text or call',
       'would it be a mistake',
@@ -438,6 +452,7 @@ export const TOPICS = [
     id: 'money',
     title: 'The Coin',
     examples: [
+      'will i ever be rich', 'will i win the lottery',
       'will i be rich', 'i need money', 'i am broke', 'should i buy bitcoin', 'my rent went up', 'i won the lottery', 'how do i save money',
       'give me lottery numbers', 'i got a raise', 'everything is so expensive', 'i spent too much this month', 'my credit card bill',
       'what stock should i buy',
@@ -467,6 +482,7 @@ export const TOPICS = [
     id: 'pets',
     title: 'The Familiar',
     examples: [
+      'my parrot will not stop talking', 'my budgie is so loud', 'my snake got out', 'our goldfish looks sad',
       'i have a dog', 'my cat is cute', 'look at this puppy', 'the bird in my garden', 'my dog ate my shoe', 'my cat is sitting on my keyboard',
       'should i get a kitten', 'the hamster escaped', 'do you like animals', 'my dog wont stop barking', 'i took my cat to the vet',
       'i want a pet rabbit',
@@ -497,6 +513,7 @@ export const TOPICS = [
     id: 'work',
     title: 'The Clipboard',
     examples: [
+      'i think they are going to fire me', 'they are cutting jobs at my office', 'might lose my job', 'im late for my shift',
       'my boss is annoying', 'i hate my job', 'i have a deadline tomorrow', 'stuck in meetings all day', 'i got fired', 'i have a job interview',
       'my coworker took credit for my work', 'i got promoted', 'i have to work this weekend', 'the office is so boring', 'i am looking for a new job',
       'my manager keeps emailing me', 'i work from home',
@@ -555,6 +572,7 @@ export const TOPICS = [
     id: 'code',
     title: 'The Bug',
     examples: [
+      'html is making me cry', 'my program will not run', 'javascript is horrible', 'im stuck on a bug',
       'i have a bug in my code', 'javascript is annoying', 'my program wont compile', 'i am a software developer', 'python or rust',
       'my app keeps crashing', 'i broke production', 'git merge conflict', 'the server is down', 'im learning to program',
       'my computer froze', 'the tests are failing', 'i have to debug this function',
@@ -583,6 +601,7 @@ export const TOPICS = [
     id: 'music',
     title: 'The Phonograph',
     examples: [
+      'this song is stuck in my head', 'i went to a concert',
       'what music do you like', 'i love this song', 'that band is great', 'playing the guitar', 'im going to a concert', 'whats your favorite song',
       'i have a song stuck in my head', 'i play the drums', 'sing me something', 'that new album is so good', 'do you like jazz',
       'im learning piano', 'i listen to metal',
@@ -656,6 +675,7 @@ export const TOPICS = [
     id: 'health',
     title: 'The Tonic',
     examples: [
+      'i have started lifting weights', 'my knees hurt after the gym', 'yoga is hard',
       'i have a headache', 'im sick', 'i caught a cold', 'my back hurts', 'i started going to the gym', 'i have a fever', 'i went for a run',
       'i broke my arm', 'my stomach hurts', 'im trying to lose weight', 'i have a doctors appointment', 'my knee is sore',
       'i need to exercise more', 'i have a sore throat',
@@ -712,6 +732,7 @@ export const TOPICS = [
     id: 'travel',
     title: 'The Suitcase',
     examples: [
+      'i want to get away', 'cant wait for my trip',
       'im going on vacation', 'i want to travel the world', 'my flight got delayed', 'have you been to paris', 'im packing for a trip',
       'where should i go on holiday', 'im moving to a new city', 'im at the airport', 'road trip this summer', 'i miss my hometown',
       'im going to the beach', 'i live in ohio', 'im visiting japan',
@@ -741,6 +762,7 @@ export const TOPICS = [
     id: 'ghosts',
     title: 'The Other Side',
     examples: [
+      'did you hear that noise', 'something just moved', 'i think my house is haunted', 'what star sign are you', 'whats my star sign',
       'is this place haunted', 'do you believe in ghosts', 'my house is haunted', 'are there spirits here', 'can you talk to the dead',
       'i heard a strange noise', 'is there life after death', 'i saw a shadow in the hallway', 'this is spooky', 'are you cursed',
       'what is your star sign', 'summon a demon', 'im a scorpio', 'what are the spirits saying',
@@ -824,6 +846,7 @@ export const TOPICS = [
     id: 'bored',
     title: 'The Long Afternoon',
     examples: [
+      'ive got nothing to do all day', 'there is nothing on', 'killing time', 'a whole weekend with no plans',
       'im bored', 'there is nothing to do', 'this is boring', 'i have no plans today', 'what should i do for fun', 'im just killing time',
       'nothing interesting ever happens', 'give me something to do', 'entertain me', 'im just sitting here', 'its a slow day',
       'what are your hobbies', 'i dont know what to talk about',

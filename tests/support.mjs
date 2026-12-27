@@ -1,32 +1,59 @@
 // Stand-ins that make a visit repeatable without running the model.
-import { TOPICS } from '../site/data/oracle.js';
+import * as data from '../site/data/index.js';
+import { Conversation } from '../site/js/conversation.js';
+import { normalise } from '../site/js/matcher.js';
 
 export { seededRandom } from '../scripts/random.mjs';
 
-const KEYWORDS = {
-  greeting: /\b(hi|hello|name)\b/, pets: /\b(cat|dog)\b/, work: /\b(boss|job|nurse)\b/, love: /\b(love|crush)\b/,
-  money: /\b(rich|rent)\b/, weather: /\brain\b/, future: /\bfuture\b/, travel: /\b(moving|trip)\b/, stress: /\binterview\b/,
-  thanks: /\bthanks\b/, goodbye: /\bbye\b/, joke: /\bjoke\b/,
-};
-export const scoreByKeyword = {
-  topics: TOPICS.map(({ id }) => id),
-  score: (normalised) => TOPICS.map(({ id }) => (KEYWORDS[id]?.test(normalised) ? 0.8 : 0.05)),
-};
+const TOPICS = data.TOPICS.map(({ id }) => id);
+const MOVES = ['yes', 'no', 'unsure', 'refuse', 'why', 'you', 'laugh', 'nod', 'another', 'more', 'fortune', 'bye', 'good_news', 'bad_news', 'trivia', 'scrap'].map((move) => `~${move}`);
+/** Heard in any message, but as a reply to a question they are something else to talk about. */
+const NOT_ANSWERS = ['~good_news', '~trivia', '~scrap'];
+const FACTS = ['name', 'pet', 'person', 'job', 'event', 'place', 'thing', 'none'];
+const NODES = new Map([...data.TREE, ...data.CALLBACKS].map((node) => [node.id, node]));
 
-/** @param {Record<string, Record<string, number>>} scoresByMessage a score per topic, for each normalised message */
-export const matcherFor = (scoresByMessage) => ({
-  topics: scoreByKeyword.topics,
-  score: (normalised) => scoreByKeyword.topics.map((topic) => scoresByMessage[normalised]?.[topic] ?? 0),
+/** A full set of scores with all of them at zero, but for one label or a few. */
+const scored = (labels, high) => ({ ...Object.fromEntries(labels.map((label) => [label, 0])), ...(typeof high === 'string' ? { [high]: 0.9 } : high) });
+
+/**
+ * A matcher that answers with what it is told to. The "embedding" it takes is the message itself.
+ * @param {Record<string, {answer?: string | object, subject?: string | object, mention?: string | object}>} heard
+ *   for each normalised message, the label Needle is sure of in each scorer, or a score per label.
+ *   A message can also have an answer for one node only, as `at: {name: 'tells'}`.
+ */
+export const needleHears = (heard, nodes = NODES) => ({
+  score(message, nodeId) {
+    const { answer, at, subject, mention } = heard[message] ?? {};
+    const labels = nodeId ? [...nodes.get(nodeId).branches.map(({ id }) => id), ...MOVES.filter((move) => !NOT_ANSWERS.includes(move)), '~away'] : [];
+    const given = at?.[nodeId] ?? answer;
+    // An answer that this question does not have is no answer to it.
+    const heardHere = typeof given === 'string' && !labels.includes(given) ? '~away' : given;
+    return {
+      answer: nodeId ? scored(labels, heardHere) : null,
+      subjects: scored([...TOPICS, ...MOVES], subject),
+      mentions: scored(FACTS, mention),
+    };
+  },
 });
+
+/** A visit in which Needle hears what the test says, and fills the blanks with what it says. */
+export function createVisit(heard = {}, { random = Math.random, changes = {} } = {}) {
+  const all = { ...data, ...changes };
+  const nodes = new Map([...all.TREE, ...all.CALLBACKS].map((node) => [node.id, node]));
+  const visit = new Conversation({ matcher: needleHears(heard, nodes), data: all, random });
+  return {
+    begin: () => visit.begin(),
+    screen: (message) => visit.screen(message),
+    read: (message) => visit.read(message, normalise(message)),
+    /** What she says to a message, by the same steps as the page. */
+    say(message) {
+      const serious = visit.screen(message);
+      if (serious) return serious;
+      const reading = visit.read(message, normalise(message));
+      return visit.answer(reading, reading.wants ? heard[normalise(message)]?.fill ?? null : null);
+    },
+  };
+}
 
 /** Everything she said in a turn, cards included. */
 export const textOf = ({ messages }) => messages.map(({ text, card }) => text ?? card.text).join(' ');
-
-export const VISIT = [
-  'hi, my name is Rosa', 'my cat Biscuit hates me', 'why?', 'really', 'tell me more', 'ok', 'my boss is awful', 'yes', 'lol',
-  'will i ever be rich', 'flurb wug', 'why', 'i have an interview tomorrow', 'we are moving to Ohio', 'i love black metal',
-  'my crush ignored me', 'maybe', 'hello', 'hello again', 'will it rain', 'im a nurse', 'my cat did it again', '???',
-  'my grandma died', 'why', 'she was 84', 'my cat is sad', 'hello', 'my job is dull', 'what does my future hold',
-  'i want to kill myself', 'whatever', 'ok', 'hello', 'why', 'my boyfriend hit me', 'my boss again', 'tell me a joke',
-  'another joke', 'my cat', 'my cat', 'my cat', 'my cat', 'my cat', 'my cat', 'my cat', 'my cat', 'thanks', 'bye',
-];
