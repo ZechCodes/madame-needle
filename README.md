@@ -16,41 +16,59 @@ The first visit downloads 35 MB of model weights from Hugging Face. The browser 
 
 ## How she thinks
 
-Needle is a tiny model built to choose tools. It cannot chat, so the work is split:
+A conversation is a path through a tree. Each place in the tree in `site/data/tree.js` is a question she asks, with the branches an answer can take. A branch has replies somebody might give, what she says back, sometimes a blank to fill, and where it leads.
 
-1. Needle turns the message into a vector. `site/js/matcher.js` scores it, together with its words, against 32 topics. Recent topics carry over a little, so "why?" makes sense.
-2. `site/js/conversation.js` holds the conversation: whose turn it is, what she asked, and what has been said. If she has just asked something, `answers.js` reads your message as the answer first: yes, no, not sure, or your own words. A change of subject always wins, and so does a goodbye, which `hello-and-goodbye.js` listens for. If she cannot read the answer she says something that does not pretend she did.
-3. She picks a reply she has not used yet, and may fill in something you told her. Then `prompter.js` decides whether she asks something back, returns to something from earlier, or leaves it there.
-4. Needle is asked which fortune-telling tool it would use. Its `reasoning` text is the whisper, word for word. If it has none, there is no whisper.
+Needle is a tiny model built to call tools. It cannot chat, so it does two smaller jobs:
 
-Every line she says was written by hand. Only the whispers come from the model.
+1. **It picks the branch.** Needle turns your message into a vector. `site/js/matcher.js` compares that with the example replies for each branch, and with "you changed the subject". It never looks at the words themselves. `site/js/reader.js` decides whether the best match is clear enough. If not, she asks again.
+2. **It fills the blanks.** If the branch has a blank, such as a pet's name, Needle is given one small tool for that blank and your message. `site/js/blanks.js` lists the tools. The code only checks the answer: you must have typed it, and it must fit the sentence. If it fails, some blanks get a second try with different wording. After that she uses a line without the blank.
+
+If you change the subject, Needle matches the message to one of her 32 subjects and she follows you there. `site/js/conversation.js` keeps your place in the tree, `memory.js` keeps what you told her, and `prompter.js` picks what she asks next.
+
+Afterwards Needle is asked which fortune-telling tool it would use. Its `reasoning` text is the whisper, word for word. If it has none, there is no whisper.
+
+**What Needle does not do.** It writes none of her lines: somebody wrote every one in advance, and only the whispers are the model's words. Which of several lines she uses, and which question comes next, is chosen by ordinary code, partly at random. A few subjects are handled by fixed rules instead of the model. And Needle often gets it wrong: see the scores below.
 
 The model runs in a Web Worker, so the cabinet keeps moving while she thinks.
 
+## How well she listens
+
+These are messages nobody tuned on, written without seeing her examples. `npm run eval -- heldout` scores them, leaving out any that match an example word for word. "Unsure" means she asks again or changes the subject instead of guessing.
+
+| What Needle decides | Messages | Right | Wrong | Unsure |
+| --- | --- | --- | --- | --- |
+| Which branch your answer takes | 245 | 53% | 28% | 18% |
+| What a new subject is | 103 | 55% | 17% | 28% |
+| Whether you mentioned a pet, a job, a place and so on | 148 | 72% | 18% | 10% |
+| The word for the blank, once the branch is right | 83 | 88% | 4% | 8% |
+
+So when you put something in a way she has no example of, she is right about half the time. On the messages used for tuning she picks the right branch 80% of the time, which flatters her. An earlier version also compared the words themselves, and got 82% of those 103 subjects right. This one leaves it all to Needle.
+
 ## Change what she says
 
-Her reactions and fortunes are in `site/data/oracle.js`. What she asks, and how she takes the answer, is in `questions.js`. Small talk, openings and the plain replies are in `small-talk.js`. Edit them freely, then read a conversation to see how it sounds:
+Her questions and branches are in `site/data/tree.js`. Her reactions and fortunes are in `oracle.js`, and things people say anywhere, such as "ok" or "why?", in `moves.js`. Small talk and openings are in `small-talk.js`. Edit them freely, then read a conversation to see how it sounds:
 
 ```sh
 npm run model                    # once, downloads the weights to .cache/
 npm run chat -- visitor.txt 7    # says each line of the file to her; the number makes a visit repeatable
 ```
 
-After changing any `examples`, teach her again:
+After changing any example replies, teach her again:
 
 ```sh
-npm run vectors      # rewrites site/data/matcher.json, about 40 seconds
+npm run vectors      # rewrites site/data/matcher.json, about a minute
 ```
 
 ## Tests
 
 ```sh
-npm test             # the conversation, answers, memory, repeats, loading
-npm run eval         # the real model on 104 messages she was not taught
-npm ci && npm run e2e   # the real model in Chromium, with screenshots in dist/evidence
+npm test                    # the tree, blanks, conversation, repeats, loading
+npm run eval -- tuning      # the real model on messages used for tuning
+npm run eval -- heldout     # the real model on messages kept apart
+npm ci && npm run e2e       # the real model in Chromium, with screenshots in dist/evidence
 ```
 
-`tests/heldout.json` is for measuring only. Do not add examples because of what it misses, or it stops meaning anything. Tune on `tests/dev.json`. `npm run e2e` uses `/usr/bin/chromium`, or whatever `CHROMIUM` points to, and needs `ffmpeg` for the recording.
+`tests/heldout` is for measuring only. Do not add examples because of what it misses, or it stops meaning anything. Tune on `tests/tuning`. `npm run e2e` uses `/usr/bin/chromium`, or whatever `CHROMIUM` points to, and needs `ffmpeg` for the recording.
 
 ## Put her on a site
 
